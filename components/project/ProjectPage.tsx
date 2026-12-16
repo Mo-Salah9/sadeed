@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { projects, themeStyles, type Project } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { ChapterPlayer } from "./ChapterPlayer";
 import { featureIcons } from "./featureIcons";
 import { ProjectCard } from "./ProjectCard";
 
@@ -87,7 +88,33 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
             </div>
           </div>
 
-          {/* Video */}
+          {/* Video: a chapter player for projects with a full lesson, otherwise the short film */}
+          {project.lesson ? (
+            <div id="video" className="mt-16 scroll-mt-24">
+              <div className="mx-auto mb-8 max-w-3xl text-center">
+                <Eyebrow className="justify-center">{t("lessonEyebrow")}</Eyebrow>
+                <h2 className="mt-3 text-2xl font-bold text-white sm:text-4xl">{t("lessonTitle")}</h2>
+              </div>
+              <ChapterPlayer
+                src={project.lesson.video}
+                poster={project.lesson.poster}
+                title={`${L(project.title)}: ${t("lessonTitle")}`}
+                chapters={project.lesson.chapters.map((c) => ({ start: c.start, title: L(c.title) }))}
+                subtitles={{ src: project.lesson.subtitles[locale], lang: locale, label: t("subtitlesLanguage") }}
+                subtitlesOn={locale === "ar"}
+                labels={{
+                  chapters: t("player.chapters"),
+                  chapter: t("player.chapter"),
+                  speed: t("player.speed"),
+                  repeat: t("player.repeat"),
+                  subtitles: t("player.subtitles"),
+                  previous: t("player.previous"),
+                  next: t("player.next"),
+                  note: t("player.note"),
+                }}
+              />
+            </div>
+          ) : (
           <div id="video" className="mx-auto mt-14 max-w-5xl scroll-mt-28">
             <div className={`relative rounded-[calc(var(--radius-card)+4px)] p-[2px] ${theme.shadow}`}>
               <div aria-hidden="true" className={`absolute inset-0 rounded-[calc(var(--radius-card)+4px)] bg-gradient-to-r ${theme.frame}`} />
@@ -106,6 +133,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
               {t("videoCaption")}
             </p>
           </div>
+          )}
         </Container>
       </header>
 

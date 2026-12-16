@@ -128,7 +128,20 @@
     "audienceTitle": "Who it's for",
     "ctaText": "Bring this experience to your institution. We'll set up a live demo for your team.",
     "moreEyebrow": "More projects",
-    "moreTitle": "Explore our other projects"
+    "moreTitle": "Explore our other projects",
+    "lessonEyebrow": "The full practical",
+    "lessonTitle": "Watch the complete lesson, chapter by chapter",
+    "subtitlesLanguage": "English",
+    "player": {
+      "chapters": "Chapters",
+      "chapter": "Chapter",
+      "speed": "Playback speed",
+      "repeat": "Repeat chapter",
+      "subtitles": "Subtitles",
+      "previous": "Previous chapter",
+      "next": "Next chapter",
+      "note": "Pick a chapter to jump straight to it. The gloves demonstrate the movements in a scripted simulation, and the signals and concentrations are simulated."
+    }
   },
   "process": {
     "eyebrow": "How we work",

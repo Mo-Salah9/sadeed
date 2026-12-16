@@ -18,7 +18,15 @@ export type Project = {
   /** The headline project: featured on the home page right after the hero. Set on one project only. */
   flagship?: boolean;
   cover: string;
+  /** Short video: shown on the home page, and on the project page when there is no `lesson`. */
   video: string;
+  /** Full lesson with chapters and subtitles, shown in a chapter player on the project page. */
+  lesson?: {
+    video: string;
+    poster: string;
+    chapters: { start: number; title: Localized }[];
+    subtitles: Record<Locale, string>;
+  };
   gallery: { src: string; caption: Localized }[];
   title: Localized;
   /** Short type label, e.g. "VR science simulation". */
@@ -46,6 +54,29 @@ export const projects: Project[] = [
     flagship: true,
     cover: "/projects/hplc/cover.jpg",
     video: "/projects/hplc/video.mp4",
+    lesson: {
+      video: "/projects/hplc/lesson.mp4",
+      poster: "/projects/hplc/lesson-poster.jpg",
+      subtitles: { ar: "/projects/hplc/lesson.ar.vtt", en: "/projects/hplc/lesson.en.vtt" },
+      chapters: [
+        { start: 0, title: { en: "Apple juice by HPLC", ar: "عصير التفاح بتقنية HPLC" } },
+        { start: 22, title: { en: "Preparing the mobile phase", ar: "تحضير الطور المتحرّك" } },
+        { start: 38, title: { en: "Ultrasonic degassing", ar: "إزالة الغازات بالموجات فوق الصوتية" } },
+        { start: 91, title: { en: "Pump and flow rate", ar: "المضخّة ومعدّل التدفّق" } },
+        { start: 102, title: { en: "Column and detector", ar: "العمود والكاشف" } },
+        { start: 145, title: { en: "System suitability", ar: "ملاءمة النظام" } },
+        { start: 224, title: { en: "Calibration standards", ar: "محاليل المعايرة القياسية" } },
+        { start: 262, title: { en: "Programming the sequence", ar: "برمجة تسلسل التحليل" } },
+        { start: 292, title: { en: "Building three calibration curves", ar: "بناء ثلاثة منحنيات معايرة" } },
+        { start: 353, title: { en: "Diluting the juice", ar: "تخفيف العصير" } },
+        { start: 379, title: { en: "Syringe filtration", ar: "الترشيح بالمحقنة" } },
+        { start: 418, title: { en: "Loading the sample", ar: "تحميل العيّنة" } },
+        { start: 440, title: { en: "Injection and the sample loop", ar: "الحقن وحلقة العيّنة" } },
+        { start: 465, title: { en: "How the column separates sugars", ar: "كيف يفصل العمود السكّريات" } },
+        { start: 488, title: { en: "Reading the chromatogram", ar: "قراءة الكروماتوغرام" } },
+        { start: 523, title: { en: "Results and interpretation", ar: "النتائج وتفسيرها" } },
+      ],
+    },
     gallery: [
       { src: "/projects/hplc/lab.jpg", caption: { en: "The virtual analytical sciences laboratory", ar: "مختبر العلوم التحليلية الافتراضي" } },
       { src: "/projects/hplc/column.jpg", caption: { en: "Sugars separating inside the column", ar: "انفصال السكّريات داخل العمود" } },

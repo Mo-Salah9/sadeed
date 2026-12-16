@@ -1,0 +1,575 @@
+WEBVTT
+
+1
+00:00:00.480 --> 00:00:03.438
+How much sugar is in
+a glass of apple juice?
+
+2
+00:00:03.438 --> 00:00:05.626
+And how much of it is fructose?
+
+3
+00:00:09.310 --> 00:00:12.241
+In this virtual lab, students can switch
+
+4
+00:00:12.241 --> 00:00:15.112
+the spoken guidance
+between Arabic and English.
+
+5
+00:00:16.210 --> 00:00:22.172
+We'll follow one sample through high
+performance liquid chromatography, or HPLC.
+
+6
+00:00:23.277 --> 00:00:25.530
+Water dissolves all three sugars.
+
+7
+00:00:25.530 --> 00:00:29.343
+It's the mobile phase that
+carries them through this column.
+
+8
+00:00:30.443 --> 00:00:34.163
+The first filter removes
+particles from the water.
+
+9
+00:00:34.163 --> 00:00:38.148
+Its pores are zero point
+four five micrometers across.
+
+10
+00:00:39.243 --> 00:00:43.202
+Even clear, filtered water
+can contain dissolved gas.
+
+11
+00:00:43.202 --> 00:00:47.026
+That's why the bottle goes
+into an ultrasonic bath.
+
+12
+00:00:48.143 --> 00:00:50.368
+The bath is set for ten minutes.
+
+13
+00:00:50.368 --> 00:00:53.939
+In this simulation, the countdown
+takes twelve seconds.
+
+14
+00:01:00.143 --> 00:01:04.162
+As ultrasound passes through
+the water, tiny bubbles form.
+
+15
+00:01:07.143 --> 00:01:09.415
+The bubbles rise and release gas.
+
+16
+00:01:09.415 --> 00:01:12.619
+Bubbles inside the pump
+could interrupt the flow.
+
+17
+00:01:15.143 --> 00:01:19.398
+The treatment reduces dissolved
+gas, although some can remain.
+
+18
+00:01:21.143 --> 00:01:25.451
+The treated water now goes onto
+the reservoir tray above the instrument.
+
+19
+00:01:26.543 --> 00:01:30.769
+The inlet line connects the reservoir
+to the pump through the blue cap.
+
+20
+00:01:31.877 --> 00:01:35.067
+The inspection light reveals the vial tray.
+
+21
+00:01:36.877 --> 00:01:41.433
+For this method, the flow rate is
+zero point six milliliters per minute.
+
+22
+00:01:42.877 --> 00:01:46.047
+The lower compartment
+houses the column oven.
+
+23
+00:01:47.877 --> 00:01:52.965
+Inside this steel column are porous
+resin beads carrying sodium ions.
+
+24
+00:01:52.965 --> 00:01:55.475
+They form the stationary phase.
+
+25
+00:01:56.577 --> 00:01:59.980
+The column oven is set
+to eighty degrees Celsius.
+
+26
+00:02:02.577 --> 00:02:04.868
+The cover closes over the column.
+
+27
+00:02:07.577 --> 00:02:11.784
+The upper compartment contains
+the refractive index detector.
+
+28
+00:02:12.877 --> 00:02:15.517
+Temperature affects refractive index.
+
+29
+00:02:15.517 --> 00:02:18.956
+The detector cell is set
+to forty degrees Celsius.
+
+30
+00:02:20.077 --> 00:02:24.258
+Before testing the juice, how do
+we know the system is consistent?
+
+31
+00:02:25.377 --> 00:02:27.759
+A reference vial goes into slot S.
+
+32
+00:02:27.759 --> 00:02:31.689
+It contains five hundred
+milligrams per liter of each sugar.
+
+33
+00:02:32.810 --> 00:02:36.667
+The computer schedules six
+injections from that same vial.
+
+34
+00:02:38.810 --> 00:02:41.448
+Each injection delivers ten microliters,
+
+35
+00:02:41.448 --> 00:02:44.431
+so the amount introduced
+should be consistent.
+
+36
+00:02:45.543 --> 00:02:48.296
+One command starts the entire sequence.
+
+37
+00:02:48.296 --> 00:02:51.966
+On the left, the sampler
+moves the tray into position.
+
+38
+00:02:54.543 --> 00:02:59.364
+The needle passes through the septum,
+draws up the solution, and retracts.
+
+39
+00:02:59.364 --> 00:03:02.739
+On the right, the detector
+trace begins to appear.
+
+40
+00:03:05.543 --> 00:03:08.070
+Each injection adds another trace.
+
+41
+00:03:08.070 --> 00:03:12.492
+The closer the responses, the more
+closely those traces overlap.
+
+42
+00:03:14.543 --> 00:03:17.671
+The needle keeps returning
+to the same vial.
+
+43
+00:03:17.671 --> 00:03:21.674
+This isolates repeatability
+from changes in concentration.
+
+44
+00:03:23.543 --> 00:03:27.861
+The relative standard
+deviation, or RSD, describes how
+
+45
+00:03:27.861 --> 00:03:31.963
+much the peak areas vary
+across the six injections.
+
+46
+00:03:32.543 --> 00:03:35.827
+Here, all three values
+are below two percent.
+
+47
+00:03:35.827 --> 00:03:39.303
+The minimum resolution
+is two point three eight,
+
+48
+00:03:39.303 --> 00:03:42.458
+above our training limit of one point five.
+
+49
+00:03:42.458 --> 00:03:44.003
+The system passes.
+
+50
+00:03:45.110 --> 00:03:47.395
+Now the concentration changes.
+
+51
+00:03:47.395 --> 00:03:50.823
+Each calibration vial
+contains all three sugars,
+
+52
+00:03:50.823 --> 00:03:54.250
+starting at twenty
+milligrams per liter of each.
+
+53
+00:03:55.343 --> 00:03:59.034
+The second standard is
+five times as concentrated.
+
+54
+00:04:00.343 --> 00:04:05.075
+The third vial brings the series to two
+hundred and fifty milligrams per liter.
+
+55
+00:04:06.177 --> 00:04:09.226
+The fourth matches
+the reference concentration,
+
+56
+00:04:09.226 --> 00:04:12.046
+but comes from a separate calibration vial.
+
+57
+00:04:13.143 --> 00:04:16.145
+The fifth standard doubles
+that concentration.
+
+58
+00:04:18.143 --> 00:04:21.870
+The last vial sets the upper
+end of the calibration range.
+
+59
+00:04:23.143 --> 00:04:26.928
+Each row links a physical
+slot to a known concentration.
+
+60
+00:04:26.928 --> 00:04:30.103
+Here the standards run
+from lowest to highest.
+
+61
+00:04:33.143 --> 00:04:36.074
+The volume stays at ten microliters.
+
+62
+00:04:36.074 --> 00:04:40.959
+That way, changes in peak area
+reflect changes in concentration.
+
+63
+00:04:43.143 --> 00:04:45.610
+With the sequence complete, the sampler
+
+64
+00:04:45.610 --> 00:04:48.241
+moves through all six vials automatically.
+
+65
+00:04:53.143 --> 00:04:57.279
+Every mixed standard produces
+three peaks, one for each sugar.
+
+66
+00:05:01.143 --> 00:05:04.091
+The horizontal axis shows concentration.
+
+67
+00:05:04.091 --> 00:05:07.359
+The vertical axis shows
+integrated peak area.
+
+68
+00:05:07.359 --> 00:05:10.563
+Each injection adds one
+point to each graph.
+
+69
+00:05:11.143 --> 00:05:15.864
+On the left, the needle clears each
+cap before advancing to the next vial.
+
+70
+00:05:19.143 --> 00:05:22.503
+The fitted lines update
+as measurements arrive.
+
+71
+00:05:22.503 --> 00:05:26.750
+Higher concentrations give larger
+peak areas in this example.
+
+72
+00:05:28.143 --> 00:05:33.227
+The sucrose line relates a known
+concentration to its detector response.
+
+73
+00:05:33.227 --> 00:05:37.660
+We'll use that relationship in
+reverse to measure the unknown.
+
+74
+00:05:38.777 --> 00:05:40.667
+Glucose has its own slope.
+
+75
+00:05:40.667 --> 00:05:45.037
+The same concentration can give
+a different response for each sugar.
+
+76
+00:05:46.143 --> 00:05:48.669
+The fructose curve completes the set.
+
+77
+00:05:48.669 --> 00:05:52.838
+We can now measure the juice
+against all three calibration lines.
+
+78
+00:05:53.943 --> 00:05:57.259
+The sample starts with one
+milliliter of apple juice.
+
+79
+00:05:58.943 --> 00:06:03.603
+The pipette transfers that measured
+volume into a volumetric flask.
+
+80
+00:06:04.710 --> 00:06:08.869
+Water brings the total volume
+up to the fifty milliliter mark.
+
+81
+00:06:10.710 --> 00:06:13.520
+Mixing distributes the sugars evenly.
+
+82
+00:06:13.520 --> 00:06:18.421
+The diluted juice now has one fiftieth
+of the original concentration.
+
+83
+00:06:19.543 --> 00:06:23.223
+The syringe draws up a portion
+of the diluted juice.
+
+84
+00:06:24.543 --> 00:06:30.001
+A filter with pores of zero point two
+micrometers fits onto the syringe tip.
+
+85
+00:06:31.110 --> 00:06:33.808
+Particles stay on
+the membrane while dissolved
+
+86
+00:06:33.808 --> 00:06:35.987
+sugars pass through with the liquid.
+
+87
+00:06:38.110 --> 00:06:42.960
+In this exercise, the first portion
+rinses the filter and goes to waste.
+
+88
+00:06:49.110 --> 00:06:52.654
+The next portion goes
+directly into the sample vial.
+
+89
+00:06:54.110 --> 00:06:55.832
+The cap seals the vial.
+
+90
+00:06:59.110 --> 00:07:02.399
+The sampler opens to reveal
+the vial positions.
+
+91
+00:07:04.110 --> 00:07:07.767
+The sealed vial goes into
+the marked position on the left.
+
+92
+00:07:10.110 --> 00:07:13.054
+The compartment closes
+with the vial in place.
+
+93
+00:07:15.110 --> 00:07:20.118
+The sample injection volume matches
+the standards at ten microliters.
+
+94
+00:07:21.210 --> 00:07:24.100
+Now we can follow the sample
+through the instrument.
+
+95
+00:07:27.210 --> 00:07:30.668
+The probe draws diluted
+juice into the sample loop,
+
+96
+00:07:30.668 --> 00:07:32.852
+which holds a measured volume.
+
+97
+00:07:33.943 --> 00:07:36.558
+When the valve turns, the loop becomes part
+
+98
+00:07:36.558 --> 00:07:38.959
+of the path taken by the flowing water.
+
+99
+00:07:40.077 --> 00:07:43.725
+The water carries a narrow
+band of sample into the column.
+
+100
+00:07:46.077 --> 00:07:50.560
+The resin beads stay in place as
+the mobile phase flows past them.
+
+101
+00:07:52.077 --> 00:07:56.326
+Sugars enter the pores and
+briefly interact with sodium ions.
+
+102
+00:07:56.326 --> 00:08:00.893
+These interactions affect how long
+each sugar stays in the column.
+
+103
+00:08:02.010 --> 00:08:05.328
+The larger sucrose molecule
+can enter fewer pores,
+
+104
+00:08:05.328 --> 00:08:08.112
+so it travels through this column faster.
+
+105
+00:08:09.210 --> 00:08:11.677
+The first peak appears at eight minutes.
+
+106
+00:08:11.677 --> 00:08:12.803
+That's sucrose.
+
+107
+00:08:14.210 --> 00:08:16.376
+Glucose follows at ten minutes.
+
+108
+00:08:16.376 --> 00:08:20.708
+Its hydroxyl groups are arranged
+differently from those of fructose.
+
+109
+00:08:21.810 --> 00:08:26.092
+In this method, fructose interacts
+more strongly with the resin.
+
+110
+00:08:26.092 --> 00:08:28.967
+Its peak arrives last, at twelve minutes.
+
+111
+00:08:30.077 --> 00:08:34.344
+The detector compares the liquid
+leaving the column with a reference.
+
+112
+00:08:34.344 --> 00:08:37.814
+A difference in refractive
+index shifts the light beam.
+
+113
+00:08:38.910 --> 00:08:42.767
+After detection, the liquid
+flows into the waste container.
+
+114
+00:08:43.910 --> 00:08:48.119
+The calibration lines turn
+peak areas into concentrations.
+
+115
+00:08:48.119 --> 00:08:51.803
+Multiplying by fifty
+corrects for the dilution and
+
+116
+00:08:51.803 --> 00:08:55.486
+gives us the concentrations
+in the original juice.
+
+117
+00:08:56.577 --> 00:09:01.547
+In this simulated sample, a liter
+contains fifteen grams of sucrose,
+
+118
+00:09:01.547 --> 00:09:05.040
+twenty five of glucose,
+and sixty of fructose.
+
+119
+00:09:06.143 --> 00:09:09.350
+That's a hundred grams
+of sugar per liter in total.
+
+120
+00:09:11.143 --> 00:09:13.911
+So a two hundred milliliter glass
+
+121
+00:09:13.911 --> 00:09:16.855
+of this juice contains
+twenty grams of those sugars.
+
+122
+00:09:16.855 --> 00:09:18.739
+Twelve grams are fructose.
