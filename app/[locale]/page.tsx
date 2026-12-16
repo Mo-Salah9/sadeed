@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
+import { Flagship } from "@/components/sections/Flagship";
 import { Hero } from "@/components/sections/Hero";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Process } from "@/components/sections/Process";
@@ -19,6 +20,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
     <>
       <OrganizationJsonLd locale={locale} />
       <Hero />
+      <Flagship />
       <Solutions />
       <WhyImmersive />
       <Portfolio />

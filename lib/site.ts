@@ -19,9 +19,9 @@ export const siteConfig = {
 export type SocialId = (typeof siteConfig.socials)[number]["id"];
 
 /** In-page section anchors. */
-export const sectionIds = ["solutions", "why", "portfolio", "process", "about", "sectors", "contact"] as const;
+export const sectionIds = ["hplc", "solutions", "why", "portfolio", "process", "about", "sectors", "contact"] as const;
 export type SectionId = (typeof sectionIds)[number];
 
 /** Primary navigation (keys map to `nav.*` messages; `home` scrolls to the top). */
-export const navItems = ["home", "about", "solutions", "portfolio"] as const;
+export const navItems = ["home", "hplc", "solutions", "portfolio", "about"] as const;
 export type NavItem = (typeof navItems)[number];

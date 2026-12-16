@@ -1,5 +1,6 @@
-import { ArrowRight, Box, Gamepad2, Glasses } from "lucide-react";
+import { ArrowRight, Box, Gamepad2, Glasses, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HeroVisual } from "@/components/three/HeroVisual";
@@ -27,6 +28,18 @@ export function Hero() {
 
       <Container className="grid items-center gap-8 pt-28 pb-10 sm:pt-32 sm:pb-20 lg:min-h-[min(100vh,58rem)] lg:grid-cols-[1.25fr_1fr] lg:gap-4 lg:pt-24 lg:pb-16">
         <div className="text-center lg:text-start">
+          {/* Flagship project announcement */}
+          <Link
+            href={{ pathname: "/", hash: "hplc" }}
+            className="group mb-5 flex w-fit items-center gap-2.5 rounded-full border border-teal/50 bg-teal/10 py-1.5 ps-1.5 pe-4 text-sm font-semibold text-white shadow-[0_0_40px_-10px_rgb(20_184_166/0.7)] backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-teal max-lg:mx-auto"
+          >
+            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-button px-2.5 py-1 text-xs font-bold">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              {t("flagshipBadge")}
+            </span>
+            {t("flagshipPill")}
+            <ArrowRight className="h-4 w-4 text-teal-soft transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+          </Link>
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/50 px-4 py-1.5 text-sm font-medium text-text-secondary backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-gradient-logo" aria-hidden="true" />
             {t("eyebrow")}

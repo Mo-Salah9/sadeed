@@ -5,7 +5,7 @@ import { projects, type ProjectCategory } from "@/data/projects";
 import type { Locale } from "@/i18n/routing";
 import { PortfolioGrid, type PortfolioItem } from "./PortfolioGrid";
 
-const categories: ProjectCategory[] = ["vr", "ar", "game", "simulation"];
+const categories: ProjectCategory[] = ["vr", "simulation", "ar", "game", "platform"];
 
 export function Portfolio() {
   const t = useTranslations("portfolio");
@@ -17,9 +17,12 @@ export function Portfolio() {
     category: p.category,
     categoryLabel: t(`categories.${p.category}`),
     image: p.image,
+    imageFit: p.imageFit ?? "cover",
     title: p.title[locale],
     description: p.description[locale],
     tags: p.tags[locale],
+    flagship: p.flagship ?? false,
+    link: p.link ? { ...p.link, label: t(`links.${p.link.kind}`) } : undefined,
   }));
 
   const usedCategories = categories.filter((c) => projects.some((p) => p.category === c));
@@ -36,6 +39,7 @@ export function Portfolio() {
         <SectionHeading id="portfolio-title" tone="light" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
         <PortfolioGrid
           items={items}
+          flagshipLabel={t("flagship")}
           filterLabel={t("filterLabel")}
           filters={[
             { id: "all", label: t("all") },

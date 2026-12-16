@@ -104,8 +104,8 @@ public/brand/               Logo symbol · public/og/ Open Graph images · publi
 ```ts
 {
   slug: "my-new-project",
-  category: "vr", // "vr" | "ar" | "game" | "simulation"
-  image: "/projects/my-new-project.webp",
+  category: "vr", // "vr" | "simulation" | "ar" | "game" | "platform"
+  image: "/projects/my-new-project.webp", // optional: omit for a branded gradient cover
   title: { en: "My New Project", ar: "مشروعي الجديد" },
   description: { en: "One or two sentences…", ar: "جملة أو جملتان…" },
   tags: { en: ["VR", "Science"], ar: ["واقع افتراضي", "علوم"] },
@@ -117,7 +117,7 @@ public/brand/               Logo symbol · public/og/ Open Graph images · publi
 ### Placeholder content to replace before launch
 
 - Phone, email and social URLs in `lib/site.ts`
-- Sample portfolio projects and the images in `public/placeholders/`
+- The flagship project (HPLC Virtual Laboratory) has its own section, `components/sections/Flagship.tsx`, with text under `flagship` in `messages/*.json` and media in `public/projects/hplc/`
 - The "Why immersive" figures, which come from PwC's 2020 VR study (cited on the page)
 
 ---
