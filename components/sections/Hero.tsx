@@ -30,7 +30,7 @@ export function Hero() {
         <div className="text-center lg:text-start">
           {/* Flagship project announcement */}
           <Link
-            href={{ pathname: "/", hash: "hplc" }}
+            href="/projects/hplc-virtual-lab"
             className="group mb-5 flex w-fit items-center gap-2.5 rounded-full border border-teal/50 bg-teal/10 py-1.5 ps-1.5 pe-4 text-sm font-semibold text-white shadow-[0_0_40px_-10px_rgb(20_184_166/0.7)] backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-teal max-lg:mx-auto"
           >
             <span className="inline-flex items-center gap-1 rounded-full bg-gradient-button px-2.5 py-1 text-xs font-bold">

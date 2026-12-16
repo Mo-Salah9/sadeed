@@ -1,173 +1,465 @@
 import type { Locale } from "@/i18n/routing";
 
 /**
- * Portfolio projects. To add a project:
- *  1. Put an image in /public/projects, ideally 1200×800 (.webp or .jpg)
- *  2. Add an entry below. Text is bilingual inline so each project lives in one place.
- *
- * The flagship project (HPLC Virtual Laboratory) also has its own section: components/sections/Flagship.tsx.
+ * Projects. Each one appears on the home page and gets a full page at /[locale]/projects/<slug>.
+ * Text is bilingual inline so each project lives in one place; media lives in /public/projects/<slug-folder>.
+ * Interface labels (headings like "The challenge") live under `project` in messages/*.json.
  */
-export type ProjectCategory = "vr" | "simulation" | "ar" | "game" | "platform";
-
 type Localized = Record<Locale, string>;
 
-export type ProjectLinkKind = "video" | "live" | "store" | "flagship";
+export type FeatureIcon = "hand" | "flask" | "eye" | "voice" | "landmark" | "route" | "devices" | "book" | "users" | "moon";
+
+/** Color theme per project, used for its gradients and accents. */
+export type ProjectTheme = "teal" | "gold" | "amber";
 
 export type Project = {
   slug: string;
-  category: ProjectCategory;
-  /** Omit for a branded gradient cover. */
-  image?: string;
-  /** "contain" for letterboxed art (e.g. YouTube thumbnails): shown whole over a blurred backdrop. */
-  imageFit?: "cover" | "contain";
-  title: Localized;
-  description: Localized;
-  tags: Record<Locale, string[]>;
-  link?: { kind: ProjectLinkKind; href: string };
-  /** Shown first, as a wide highlighted card. */
+  theme: ProjectTheme;
+  /** The headline project: featured on the home page right after the hero. Set on one project only. */
   flagship?: boolean;
+  cover: string;
+  video: string;
+  gallery: { src: string; caption: Localized }[];
+  title: Localized;
+  /** Short type label, e.g. "VR science simulation". */
+  kind: Localized;
+  /** One-sentence summary for cards. */
+  tagline: Localized;
+  /** The opening question on the project page. */
+  hook: Localized;
+  challenge: Localized;
+  solution: Localized;
+  features: { icon: FeatureIcon; title: Localized; body: Localized }[];
+  /** Ordered steps or stations of the experience. */
+  steps: { title: Localized; heading: Localized; items: { title: Localized; body: Localized }[] };
+  /** The benefit and value of the project. */
+  value: { title: Localized; body: Localized }[];
+  audience: Record<Locale, string[]>;
+  platforms: Record<Locale, string[]>;
+  motto: Localized;
 };
 
 export const projects: Project[] = [
   {
     slug: "hplc-virtual-lab",
-    category: "simulation",
+    theme: "teal",
     flagship: true,
-    image: "/projects/hplc/cover.jpg",
+    cover: "/projects/hplc/cover.jpg",
+    video: "/projects/hplc/video.mp4",
+    gallery: [
+      { src: "/projects/hplc/lab.jpg", caption: { en: "The virtual analytical sciences laboratory", ar: "مختبر العلوم التحليلية الافتراضي" } },
+      { src: "/projects/hplc/column.jpg", caption: { en: "Sugars separating inside the column", ar: "انفصال السكّريات داخل العمود" } },
+      { src: "/projects/hplc/pump.jpg", caption: { en: "Pump panel and instrument controls, operated by hand", ar: "لوحة المضخّة وأدوات التحكّم، تُشغَّل باليد" } },
+      { src: "/projects/hplc/results.jpg", caption: { en: "Live chromatogram and results", ar: "كروماتوغرام مباشر والنتائج" } },
+    ],
     title: { en: "HPLC Virtual Laboratory", ar: "مختبر HPLC الافتراضي" },
-    description: {
-      en: "An immersive VR lab where pharmacy students prepare samples, operate a realistic HPLC with their own hands and watch molecules separate inside the column, with Arabic and English voice guidance.",
-      ar: "مختبر واقع افتراضي غامر يحضّر فيه طلبة الصيدلة العيّنات، ويشغّلون جهاز HPLC واقعيًا بأيديهم، ويشاهدون انفصال الجزيئات داخل العمود، مع إرشاد صوتي بالعربية والإنجليزية.",
+    kind: { en: "VR science simulation", ar: "محاكاة علمية بالواقع الافتراضي" },
+    tagline: {
+      en: "An immersive VR lab where pharmacy students operate a realistic HPLC with their own hands and watch molecules separate inside the column.",
+      ar: "مختبر واقع افتراضي غامر يشغّل فيه طلبة الصيدلة جهاز HPLC واقعيًا بأيديهم، ويشاهدون انفصال الجزيئات داخل العمود.",
     },
-    tags: {
-      en: ["VR", "Pharmacy", "Hand tracking", "Meta Quest 3"],
-      ar: ["واقع افتراضي", "صيدلة", "تتبّع اليدين", "Meta Quest 3"],
+    hook: {
+      en: "What if every pharmacy student could have their own HPLC laboratory?",
+      ar: "ماذا لو امتلك كل طالب صيدلة مختبر HPLC خاصًا به؟",
     },
-    link: { kind: "flagship", href: "#hplc" },
+    challenge: {
+      en: "HPLC is one of the most challenging topics in pharmacy education. The instruments cost tens of thousands of dollars, so students rarely get hands-on time: they watch a demonstration, then try to understand a process they can't see.",
+      ar: "يُعدّ HPLC من أصعب مواضيع تعليم الصيدلة. تكلّف أجهزته عشرات آلاف الدولارات، فنادرًا ما يتدرّب الطلبة عليه بأيديهم: يشاهدون عرضًا توضيحيًا، ثم يحاولون فهم عملية لا يرونها.",
+    },
+    solution: {
+      en: "A complete virtual HPLC laboratory on Meta Quest 3. Students prepare a real sample, set up and run the instrument with tracked hands, follow the separation inside the column and read the resulting chromatogram, guided by voice in Arabic or English.",
+      ar: "مختبر HPLC افتراضي كامل على نظّارة Meta Quest 3. يحضّر الطالب عيّنة حقيقية، ويجهّز الجهاز ويشغّله بيديه، ويتابع الانفصال داخل العمود، ويقرأ الكروماتوغرام الناتج، بإرشاد صوتي بالعربية أو الإنجليزية.",
+    },
+    features: [
+      {
+        icon: "hand",
+        title: { en: "Operate it with your hands", ar: "شغّل الجهاز بيديك" },
+        body: {
+          en: "Press buttons, turn dials and valves, slide the column into place and use the pipette. No controllers needed.",
+          ar: "اضغط الأزرار، وأدِر المقابض والصمّامات، وثبّت العمود في مكانه، واستخدم الماصّة، دون الحاجة إلى وحدات تحكّم.",
+        },
+      },
+      {
+        icon: "flask",
+        title: { en: "Prepare real samples", ar: "حضّر العيّنات بنفسك" },
+        body: {
+          en: "Pipette, dilute, mix, filter and cap the sample, then load the vial and run a complete analysis.",
+          ar: "اسحب العيّنة بالماصّة، ثم خفّفها واخلطها ورشّحها وأغلقها، ثم حمّل القارورة ونفّذ تحليلًا كاملًا.",
+        },
+      },
+      {
+        icon: "eye",
+        title: { en: "See the invisible", ar: "شاهد ما لا يُرى" },
+        body: {
+          en: "Watch molecules separate inside the column and reach the detector as peaks on a live chromatogram.",
+          ar: "تابع انفصال الجزيئات داخل العمود ووصولها إلى الكاشف على شكل قمم في كروماتوغرام مباشر.",
+        },
+      },
+      {
+        icon: "voice",
+        title: { en: "Arabic & English guidance", ar: "إرشاد بالعربية والإنجليزية" },
+        body: {
+          en: "Spoken instructions in both languages, switchable at any moment without losing progress.",
+          ar: "تعليمات صوتية باللغتين، يمكن التبديل بينهما في أي لحظة دون فقدان التقدّم.",
+        },
+      },
+    ],
+    steps: {
+      title: { en: "The practical", ar: "التجربة العملية" },
+      heading: { en: "A complete HPLC analysis, step by step", ar: "تحليل HPLC كامل، خطوة بخطوة" },
+      items: [
+        {
+          title: { en: "Power on", ar: "تشغيل الجهاز" },
+          body: { en: "Switch on the instrument, then start the water supply and degassing on the pump.", ar: "شغّل الجهاز، ثم شغّل تزويد الماء وإزالة الغازات من المضخّة." },
+        },
+        {
+          title: { en: "Set the flow", ar: "ضبط معدّل التدفّق" },
+          body: { en: "Turn the flow knob by hand until the display reads 0.60 mL/min.", ar: "أدِر مقبض التدفّق بيدك حتى تقرأ الشاشة 0.60 مل/دقيقة." },
+        },
+        {
+          title: { en: "Install the column", ar: "تركيب العمود" },
+          body: { en: "Open the oven, slide the column cartridge into its seat and set the temperature.", ar: "افتح الفرن، وأدخل خرطوشة العمود في مكانها، واضبط درجة الحرارة." },
+        },
+        {
+          title: { en: "Prepare the sample", ar: "تحضير العيّنة" },
+          body: { en: "Pipette, dilute, mix, filter and cap the apple juice sample.", ar: "اسحب عيّنة عصير التفاح بالماصّة، ثم خفّفها واخلطها ورشّحها وأغلقها." },
+        },
+        {
+          title: { en: "Load and inject", ar: "التحميل والحقن" },
+          body: { en: "Place the vial in the autosampler, set the volume and turn the injection valve.", ar: "ضع القارورة في جهاز أخذ العيّنات، واضبط الحجم، وأدِر صمّام الحقن." },
+        },
+        {
+          title: { en: "Read the results", ar: "قراءة النتائج" },
+          body: { en: "Follow the bands through the column and identify each peak on the chromatogram.", ar: "تابع الحِزم عبر العمود، وحدّد كل قمّة على الكروماتوغرام." },
+        },
+      ],
+    },
+    value: [
+      {
+        title: { en: "A lab for every student", ar: "مختبر لكل طالب" },
+        body: {
+          en: "Every student runs the full analysis themselves, instead of crowding around one instrument to watch.",
+          ar: "ينفّذ كل طالب التحليل كاملًا بنفسه، بدل أن يتجمّع الطلبة حول جهاز واحد للمشاهدة.",
+        },
+      },
+      {
+        title: { en: "Lower training costs", ar: "تكلفة تدريب أقل" },
+        body: {
+          en: "No instrument time, solvents, columns or repairs: practice as often as needed for the price of a headset.",
+          ar: "لا حجز للأجهزة، ولا مذيبات أو أعمدة أو صيانة: تدرّب كلما احتجت بتكلفة نظّارة واحدة.",
+        },
+      },
+      {
+        title: { en: "Safe to make mistakes", ar: "الخطأ آمن" },
+        body: {
+          en: "Students learn from errors without damaging equipment or wasting materials, and can repeat any step.",
+          ar: "يتعلّم الطالب من أخطائه دون إتلاف المعدّات أو هدر المواد، ويستطيع إعادة أي خطوة.",
+        },
+      },
+      {
+        title: { en: "Deeper understanding", ar: "فهم أعمق" },
+        body: {
+          en: "Seeing the separation inside the column turns an abstract process into something students remember.",
+          ar: "رؤية الانفصال داخل العمود تحوّل عملية مجرّدة إلى مشهد يبقى في ذاكرة الطالب.",
+        },
+      },
+    ],
+    audience: {
+      en: ["Pharmacy faculties", "Chemistry departments", "Biotechnology programs", "Food science programs", "Training centres"],
+      ar: ["كلّيات الصيدلة", "أقسام الكيمياء", "برامج التقنيات الحيوية", "برامج علوم الغذاء", "مراكز التدريب"],
+    },
+    platforms: { en: ["Meta Quest 3", "Hand tracking", "Unity"], ar: ["Meta Quest 3", "تتبّع اليدين", "Unity"] },
+    motto: {
+      en: "Making the invisible visible, and the expensive accessible.",
+      ar: "نجعل غير المرئي مرئيًا، والمكلف في متناول الجميع.",
+    },
   },
   {
-    slug: "hajj-vr",
-    category: "vr",
-    image: "/projects/hajj.jpg",
-    title: { en: "Hajj VR Experience", ar: "تجربة الحج بالواقع الافتراضي" },
-    description: {
-      en: "An immersive walkthrough of the Hajj pilgrimage, including the Masjid al-Haram and the Kaaba, for the web and as standalone apps.",
-      ar: "جولة غامرة في مناسك الحج، تشمل المسجد الحرام والكعبة المشرّفة، على الويب وكتطبيقات مستقلة.",
+    slug: "hajj-umrah-vr",
+    theme: "gold",
+    cover: "/projects/hajj/cover.jpg",
+    video: "/projects/hajj/video.mp4",
+    gallery: [
+      { src: "/projects/hajj/kaaba.jpg", caption: { en: "Tawaf around the Kaaba in the Masjid al-Haram", ar: "الطواف حول الكعبة المشرّفة في المسجد الحرام" } },
+      { src: "/projects/hajj/masaa.jpg", caption: { en: "The Mas'a, between Safa and Marwa", ar: "المسعى بين الصفا والمروة" } },
+      { src: "/projects/hajj/mina.jpg", caption: { en: "The tents of Mina", ar: "خيام مِنى" } },
+      { src: "/projects/hajj/arafat.jpg", caption: { en: "Mount Arafat", ar: "جبل عرفات" } },
+    ],
+    title: { en: "Hajj & Umrah VR Experience", ar: "تجربة الحج والعمرة بالواقع الافتراضي" },
+    kind: { en: "Immersive VR journey", ar: "رحلة غامرة بالواقع الافتراضي" },
+    tagline: {
+      en: "Walk through the holy sites and the rites of Hajj and Umrah, from the Masjid al-Haram to Mount Arafat, before you ever travel.",
+      ar: "تجوّل في المشاعر المقدّسة وتعرّف على مناسك الحج والعمرة، من المسجد الحرام إلى جبل عرفات، قبل أن تسافر.",
     },
-    tags: { en: ["VR", "Islamic heritage", "Web & apps"], ar: ["واقع افتراضي", "تراث إسلامي", "ويب وتطبيقات"] },
-    link: { kind: "video", href: "/projects/hajj.mp4" },
+    hook: {
+      en: "What if every pilgrim could walk through the rites before they travel?",
+      ar: "ماذا لو استطاع كل حاجّ ومعتمر أن يعيش المناسك قبل أن يسافر؟",
+    },
+    challenge: {
+      en: "For most pilgrims, Hajj is a journey of a lifetime that happens once. They prepare from books, lectures and videos, then arrive at vast, crowded sites where knowing where to go and what comes next is hard.",
+      ar: "الحج عند أغلب الناس رحلة العمر التي تكون مرة واحدة. يستعدّ لها الحاجّ من الكتب والمحاضرات والفيديوهات، ثم يصل إلى مشاعر واسعة ومزدحمة يصعب فيها أن يعرف أين يذهب وما الخطوة التالية.",
+    },
+    solution: {
+      en: "A first-person virtual journey through faithfully recreated holy sites. Pilgrims and learners stand in the Masjid al-Haram, perform tawaf around the Kaaba, walk the Mas'a, and visit Mina and Arafat, so the places and the order of the rites feel familiar before the trip.",
+      ar: "رحلة افتراضية بمنظور الشخص الأول في مشاعر مقدّسة أُعيد بناؤها بعناية. يقف الحاجّ أو المتعلّم في المسجد الحرام، ويطوف حول الكعبة، ويسعى في المسعى، ويزور مِنى وعرفات، فتصبح الأماكن وترتيب المناسك مألوفة قبل السفر.",
+    },
+    features: [
+      {
+        icon: "landmark",
+        title: { en: "The holy sites, recreated", ar: "المشاعر المقدّسة كما هي" },
+        body: {
+          en: "The Masjid al-Haram, the Kaaba, the Mas'a, Mina and Arafat, rebuilt in 3D to scale.",
+          ar: "المسجد الحرام والكعبة المشرّفة والمسعى ومِنى وعرفات، مبنيّة بأبعاد ثلاثية وبمقاييسها.",
+        },
+      },
+      {
+        icon: "route",
+        title: { en: "The rites in order", ar: "المناسك بالترتيب" },
+        body: {
+          en: "Move from station to station and understand what pilgrims do at each place.",
+          ar: "انتقل من محطّة إلى أخرى، وافهم ما يؤدّيه الحاجّ في كل مكان.",
+        },
+      },
+      {
+        icon: "eye",
+        title: { en: "Stand inside the scene", ar: "كأنك هناك" },
+        body: {
+          en: "A first-person view among pilgrims in ihram gives a real sense of space and atmosphere.",
+          ar: "منظور الشخص الأول بين الحجّاج بلباس الإحرام يمنح إحساسًا حقيقيًا بالمكان وأجوائه.",
+        },
+      },
+      {
+        icon: "devices",
+        title: { en: "Web and standalone apps", ar: "على الويب وكتطبيقات" },
+        body: {
+          en: "Runs in the browser and as standalone apps, so it reaches pilgrims wherever they are.",
+          ar: "يعمل في المتصفّح وكتطبيقات مستقلة، فيصل إلى الحجّاج أينما كانوا.",
+        },
+      },
+    ],
+    steps: {
+      title: { en: "The journey", ar: "الرحلة" },
+      heading: { en: "Stations of the experience", ar: "محطّات التجربة" },
+      items: [
+        {
+          title: { en: "Masjid al-Haram & Tawaf", ar: "المسجد الحرام والطواف" },
+          body: { en: "Enter the Haram and circle the Kaaba among pilgrims in ihram.", ar: "ادخل الحرم وطُف حول الكعبة المشرّفة بين الحجّاج بلباس الإحرام." },
+        },
+        {
+          title: { en: "Sa'i between Safa and Marwa", ar: "السعي بين الصفا والمروة" },
+          body: { en: "Walk the Mas'a, the covered corridor between the two hills.", ar: "امشِ في المسعى، الممرّ المسقوف بين الجبلين." },
+        },
+        {
+          title: { en: "Mina", ar: "مِنى" },
+          body: { en: "Walk between the rows of white tents where pilgrims stay.", ar: "تجوّل بين صفوف الخيام البيضاء التي يقيم فيها الحجّاج." },
+        },
+        {
+          title: { en: "Arafat", ar: "عرفات" },
+          body: { en: "Climb Mount Arafat, the site of the greatest day of Hajj.", ar: "اصعد جبل عرفات، موضع الركن الأعظم من أركان الحج." },
+        },
+      ],
+    },
+    value: [
+      {
+        title: { en: "Confident pilgrims", ar: "حاجّ أكثر ثقة" },
+        body: {
+          en: "Knowing the sites and the sequence of rites in advance reduces confusion and anxiety on the trip.",
+          ar: "معرفة الأماكن وترتيب المناسك مسبقًا تقلّل الارتباك والقلق أثناء الرحلة.",
+        },
+      },
+      {
+        title: { en: "Better preparation programs", ar: "برامج توعية أفضل" },
+        body: {
+          en: "A practical tool for Hajj and Umrah operators and awareness campaigns, beyond lectures and leaflets.",
+          ar: "أداة عملية لشركات الحج والعمرة وحملات التوعية، تتجاوز المحاضرات والنشرات.",
+        },
+      },
+      {
+        title: { en: "Learning for every age", ar: "تعلّم لكل الأعمار" },
+        body: {
+          en: "Students and children understand the fifth pillar of Islam by seeing and visiting it, not only reading.",
+          ar: "يفهم الطلبة والأطفال الركن الخامس من أركان الإسلام بالمشاهدة والزيارة، لا بالقراءة فقط.",
+        },
+      },
+      {
+        title: { en: "Closer to the holy sites", ar: "قريبًا من المشاعر" },
+        body: {
+          en: "People who can't travel yet can still experience the places they long to visit.",
+          ar: "من لم يتيسّر له السفر بعد، يستطيع أن يعيش أجواء الأماكن التي يشتاق إليها.",
+        },
+      },
+    ],
+    audience: {
+      en: ["Pilgrims", "Hajj & Umrah operators", "Awareness campaigns", "Schools", "Islamic centres"],
+      ar: ["الحجّاج والمعتمرون", "شركات الحج والعمرة", "حملات التوعية", "المدارس", "المراكز الإسلامية"],
+    },
+    platforms: { en: ["Web", "Standalone apps", "Unity"], ar: ["الويب", "تطبيقات مستقلة", "Unity"] },
+    motto: {
+      en: "Live the journey before the journey.",
+      ar: "عِش الرحلة قبل أن تبدأ الرحلة.",
+    },
   },
   {
     slug: "hijra-vr",
-    category: "vr",
-    image: "/projects/hijra.jpg",
+    theme: "amber",
+    cover: "/projects/hijra/cover.jpg",
+    video: "/projects/hijra/video.mp4",
+    gallery: [
+      { src: "/projects/hijra/makkah.jpg", caption: { en: "Makkah at the time of the Hijra", ar: "مكّة في زمن الهجرة" } },
+      { src: "/projects/hijra/night.jpg", caption: { en: "The night of the Hijra", ar: "ليلة الهجرة" } },
+      { src: "/projects/hijra/cave.jpg", caption: { en: "The Cave of Thawr", ar: "غار ثور" } },
+      { src: "/projects/hijra/madinah.jpg", caption: { en: "Arriving in Madinah", ar: "الوصول إلى المدينة المنوّرة" } },
+    ],
     title: { en: "Hijra VR Experience", ar: "تجربة الهجرة النبوية بالواقع الافتراضي" },
-    description: {
-      en: "A story-driven VR journey that follows the Hijra of Prophet Muhammad (PBUH) from Makkah to Madinah through interactive historical environments.",
-      ar: "رحلة قصصية بالواقع الافتراضي تتتبّع هجرة النبي ﷺ من مكة إلى المدينة عبر بيئات تاريخية تفاعلية.",
+    kind: { en: "Story-driven VR experience", ar: "تجربة قصصية بالواقع الافتراضي" },
+    tagline: {
+      en: "Relive the Hijra of Prophet Muhammad (PBUH) from Makkah to Madinah through interactive historical environments and storytelling.",
+      ar: "عِش هجرة النبي ﷺ من مكّة إلى المدينة عبر بيئات تاريخية تفاعلية وسرد قصصي.",
     },
-    tags: { en: ["VR", "History", "Storytelling"], ar: ["واقع افتراضي", "تاريخ", "سرد قصصي"] },
-    link: { kind: "video", href: "/projects/hijra.mp4" },
-  },
-  {
-    slug: "webxr-science-labs",
-    category: "simulation",
-    image: "/projects/chemistry.jpg",
-    imageFit: "contain",
-    title: { en: "WebXR Science Simulations", ar: "محاكاة العلوم عبر WebXR" },
-    description: {
-      en: "Physics, chemistry and biology VR simulations that run straight in the Meta Quest browser, with no installation.",
-      ar: "محاكاة واقع افتراضي في الفيزياء والكيمياء والأحياء تعمل مباشرة في متصفّح Meta Quest، دون أي تثبيت.",
+    hook: {
+      en: "What if students could live the Hijra, not just read about it?",
+      ar: "ماذا لو عاش الطلبة أحداث الهجرة النبوية، بدل أن يقرؤوها فقط؟",
     },
-    tags: { en: ["VR", "Science", "WebXR"], ar: ["واقع افتراضي", "علوم", "WebXR"] },
-    link: { kind: "video", href: "https://youtu.be/sJeJFmW6sQ0" },
-  },
-  {
-    slug: "digestive-system",
-    category: "simulation",
-    title: { en: "Digestive System Simulation", ar: "محاكاة الجهاز الهضمي" },
-    description: {
-      en: "An interactive biology simulation that follows food through the digestive system, running in the browser.",
-      ar: "محاكاة أحياء تفاعلية تتتبّع رحلة الطعام عبر الجهاز الهضمي، وتعمل مباشرة في المتصفّح.",
+    challenge: {
+      en: "The Seerah is usually taught through text and lectures. Students memorise names, dates and places, but find it hard to picture the events, the distances and what the journey really meant.",
+      ar: "تُدرَّس السيرة النبوية غالبًا بالنصوص والمحاضرات. يحفظ الطلبة الأسماء والتواريخ والأماكن، لكن يصعب عليهم تخيّل الأحداث والمسافات وما عنته تلك الرحلة حقًّا.",
     },
-    tags: { en: ["Simulation", "Biology", "Web"], ar: ["محاكاة", "أحياء", "ويب"] },
-    link: {
-      kind: "live",
-      href: "https://ula-material-media-dev.s3.amazonaws.com/Food%20Digestion%20Simulation/index.html",
+    solution: {
+      en: "A story-driven VR journey that follows the Hijra event by event, from Makkah to the Cave of Thawr to Madinah, in recreated historical environments with characters and narration.",
+      ar: "رحلة قصصية بالواقع الافتراضي تتتبّع الهجرة حدثًا بعد حدث، من مكّة إلى غار ثور إلى المدينة المنوّرة، في بيئات تاريخية مُعاد بناؤها مع شخصيات وسرد صوتي.",
     },
-  },
-  {
-    slug: "meta-mall",
-    category: "vr",
-    image: "/projects/meta-mall.jpg",
-    imageFit: "contain",
-    title: { en: "Meta Mall", ar: "ميتا مول" },
-    description: {
-      en: "A standalone multiplayer VR mall with real estate and home décor showrooms that visitors explore together.",
-      ar: "مول افتراضي متعدّد المستخدمين بمعارض للعقارات والديكور المنزلي يتجوّل فيها الزوّار معًا.",
+    features: [
+      {
+        icon: "book",
+        title: { en: "Storytelling", ar: "سرد قصصي" },
+        body: {
+          en: "The events unfold in order with narration, so the story is easy to follow and remember.",
+          ar: "تتوالى الأحداث بترتيبها مع سرد صوتي، فتسهل متابعة القصة وتذكّرها.",
+        },
+      },
+      {
+        icon: "landmark",
+        title: { en: "Historical environments", ar: "بيئات تاريخية" },
+        body: {
+          en: "Makkah, the desert route, the Cave of Thawr and Madinah, recreated as they were 1,400 years ago.",
+          ar: "مكّة وطريق الصحراء وغار ثور والمدينة المنوّرة، كما كانت قبل 1400 عام.",
+        },
+      },
+      {
+        icon: "moon",
+        title: { en: "Key moments", ar: "لحظات فارقة" },
+        body: {
+          en: "Stand in the scene on the night of the Hijra, inside the cave and on arrival in Madinah.",
+          ar: "قف في قلب المشهد ليلة الهجرة، وداخل الغار، ولحظة الوصول إلى المدينة.",
+        },
+      },
+      {
+        icon: "devices",
+        title: { en: "Web and standalone apps", ar: "على الويب وكتطبيقات" },
+        body: {
+          en: "Runs in the browser and as standalone apps for classrooms, events and exhibitions.",
+          ar: "يعمل في المتصفّح وكتطبيقات مستقلة، للصفوف والفعاليات والمعارض.",
+        },
+      },
+    ],
+    steps: {
+      title: { en: "The journey", ar: "الرحلة" },
+      heading: { en: "From Makkah to Madinah", ar: "من مكّة إلى المدينة المنوّرة" },
+      items: [
+        {
+          title: { en: "Makkah", ar: "مكّة" },
+          body: { en: "Explore Makkah and its streets at the time of the Prophet (PBUH).", ar: "تجوّل في مكّة وطرقاتها في زمن النبي ﷺ." },
+        },
+        {
+          title: { en: "The night of the Hijra", ar: "ليلة الهجرة" },
+          body: { en: "Witness the night the Quraysh gathered outside the house.", ar: "اشهد الليلة التي تجمّعت فيها قريش أمام البيت." },
+        },
+        {
+          title: { en: "The Cave of Thawr", ar: "غار ثور" },
+          body: { en: "Step inside the cave where the Prophet (PBUH) and Abu Bakr took refuge.", ar: "ادخل الغار الذي آوى إليه النبي ﷺ وأبو بكر رضي الله عنه." },
+        },
+        {
+          title: { en: "Arriving in Madinah", ar: "الوصول إلى المدينة" },
+          body: { en: "Reach Madinah among its palm groves at the end of the journey.", ar: "اختتم الرحلة بالوصول إلى المدينة المنوّرة بين بساتين النخيل." },
+        },
+      ],
     },
-    tags: { en: ["VR", "Multiplayer", "Meta Quest"], ar: ["واقع افتراضي", "متعدّد المستخدمين", "Meta Quest"] },
-    link: { kind: "video", href: "https://youtu.be/d43BAZKLBVw" },
-  },
-  {
-    slug: "web-ar-atom",
-    category: "ar",
-    image: "/projects/atom.jpg",
-    imageFit: "contain",
-    title: { en: "Web AR Atom Visualizer", ar: "مستكشف الذرّة بالواقع المعزّز" },
-    description: {
-      en: "Students place interactive 3D atom models in their room from a mobile browser and explore protons, neutrons and electrons.",
-      ar: "يضع الطلبة نماذج ذرّات تفاعلية ثلاثية الأبعاد في غرفتهم من متصفّح الهاتف، ويستكشفون البروتونات والنيوترونات والإلكترونات.",
+    value: [
+      {
+        title: { en: "Lessons that stay", ar: "دروس تبقى في الذاكرة" },
+        body: {
+          en: "Living the events in place makes the Seerah memorable far beyond a textbook page.",
+          ar: "عيش الأحداث في أماكنها يجعل السيرة النبوية حاضرة في الذاكرة أكثر بكثير من صفحة في كتاب.",
+        },
+      },
+      {
+        title: { en: "Curriculum brought to life", ar: "منهج ينبض بالحياة" },
+        body: {
+          en: "A ready-made companion for Islamic education and history lessons in schools.",
+          ar: "رفيق جاهز لدروس التربية الإسلامية والتاريخ في المدارس.",
+        },
+      },
+      {
+        title: { en: "Values, not just facts", ar: "قيم لا معلومات فقط" },
+        body: {
+          en: "Sacrifice, trust and companionship become real when students see the journey unfold.",
+          ar: "التضحية والثقة والصحبة تصبح قيمًا حيّة حين يرى الطلبة الرحلة أمامهم.",
+        },
+      },
+      {
+        title: { en: "Engaging for every audience", ar: "جاذبة لكل الفئات" },
+        body: {
+          en: "Suited to Hijri New Year events, museums, exhibitions and family programs.",
+          ar: "مناسبة لفعاليات رأس السنة الهجرية والمتاحف والمعارض والبرامج العائلية.",
+        },
+      },
+    ],
+    audience: {
+      en: ["Schools", "Islamic education teachers", "Islamic centres", "Museums & exhibitions", "Families"],
+      ar: ["المدارس", "معلّمو التربية الإسلامية", "المراكز الإسلامية", "المتاحف والمعارض", "العائلات"],
     },
-    tags: { en: ["AR", "Chemistry", "WebAR"], ar: ["واقع معزّز", "كيمياء", "WebAR"] },
-    link: { kind: "video", href: "https://www.youtube.com/shorts/vuz7TPo7Q8g" },
-  },
-  {
-    slug: "interactive-ar-book",
-    category: "ar",
-    image: "/projects/ar-book.jpg",
-    imageFit: "contain",
-    title: { en: "Interactive AR Book Platform", ar: "منصّة الكتاب التفاعلي بالواقع المعزّز" },
-    description: {
-      en: "Upload a PDF book and link AR experiences to its pages, so images come alive in a 3D viewer or in AR.",
-      ar: "ارفع كتابًا بصيغة PDF واربط صفحاته بتجارب واقع معزّز، لتتحوّل صوره إلى مجسّمات ثلاثية الأبعاد أو تجارب واقع معزّز.",
+    platforms: { en: ["Web", "Standalone apps", "Unity"], ar: ["الويب", "تطبيقات مستقلة", "Unity"] },
+    motto: {
+      en: "History you don't just read. History you live.",
+      ar: "تاريخ لا تقرؤه فقط، بل تعيشه.",
     },
-    tags: { en: ["AR", "Textbooks", "Web"], ar: ["واقع معزّز", "كتب مدرسية", "ويب"] },
-    link: { kind: "live", href: "https://mo-salah9.github.io/Interactive-book/" },
-  },
-  {
-    slug: "sejal",
-    category: "game",
-    image: "/projects/sejal.jpg",
-    imageFit: "contain",
-    title: { en: "Sejal Trivia", ar: "سجال" },
-    description: {
-      en: "A cross-platform Arabic trivia game for iOS, Android and the web, with sign-in and in-app purchases.",
-      ar: "لعبة أسئلة ومعلومات عامة بالعربية على iOS، Android، والويب، مع تسجيل دخول ومشتريات داخل التطبيق.",
-    },
-    tags: { en: ["Game", "Trivia", "iOS · Android · Web"], ar: ["لعبة", "معلومات عامة", "iOS · Android · ويب"] },
-    link: { kind: "live", href: "https://playsejal.com" },
-  },
-  {
-    slug: "delivery-hero",
-    category: "game",
-    image: "/projects/delivery-hero.png",
-    title: { en: "Delivery Hero", ar: "Delivery Hero" },
-    description: {
-      en: "A 3D driving and delivery game built in Unity and published on Google Play and itch.io.",
-      ar: "لعبة قيادة وتوصيل ثلاثية الأبعاد مطوّرة بمحرّك Unity، ومنشورة على متجر Google Play وموقع itch.io.",
-    },
-    tags: { en: ["Game", "Unity", "Android · Web"], ar: ["لعبة", "Unity", "Android · ويب"] },
-    link: { kind: "store", href: "https://play.google.com/store/apps/details?id=com.MohammadSalah.DeliveryHero" },
-  },
-  {
-    slug: "modular-games-platform",
-    category: "platform",
-    title: { en: "Interactive Learning Content Platform", ar: "منصّة المحتوى التعليمي التفاعلي" },
-    description: {
-      en: "A web platform that hosts Unity WebGL games, SCORM lessons and VR simulations, with one-step upload, custom branding and Meta Quest launch.",
-      ar: "منصّة ويب لاستضافة ألعاب Unity WebGL ودروس SCORM ومحاكاة الواقع الافتراضي، مع رفع بخطوة واحدة وهوية قابلة للتخصيص وتشغيل على Meta Quest.",
-    },
-    tags: { en: ["Platform", "SCORM", "Next.js"], ar: ["منصّة", "SCORM", "Next.js"] },
   },
 ];
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+/** Gradient and accent classes per theme. */
+export const themeStyles: Record<
+  ProjectTheme,
+  { text: string; frame: string; glow: string; soft: string; chip: string; dot: string; shadow: string }
+> = {
+  teal: {
+    text: "text-gradient-immersive",
+    frame: "from-cyan via-teal to-secondary",
+    glow: "bg-teal/20",
+    soft: "text-teal-soft",
+    chip: "border-teal/40 bg-teal/10 text-teal-soft",
+    dot: "from-teal to-primary",
+    shadow: "shadow-[0_40px_120px_-30px_rgb(20_184_166/0.55)]",
+  },
+  gold: {
+    text: "bg-gradient-to-r from-[#fde68a] via-[#fbbf24] to-[#f59e0b] bg-clip-text text-transparent",
+    frame: "from-[#fde68a] via-orange to-[#b45309]",
+    glow: "bg-orange/20",
+    soft: "text-[#fcd34d]",
+    chip: "border-orange/40 bg-orange/10 text-[#fcd34d]",
+    dot: "from-[#fbbf24] to-orange",
+    shadow: "shadow-[0_40px_120px_-30px_rgb(245_158_11/0.5)]",
+  },
+  amber: {
+    text: "bg-gradient-to-r from-[#fdba74] via-[#fb923c] to-pink bg-clip-text text-transparent",
+    frame: "from-[#fdba74] via-[#fb923c] to-pink",
+    glow: "bg-[#fb923c]/20",
+    soft: "text-[#fdba74]",
+    chip: "border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fdba74]",
+    dot: "from-[#fb923c] to-pink",
+    shadow: "shadow-[0_40px_120px_-30px_rgb(251_146_60/0.5)]",
+  },
+};

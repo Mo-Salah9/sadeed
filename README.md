@@ -62,7 +62,7 @@ The site follows the SADEED brand guidelines. The tokens live in the `@theme` bl
   - AR: purple/teal
   - Games: orange/pink
 
-  These are used on the Solutions cards and the portfolio labels.
+  These are used on the Solutions cards.
 
 ### Logo
 
@@ -78,19 +78,21 @@ The site follows the SADEED brand guidelines. The tokens live in the `@theme` bl
 ```
 app/
   [locale]/layout.tsx       <html lang dir>, fonts, metadata, Navbar/Footer
-  [locale]/page.tsx         Home: Hero → Solutions → Why → Projects → Process → About → Sectors → Contact
+  [locale]/page.tsx         Home: Hero → Flagship (HPLC) → Solutions → Why → Projects → Process → About → Sectors → Contact
+  [locale]/projects/[slug]  Full page for each project
   [locale]/contact/page.tsx Standalone contact page
   api/contact/route.ts      Zod validation + Resend, honeypot, rate limit
   sitemap.ts, robots.ts, icon.png, apple-icon.png, globals.css
 components/
   layout/    Navbar, Footer, LanguageSwitcher
-  sections/  Hero, Solutions, WhyImmersive, Portfolio(+Grid), Process, About, Sectors, Contact(+Form)
+  sections/  Hero, Flagship, Solutions, WhyImmersive, Portfolio, Process, About, Sectors, Contact(+Form)
+  project/   ProjectPage (full project page), ProjectCard, featureIcons
   three/     HeroVisual (capability check + inline SVG fallback), HeroScene (R3F)
   ui/        Logo, Button, Container, SectionHeading, Reveal, SocialIcon, JsonLd
-data/projects.ts            Portfolio entries
+data/projects.ts            Projects: all bilingual content, media paths and color themes
 messages/ar.json, en.json   All UI text
 lib/                        site.ts (contact info, nav), seo.ts, contact-schema.ts, fonts.ts
-public/brand/               Logo symbol · public/og/ Open Graph images · public/placeholders/ placeholder art
+public/brand/               Logo symbol · public/og/ Open Graph images · public/projects/ project media
 ```
 
 ---
@@ -99,25 +101,18 @@ public/brand/               Logo symbol · public/og/ Open Graph images · publi
 
 - **Text:** all of it is in `messages/ar.json` and `messages/en.json`, which must have the same keys. TypeScript checks keys against `en.json`, so a typo fails the build.
 - **Contact details, social links, navigation:** `lib/site.ts`.
-- **Portfolio:** `data/projects.ts`. Add an image (1200×800 `.webp`) to `public/` and an entry:
+- **Projects:** `data/projects.ts`. Each project shows as a card on the home page and gets a full page at `/[locale]/projects/<slug>` (video, challenge and solution, features, steps, screenshots, value, audience). To add one:
+  1. Put its media in `public/projects/<folder>/`: `cover.jpg`, `video.mp4` and four screenshots (16:10 works best).
+  2. Copy an existing entry in `data/projects.ts` and change the text. Every field is bilingual (`{ en, ar }`); `theme` picks the colors (`teal`, `gold`, `amber`).
+  3. `flagship: true` (on one project only) features it in its own section right after the hero, `components/sections/Flagship.tsx`.
 
-```ts
-{
-  slug: "my-new-project",
-  category: "vr", // "vr" | "simulation" | "ar" | "game" | "platform"
-  image: "/projects/my-new-project.webp", // optional: omit for a branded gradient cover
-  title: { en: "My New Project", ar: "مشروعي الجديد" },
-  description: { en: "One or two sentences…", ar: "جملة أو جملتان…" },
-  tags: { en: ["VR", "Science"], ar: ["واقع افتراضي", "علوم"] },
-},
-```
+  The page headings ("The challenge", "Why it matters"…) are under `project` in `messages/*.json`. The sitemap picks up new projects automatically.
 
 **Arabic copy tip:** don't attach "و" directly to English words, as in "Meta Quest وPico". Mixed-direction text renders in the wrong order. Use Arabic commas instead: "Meta Quest، Pico".
 
 ### Placeholder content to replace before launch
 
 - Phone, email and social URLs in `lib/site.ts`
-- The flagship project (HPLC Virtual Laboratory) has its own section, `components/sections/Flagship.tsx`, with text under `flagship` in `messages/*.json` and media in `public/projects/hplc/`
 - The "Why immersive" figures, which come from PwC's 2020 VR study (cited on the page)
 
 ---

@@ -40,77 +40,6 @@
     "flagshipBadge": "New",
     "flagshipPill": "HPLC Virtual Laboratory"
   },
-  "flagship": {
-    "eyebrow": "Our flagship project",
-    "badge": "New",
-    "title": "HPLC Virtual Laboratory",
-    "question": "What if every pharmacy student could have their own HPLC laboratory?",
-    "problem": "HPLC is one of the most challenging topics in pharmacy education. The equipment costs tens of thousands of dollars, so hands-on training is expensive and limited. We built an immersive virtual lab that puts a complete instrument in every student's hands.",
-    "chips": {
-      "quest": "Meta Quest 3",
-      "hands": "Real hand tracking",
-      "voice": "Arabic & English voice",
-      "workflow": "Complete analysis, start to finish"
-    },
-    "videoLabel": "HPLC Virtual Laboratory: full hands-on walkthrough",
-    "videoCaption": "Watch the full experience (3 min)",
-    "features": {
-      "hands": {
-        "title": "Operate it with your hands",
-        "description": "Press buttons, turn dials and valves, slide the column into place and use the pipette. No controllers needed."
-      },
-      "prepare": {
-        "title": "Prepare real samples",
-        "description": "Pipette, dilute, mix, filter and cap the sample, then load the vial and run a complete analysis."
-      },
-      "visualize": {
-        "title": "See the invisible",
-        "description": "Watch molecules separate inside the column and reach the detector as peaks on a live chromatogram."
-      },
-      "voice": {
-        "title": "Arabic & English guidance",
-        "description": "Spoken instructions in both languages, switchable at any moment without losing progress."
-      }
-    },
-    "workflowEyebrow": "The practical",
-    "workflowTitle": "A complete HPLC analysis, step by step",
-    "steps": {
-      "power": {
-        "title": "Power on",
-        "description": "Switch on the instrument, then start the water supply and degassing on the pump."
-      },
-      "flow": {
-        "title": "Set the flow",
-        "description": "Turn the flow knob by hand until the display reads 0.60 mL/min."
-      },
-      "column": {
-        "title": "Install the column",
-        "description": "Open the oven, slide the column cartridge into its seat and set the temperature."
-      },
-      "sample": {
-        "title": "Prepare the sample",
-        "description": "Pipette, dilute, mix, filter and cap the apple juice sample."
-      },
-      "inject": {
-        "title": "Load and inject",
-        "description": "Place the vial in the autosampler, set the volume and turn the injection valve."
-      },
-      "results": {
-        "title": "Read the results",
-        "description": "Follow the bands through the column and identify each peak on the chromatogram."
-      }
-    },
-    "gallery": {
-      "lab": "The virtual analytical sciences laboratory",
-      "column": "Sugars separating inside the column",
-      "pump": "Pump panel and instrument controls, operated by hand",
-      "results": "Live chromatogram and results"
-    },
-    "motto": "Making the invisible visible, and the expensive accessible.",
-    "audience": "Built for pharmacy, chemistry, biotechnology and food science programs. Bring it to your university or training centre.",
-    "ctaDemo": "Request a demo",
-    "ctaWatch": "Watch the experience"
-  },
   "solutions": {
     "eyebrow": "Our solutions",
     "title": "Immersive learning, built for real classrooms",
@@ -177,23 +106,29 @@
   "portfolio": {
     "eyebrow": "Our work",
     "title": "Projects that make learning stick",
-    "subtitle": "A selection of experiences we have designed and built for learners of all ages.",
-    "all": "All",
-    "filterLabel": "Filter projects by technology",
-    "categories": {
-      "vr": "Virtual Reality",
-      "ar": "Augmented Reality",
-      "game": "Games",
-      "simulation": "Simulations",
-      "platform": "Platforms"
-    },
+    "subtitle": "Immersive experiences we designed and built, each with a clear purpose. Open a project to see what it does and the value it delivers."
+  },
+  "project": {
     "flagship": "Flagship project",
-    "links": {
-      "video": "Watch video",
-      "live": "Try it live",
-      "store": "Get the app",
-      "flagship": "Explore the lab"
-    }
+    "new": "New",
+    "viewProject": "Explore the project",
+    "exploreFull": "Explore the full project",
+    "watchVideo": "Watch the video",
+    "watchAgain": "Watch again",
+    "requestDemo": "Request a demo",
+    "allProjects": "All projects",
+    "videoCaption": "Watch the full experience",
+    "challenge": "The challenge",
+    "solution": "Our solution",
+    "featuresEyebrow": "The experience",
+    "featuresTitle": "What it offers",
+    "galleryEyebrow": "Inside the experience",
+    "valueEyebrow": "Benefit & value",
+    "valueTitle": "Why it matters",
+    "audienceTitle": "Who it's for",
+    "ctaText": "Bring this experience to your institution. We'll set up a live demo for your team.",
+    "moreEyebrow": "More projects",
+    "moreTitle": "Explore our other projects"
   },
   "process": {
     "eyebrow": "How we work",
