@@ -7,6 +7,9 @@ import { heroFallbackSvg } from "./heroFallbackSvg";
 // three.js is only downloaded when the device passes the capability check below
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
+/** Set for the rest of the visit once the 3D scene has proven too slow on this device. */
+const TOO_SLOW_KEY = "hero3d-too-slow";
+
 type NavigatorWithHints = Navigator & {
   deviceMemory?: number;
   connection?: { saveData?: boolean; effectiveType?: string };
@@ -22,8 +25,11 @@ function canRender3D(): boolean {
   if ((nav.hardwareConcurrency ?? 0) < 4) return false;
   if (nav.deviceMemory !== undefined && nav.deviceMemory < 4) return false;
   try {
+    if (sessionStorage.getItem(TOO_SLOW_KEY)) return false;
     const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+    // Refuse software rendering: without a real GPU the scene would make the whole page lag
+    const options = { failIfMajorPerformanceCaveat: true };
+    return Boolean(canvas.getContext("webgl2", options) || canvas.getContext("webgl", options));
   } catch {
     return false;
   }
@@ -56,6 +62,16 @@ export function HeroVisual({ alt }: { alt: string }) {
     };
   }, []);
 
+  const onTooSlow = () => {
+    setReady(false);
+    setEnable3D(false);
+    try {
+      sessionStorage.setItem(TOO_SLOW_KEY, "1");
+    } catch {
+      // Storage blocked: the check simply runs again on the next visit to this page
+    }
+  };
+
   return (
     <div className="relative aspect-square w-full">
       <div
@@ -66,7 +82,7 @@ export function HeroVisual({ alt }: { alt: string }) {
       />
       {enable3D && (
         <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <HeroScene onReady={() => setReady(true)} />
+          <HeroScene onReady={() => setReady(true)} onTooSlow={onTooSlow} />
         </div>
       )}
     </div>

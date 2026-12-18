@@ -21,7 +21,7 @@ export function About() {
           <div className="relative aspect-[6/5] overflow-hidden rounded-[var(--radius-card)] border border-border shadow-card">
             <Image src="/placeholders/about.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
-          <div className="absolute -bottom-6 start-6 flex items-center gap-3 rounded-2xl border border-border bg-surface/90 px-5 py-4 shadow-card backdrop-blur sm:start-10">
+          <div className="absolute -bottom-6 start-6 flex items-center gap-3 rounded-2xl border border-border bg-surface/90 px-5 py-4 shadow-card sm:start-10">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-button">
               <MapPin className="h-5 w-5 text-white" aria-hidden="true" />
             </span>

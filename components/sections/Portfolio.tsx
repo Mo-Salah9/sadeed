@@ -20,8 +20,8 @@ export function Portfolio() {
       aria-labelledby="portfolio-title"
       className="relative isolate overflow-hidden bg-surface-light py-24 sm:py-32"
     >
-      <div aria-hidden="true" className="absolute -top-40 start-1/4 -z-10 h-96 w-96 rounded-full bg-secondary/10 blur-[120px]" />
-      <div aria-hidden="true" className="absolute top-1/3 end-[5%] -z-10 h-80 w-80 rounded-full bg-orange/10 blur-[100px]" />
+      <div aria-hidden="true" className="absolute -top-40 start-1/4 -z-10 h-96 w-96 rounded-full glow text-secondary/10" />
+      <div aria-hidden="true" className="absolute top-1/3 end-[5%] -z-10 h-80 w-80 rounded-full glow text-orange/10" />
       <Container>
         <SectionHeading id="portfolio-title" tone="light" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
         <ul className="mt-14 grid gap-7 md:grid-cols-2">

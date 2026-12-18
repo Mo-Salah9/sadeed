@@ -51,9 +51,9 @@ export function Solutions() {
     <section id="solutions" aria-labelledby="solutions-title" className="relative isolate overflow-hidden bg-white py-24 sm:py-32">
       {/* Soft logo-colored light */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-32 start-[8%] h-80 w-80 rounded-full bg-cyan/15 blur-[100px]" />
-        <div className="absolute top-20 end-[6%] h-80 w-80 rounded-full bg-pink/10 blur-[100px]" />
-        <div className="absolute inset-x-0 bottom-0 mx-auto h-72 w-[40rem] max-w-full rounded-full bg-orange/10 blur-[110px]" />
+        <div className="absolute -top-32 start-[8%] h-80 w-80 rounded-full glow text-cyan/15" />
+        <div className="absolute top-20 end-[6%] h-80 w-80 rounded-full glow text-pink/10" />
+        <div className="absolute inset-x-0 bottom-0 mx-auto h-72 w-[40rem] max-w-full rounded-full glow text-orange/10" />
       </div>
 
       <Container>
@@ -74,7 +74,7 @@ export function Solutions() {
                 <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${gradient}`} />
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -top-20 -end-20 h-48 w-48 rounded-full ${tint} blur-2xl transition-transform duration-500 group-hover:scale-125`}
+                  className={`pointer-events-none absolute -top-20 -end-20 h-48 w-48 glow ${ink} opacity-10 transition-transform duration-500 group-hover:scale-125`}
                 />
 
                 <span

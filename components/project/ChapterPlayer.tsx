@@ -126,7 +126,7 @@ export function ChapterPlayer({
             poster={poster}
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             aria-label={title}
             className="aspect-video w-full bg-black object-contain"
             onTimeUpdate={onTime}

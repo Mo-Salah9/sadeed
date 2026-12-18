@@ -22,9 +22,9 @@ export function Flagship() {
     <section id="hplc" aria-labelledby="hplc-title" className="relative isolate overflow-hidden bg-bg py-24 sm:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_80%_50%_at_50%_20%,black,transparent)]" />
-        <div className={`animate-drift absolute -top-40 start-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full blur-[140px] ${theme.glow}`} />
-        <div className="animate-drift-slow absolute top-[40%] -start-40 h-[28rem] w-[28rem] rounded-full bg-primary/20 blur-[130px]" />
-        <div className="animate-drift absolute bottom-0 -end-32 h-[26rem] w-[26rem] rounded-full bg-secondary/20 blur-[130px]" />
+        <div className={`absolute -top-40 start-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full glow ${theme.glow}`} />
+        <div className="absolute top-[40%] -start-40 h-[28rem] w-[28rem] rounded-full glow text-primary/20" />
+        <div className="absolute bottom-0 -end-32 h-[26rem] w-[26rem] rounded-full glow text-secondary/20" />
       </div>
 
       <Container>
@@ -49,7 +49,7 @@ export function Flagship() {
               poster={project.cover}
               controls
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label={`${project.title[locale]}: ${t("videoCaption")}`}
               className="relative aspect-video w-full rounded-[calc(var(--radius-card)+2px)] bg-black object-contain"
             />
@@ -65,7 +65,7 @@ export function Flagship() {
             const Icon = featureIcons[f.icon];
             return (
               <Reveal as="li" key={f.icon + i} delay={i * 0.08} className="h-full">
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/[0.04] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
                   <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.frame}`} />
                   <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${theme.dot}`}>
                     <Icon className="h-6 w-6" aria-hidden="true" />

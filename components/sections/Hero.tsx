@@ -16,13 +16,13 @@ export function Hero() {
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-gradient-dark">
-      {/* Decorative, slowly drifting gradient light */}
+      {/* Decorative gradient light */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" />
-        <div className="animate-drift absolute -top-48 -end-24 h-[34rem] w-[34rem] rounded-full bg-primary/25 blur-[120px]" />
-        <div className="animate-drift-slow absolute top-[22rem] -start-40 h-[30rem] w-[30rem] rounded-full bg-secondary/25 blur-[120px]" />
-        <div className="animate-drift absolute top-[36rem] end-1/4 h-72 w-72 rounded-full bg-pink/20 blur-[100px]" />
-        <div className="animate-drift-slow absolute top-24 end-[38%] h-56 w-56 rounded-full bg-orange/15 blur-[100px]" />
+        <div className="absolute -top-48 -end-24 h-[34rem] w-[34rem] rounded-full glow text-primary/25" />
+        <div className="absolute top-[22rem] -start-40 h-[30rem] w-[30rem] rounded-full glow text-secondary/25" />
+        <div className="absolute top-[36rem] end-1/4 h-72 w-72 rounded-full glow text-pink/20" />
+        <div className="absolute top-24 end-[38%] h-56 w-56 rounded-full glow text-orange/15" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
       </div>
 
@@ -31,7 +31,7 @@ export function Hero() {
           {/* Flagship project announcement */}
           <Link
             href="/projects/hplc-virtual-lab"
-            className="group mb-5 flex w-fit items-center gap-2.5 rounded-full border border-teal/50 bg-teal/10 py-1.5 ps-1.5 pe-4 text-sm font-semibold text-white shadow-[0_0_40px_-10px_rgb(20_184_166/0.7)] backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-teal max-lg:mx-auto"
+            className="group mb-5 flex w-fit items-center gap-2.5 rounded-full border border-teal/50 bg-teal/10 py-1.5 ps-1.5 pe-4 text-sm font-semibold text-white shadow-[0_0_40px_-10px_rgb(20_184_166/0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:border-teal max-lg:mx-auto"
           >
             <span className="inline-flex items-center gap-1 rounded-full bg-gradient-button px-2.5 py-1 text-xs font-bold">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -40,7 +40,7 @@ export function Hero() {
             {t("flagshipPill")}
             <ArrowRight className="h-4 w-4 text-teal-soft transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
           </Link>
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/50 px-4 py-1.5 text-sm font-medium text-text-secondary backdrop-blur">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/50 px-4 py-1.5 text-sm font-medium text-text-secondary">
             <span className="h-2 w-2 rounded-full bg-gradient-logo" aria-hidden="true" />
             {t("eyebrow")}
           </p>

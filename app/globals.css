@@ -51,21 +51,6 @@
   --shadow-glow-orange: 0 10px 40px -12px rgb(245 158 11 / 0.5);
   --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.12);
   --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -16px rgb(15 23 42 / 0.2);
-
-  --animate-drift: drift 18s ease-in-out infinite alternate;
-  --animate-drift-slow: drift 26s ease-in-out infinite alternate-reverse;
-
-  @keyframes drift {
-    0% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(4%, -6%, 0) scale(1.08);
-    }
-    100% {
-      transform: translate3d(-5%, 4%, 0) scale(0.96);
-    }
-  }
 }
 
 /* ---------- Typography per locale ---------- */
@@ -181,6 +166,25 @@ section[id] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Soft round glow. Takes its color from the text color, e.g. `glow text-primary/25`.
+   A plain gradient shaped like a blurred disc: do not use blur-[..px] for this, because large
+   blur filters are recomputed by the GPU on every frame and make the page slow. */
+@utility glow {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background-image: radial-gradient(
+      closest-side,
+      color-mix(in srgb, currentColor 92%, transparent) 0%,
+      color-mix(in srgb, currentColor 80%, transparent) 30%,
+      color-mix(in srgb, currentColor 45%, transparent) 59%,
+      color-mix(in srgb, currentColor 14%, transparent) 81%,
+      transparent 100%
+    );
+  }
 }
 
 /* Subtle technical grid for dark sections */

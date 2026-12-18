@@ -1,6 +1,6 @@
 "use client";
 
-import { Environment, Float, Lightformer, RoundedBox } from "@react-three/drei";
+import { Environment, Float, Lightformer, PerformanceMonitor, RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -333,9 +333,10 @@ function Composition() {
   );
 }
 
-export default function HeroScene({ onReady }: { onReady?: () => void }) {
+export default function HeroScene({ onReady, onTooSlow }: { onReady?: () => void; onTooSlow?: () => void }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  const [lowRes, setLowRes] = useState(false);
 
   // Stop rendering when the hero is scrolled out of view (saves battery/CPU)
   useEffect(() => {
@@ -349,13 +350,20 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
   return (
     <div ref={wrapper} className="h-full w-full">
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={lowRes ? 1 : [1, 1.5]}
         camera={{ position: [0, 0.1, 7.9], fov: 42 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         frameloop={visible ? "always" : "never"}
         onCreated={() => onReady?.()}
         aria-hidden="true"
       >
+        {/* Low frame rate: drop the resolution first, then give up and return to the static image */}
+        <PerformanceMonitor
+          iterations={5}
+          bounds={() => [35, 60]}
+          onDecline={() => (lowRes ? onTooSlow?.() : setLowRes(true))}
+        />
+
         <ambientLight intensity={0.35} />
         <directionalLight position={[3, 5, 4]} intensity={1.6} />
         <pointLight position={[-4, -1, 3]} intensity={30} color={PURPLE} />

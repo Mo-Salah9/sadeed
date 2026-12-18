@@ -2,7 +2,7 @@
 
 Bilingual (Arabic RTL / English LTR) website for **SADEED: Interactive E-Learning Solutions** (سديد | حلول تعليمية تفاعلية): VR, AR and educational games.
 
-**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · next-intl · React Three Fiber + drei · Framer Motion · React Hook Form + Zod · Resend
+**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · next-intl · React Three Fiber + drei · React Hook Form + Zod · Resend
 
 ---
 
@@ -124,15 +124,18 @@ public/brand/               Logo symbol · public/og/ Open Graph images · publi
   - viewport ≥ 768px
   - ≥ 4 CPU cores
   - ≥ 4 GB memory, when reported
-  - WebGL available
+  - hardware-accelerated WebGL available
   - no `prefers-reduced-motion`
   - no Save-Data or 2G
 
   Rendering pauses when the hero is off screen.
 - **Animations:**
   - The scroll reveal (`Reveal.tsx`) is progressive enhancement. Content is visible in the server HTML and only hidden by JavaScript if it's below the fold.
-  - The hero background glows drift slowly.
   - All motion is disabled under `prefers-reduced-motion`.
+- **Performance:**
+  - Background glows use the `glow` utility (a plain gradient). Avoid `blur-[..px]` and `backdrop-blur`: the GPU recomputes them every frame, which makes scrolling slow.
+  - If the 3D hero runs at a low frame rate, it lowers its resolution, then returns to the static illustration for the rest of the visit.
+  - Videos use `preload="none"`, so nothing but the poster downloads until someone presses play.
 - **Fonts:** the Arabic heading font (Tajawal) uses `display: swap`, so headings always show in the brand font. The Arabic body font (Cairo) uses `display: optional`, because its fallback metrics differ enough that a late swap would shift the layout. Arabic text never gets letter-spacing (see `:lang(ar)` in `globals.css`), because spacing breaks the joins between Arabic letters.
 - **Contact form:** the same Zod schema runs in the browser and on the server. A honeypot field catches bots, and there's an in-memory rate limit of 5 requests per 10 minutes per IP. `?service=vr|ar|games|demo` pre-selects the dropdown; the Solutions cards use this.
 - **SEO:** per-locale title and description, canonical URL, hreflang + `x-default`, Open Graph and Twitter cards, `sitemap.xml`, `robots.txt`, and Organization JSON-LD.

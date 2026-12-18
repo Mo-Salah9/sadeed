@@ -45,7 +45,7 @@ export function ProjectCard({
               {labels.flagship}
             </span>
           ) : null}
-          <span className="absolute bottom-4 start-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-white/25">
+          <span className="absolute bottom-4 start-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-white/25">
             <Play className="h-5 w-5 fill-current" aria-hidden="true" />
           </span>
         </div>

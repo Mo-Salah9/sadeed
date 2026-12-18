@@ -12,7 +12,6 @@
     "@hookform/resolvers": "^7.0.7",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "framer-motion": "^14.14.0",
     "lucide-react": "^1.75.0",
     "next": "15.5.29",
     "next-intl": "^4.15.1",

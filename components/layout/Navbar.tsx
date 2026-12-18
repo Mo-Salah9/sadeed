@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -63,7 +62,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "border-b border-border/60 bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
+        solid ? "border-b border-border/60 bg-bg/95" : "border-b border-transparent"
       }`}
     >
       <Container className="flex h-18 items-center justify-between gap-4">
@@ -72,7 +71,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label={t("primary")} className="hidden lg:block">
-          <ul className="flex items-center gap-1 rounded-full border border-border/70 bg-surface/40 p-1 backdrop-blur">
+          <ul className="flex items-center gap-1 rounded-full border border-border/70 bg-surface/40 p-1">
             {navItems.map((item) => {
               const isActive = isHome && active === item;
               return (
@@ -112,17 +111,17 @@ export function Navbar() {
         </div>
       </Container>
 
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            id="mobile-menu"
-            aria-label={t("primary")}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-border/60 bg-bg/95 backdrop-blur-xl lg:hidden"
-          >
+      {/* Always rendered so it can open and close with CSS alone; `inert` keeps it out of reach while closed */}
+      <nav
+        id="mobile-menu"
+        aria-label={t("primary")}
+        inert={!open}
+        className={`grid bg-bg/95 transition-[grid-template-rows,opacity,visibility] duration-250 lg:hidden ${
+          open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="border-t border-border/60">
             <Container className="py-4">
               <ul className="flex flex-col gap-1">
                 {navItems.map((item) => (
@@ -145,9 +144,9 @@ export function Navbar() {
                 {t("contact")}
               </Link>
             </Container>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      </nav>
     </header>
   );
 }

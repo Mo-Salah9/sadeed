@@ -32,10 +32,10 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
       {/* Hero */}
       <header className="relative isolate overflow-hidden bg-bg pt-28 pb-16 sm:pt-32">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <Image src={project.cover} alt="" fill priority sizes="100vw" className="object-cover opacity-20 blur-md" />
+          <Image src={project.cover} alt="" fill priority sizes="256px" className="object-cover opacity-20 blur-md" />
           <div className="absolute inset-0 bg-gradient-to-b from-bg/60 via-bg/85 to-bg" />
           <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_10%,black,transparent)]" />
-          <div className={`animate-drift absolute -top-40 start-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full blur-[140px] ${theme.glow}`} />
+          <div className={`absolute -top-40 start-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full glow ${theme.glow}`} />
         </div>
 
         <Container>
@@ -64,7 +64,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
             <p className="mx-auto mt-4 max-w-3xl text-base text-pretty text-text-secondary sm:text-lg">{L(project.tagline)}</p>
             <ul className="mt-7 flex flex-wrap justify-center gap-2.5">
               {project.platforms[locale].map((p) => (
-                <li key={p} className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-medium text-text-secondary backdrop-blur">
+                <li key={p} className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-medium text-text-secondary">
                   {p}
                 </li>
               ))}
@@ -123,7 +123,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
                 poster={project.cover}
                 controls
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-label={`${L(project.title)}: ${t("videoCaption")}`}
                 className="relative aspect-video w-full rounded-[calc(var(--radius-card)+2px)] bg-black object-contain"
               />
@@ -177,7 +177,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
               const Icon = featureIcons[f.icon];
               return (
                 <Reveal as="li" key={f.icon + i} delay={i * 0.08} className="h-full">
-                  <div className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
+                  <div className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/[0.04] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
                     <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.frame}`} />
                     <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${theme.dot}`}>
                       <Icon className="h-6 w-6" aria-hidden="true" />
@@ -237,8 +237,8 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
 
       {/* Value */}
       <section className="relative isolate overflow-hidden bg-surface-light py-20 sm:py-28">
-        <div aria-hidden="true" className="absolute -top-32 start-1/4 -z-10 h-96 w-96 rounded-full bg-secondary/10 blur-[120px]" />
-        <div aria-hidden="true" className="absolute bottom-0 end-[5%] -z-10 h-80 w-80 rounded-full bg-primary/10 blur-[100px]" />
+        <div aria-hidden="true" className="absolute -top-32 start-1/4 -z-10 h-96 w-96 rounded-full glow text-secondary/10" />
+        <div aria-hidden="true" className="absolute bottom-0 end-[5%] -z-10 h-80 w-80 rounded-full glow text-primary/10" />
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-2.5 text-sm font-semibold text-blue-ink">
@@ -281,7 +281,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
       <section className="bg-bg py-20 sm:py-24">
         <Container>
           <Reveal className="relative overflow-hidden rounded-[calc(var(--radius-card)+8px)] border border-white/10 bg-gradient-dark px-6 py-16 text-center sm:px-12">
-            <div aria-hidden="true" className={`pointer-events-none absolute -bottom-24 start-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full blur-[100px] ${theme.glow}`} />
+            <div aria-hidden="true" className={`pointer-events-none absolute -bottom-24 start-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full glow ${theme.glow}`} />
             <Sparkles className={`relative mx-auto h-8 w-8 ${theme.soft}`} aria-hidden="true" />
             <p className="relative mx-auto mt-5 max-w-3xl font-heading text-3xl font-extrabold text-balance text-white sm:text-5xl">
               {L(project.motto)}

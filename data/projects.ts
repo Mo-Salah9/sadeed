@@ -469,7 +469,7 @@ export const themeStyles: Record<
   teal: {
     text: "text-gradient-immersive",
     frame: "from-cyan via-teal to-secondary",
-    glow: "bg-teal/20",
+    glow: "text-teal/20",
     soft: "text-teal-soft",
     chip: "border-teal/40 bg-teal/10 text-teal-soft",
     dot: "from-teal to-primary",
@@ -478,7 +478,7 @@ export const themeStyles: Record<
   gold: {
     text: "bg-gradient-to-r from-[#fde68a] via-[#fbbf24] to-[#f59e0b] bg-clip-text text-transparent",
     frame: "from-[#fde68a] via-orange to-[#b45309]",
-    glow: "bg-orange/20",
+    glow: "text-orange/20",
     soft: "text-[#fcd34d]",
     chip: "border-orange/40 bg-orange/10 text-[#fcd34d]",
     dot: "from-[#fbbf24] to-orange",
@@ -487,7 +487,7 @@ export const themeStyles: Record<
   amber: {
     text: "bg-gradient-to-r from-[#fdba74] via-[#fb923c] to-pink bg-clip-text text-transparent",
     frame: "from-[#fdba74] via-[#fb923c] to-pink",
-    glow: "bg-[#fb923c]/20",
+    glow: "text-[#fb923c]/20",
     soft: "text-[#fdba74]",
     chip: "border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fdba74]",
     dot: "from-[#fb923c] to-pink",
