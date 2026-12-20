@@ -87,7 +87,7 @@ export const projects: Project[] = [
     kind: { en: "VR science simulation", ar: "محاكاة علمية بالواقع الافتراضي" },
     tagline: {
       en: "An immersive VR lab where pharmacy students operate a realistic HPLC with their own hands and watch molecules separate inside the column.",
-      ar: "مختبر واقع افتراضي غامر يشغّل فيه طلبة الصيدلة جهاز HPLC واقعيًا بأيديهم، ويشاهدون انفصال الجزيئات داخل العمود.",
+      ar: "مختبر واقع افتراضي يشغّل فيه طلبة الصيدلة جهاز HPLC واقعيًا بأيديهم، ويشاهدون انفصال الجزيئات داخل العمود.",
     },
     hook: {
       en: "What if every pharmacy student could have their own HPLC laboratory?",
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       { src: "/projects/hajj/arafat.jpg", caption: { en: "Mount Arafat", ar: "جبل عرفات" } },
     ],
     title: { en: "Hajj & Umrah VR Experience", ar: "تجربة الحج والعمرة بالواقع الافتراضي" },
-    kind: { en: "Immersive VR journey", ar: "رحلة غامرة بالواقع الافتراضي" },
+    kind: { en: "Immersive VR journey", ar: "رحلة تفاعلية بالواقع الافتراضي" },
     tagline: {
       en: "Walk through the holy sites and the rites of Hajj and Umrah, from the Masjid al-Haram to Mount Arafat, before you ever travel.",
       ar: "تجوّل في المشاعر المقدّسة وتعرّف على مناسك الحج والعمرة، من المسجد الحرام إلى جبل عرفات، قبل أن تسافر.",
