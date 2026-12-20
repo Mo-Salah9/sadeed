@@ -1,11 +1,11 @@
 {
   "meta": {
     "siteName": "SADEED",
-    "title": "SADEED | Interactive E-Learning Solutions",
-    "description": "SADEED builds virtual reality experiences, augmented reality solutions and educational games that transform how schools, universities and organizations teach and train.",
-    "ogAlt": "SADEED: Interactive E-Learning Solutions",
+    "title": "SADEED | Immersive VR & AR Training Solutions",
+    "description": "SADEED builds VR training simulations, AR guidance and training games that help companies, training centres, hospitals and universities train people faster and more safely.",
+    "ogAlt": "SADEED: Immersive Training Solutions",
     "contactTitle": "Contact Us | SADEED",
-    "contactDescription": "Partner with SADEED on VR, AR and educational game projects for your school, university or organization. Request a demo today."
+    "contactDescription": "Partner with SADEED on VR, AR and game-based training for your company, training centre or institution. Request a demo today."
   },
   "nav": {
     "skipToContent": "Skip to main content",
@@ -24,71 +24,71 @@
     "hplc": "HPLC Lab"
   },
   "hero": {
-    "eyebrow": "AR · VR · Educational Games",
-    "titleStart": "Transforming education through",
-    "titleHighlight": "interactive technology",
-    "tagline": "Interactive E-Learning Solutions",
-    "description": "We design immersive VR experiences, AR learning tools and educational games that help learners understand more, remember longer and practise safely.",
-    "ctaPrimary": "Explore Our Solutions",
-    "ctaSecondary": "View Our Work",
+    "eyebrow": "VR · AR · Training Games",
+    "titleStart": "Train your people with",
+    "titleHighlight": "immersive simulations",
+    "tagline": "Immersive Training Solutions",
+    "description": "We build VR simulations, AR guides and training games that let your teams practise real procedures, equipment and safety drills, with no risk and no downtime.",
+    "ctaPrimary": "Explore Training Solutions",
+    "ctaSecondary": "See Our Work",
     "chips": {
-      "vr": "Virtual Reality",
-      "ar": "Augmented Reality",
-      "games": "Educational Games"
+      "vr": "VR Simulations",
+      "ar": "AR Guidance",
+      "games": "Training Games"
     },
     "visualAlt": "3D illustration of a VR headset rising from an open book on a beam of light, surrounded by a graduation cap, an atom and colorful pixels",
     "flagshipBadge": "New",
     "flagshipPill": "HPLC Virtual Laboratory"
   },
   "solutions": {
-    "eyebrow": "Our solutions",
-    "title": "Immersive learning, built for real classrooms",
-    "subtitle": "Three ways we bring lessons to life, all designed with educators, delivered in Arabic and English, and built to run on the devices you already have.",
+    "eyebrow": "Training solutions",
+    "title": "Hands-on training, without the risk or the cost",
+    "subtitle": "Three ways we turn procedures, equipment and skills into practice your teams can repeat, in Arabic and English, on the devices you already have.",
     "learnMore": "Discuss this solution",
     "items": {
       "vr": {
-        "title": "Virtual Reality Experiences",
-        "description": "Step inside the lesson with virtual labs, field trips and training simulations for standalone headsets.",
+        "title": "VR Training Simulations",
+        "description": "Put trainees inside realistic labs, plants and work sites to operate equipment and rehearse procedures and emergencies on standalone headsets.",
         "features": {
-          "one": "Virtual labs & classrooms",
-          "two": "Medical, technical & safety simulations",
+          "one": "Equipment & procedure simulations",
+          "two": "Safety & emergency drills",
           "three": "Meta Quest, Pico & PC VR"
         }
       },
       "ar": {
-        "title": "Augmented Reality Solutions",
-        "description": "Bring textbooks, models and equipment to life on phones and tablets with interactive 3D overlays.",
+        "title": "AR Guidance & Job Aids",
+        "description": "Overlay step-by-step instructions and 3D models on real equipment, on phones and tablets, for on-the-job learning and maintenance.",
         "features": {
-          "one": "Interactive scientific models",
-          "two": "AR-enabled textbooks & posters",
+          "one": "Step-by-step equipment guides",
+          "two": "3D models & interactive manuals",
           "three": "iOS, Android & WebAR"
         }
       },
       "games": {
-        "title": "Educational Games & Interactive Learning",
-        "description": "Game-based learning that turns practice into play, with challenges, rewards and progress tracking.",
+        "title": "Training Games & Skills Assessment",
+        "description": "Game-based modules that turn practice into measurable skill, with realistic scenarios, scoring and progress tracking.",
         "features": {
-          "one": "Curriculum-aligned challenges",
-          "two": "Gamified assessments",
-          "three": "Teacher dashboards & analytics"
+          "one": "Scenario-based challenges",
+          "two": "Skills assessment & reports",
+          "three": "Trainer dashboards & analytics"
         }
       }
     }
   },
   "why": {
-    "eyebrow": "Why immersive learning",
+    "eyebrow": "Why immersive training",
     "title": "Learning by doing, not just watching",
-    "subtitle": "Immersive learning puts students inside the lesson. That changes how much they remember and how ready they feel.",
+    "subtitle": "Immersive training puts people inside the task. That changes how fast they learn, how much they remember and how ready they feel on the job.",
     "items": {
       "speed": {
         "value": "4×",
         "label": "Faster to train",
-        "description": "Learners complete hands-on modules faster than with classroom instruction alone."
+        "description": "Trainees complete hands-on modules faster than with classroom training alone."
       },
       "confidence": {
         "value": "+275%",
         "label": "More confident",
-        "description": "Learners feel more confident applying what they practised in a realistic environment."
+        "description": "Trainees feel more confident applying what they practised in a realistic environment."
       },
       "safe": {
         "value": "0",
@@ -98,15 +98,15 @@
       "focus": {
         "value": "4×",
         "label": "More focused",
-        "description": "Headsets remove distractions, so learners stay on task far longer than on a laptop screen."
+        "description": "Headsets remove distractions, so trainees stay on task far longer than on a laptop screen."
       }
     },
     "note": "Figures from PwC, \"The Effectiveness of Virtual Reality Soft Skills Training in the Enterprise\" (2020), compared with classroom learners. Results vary by context and program design."
   },
   "portfolio": {
     "eyebrow": "Our work",
-    "title": "Projects that make learning stick",
-    "subtitle": "Immersive experiences we designed and built, each with a clear purpose. Open a project to see what it does and the value it delivers."
+    "title": "Projects that build real skills",
+    "subtitle": "Immersive experiences we designed and built, each with a clear training purpose. Open a project to see what it does and the value it delivers."
   },
   "project": {
     "flagship": "Flagship project",
@@ -126,7 +126,7 @@
     "valueEyebrow": "Benefit & value",
     "valueTitle": "Why it matters",
     "audienceTitle": "Who it's for",
-    "ctaText": "Bring this experience to your institution. We'll set up a live demo for your team.",
+    "ctaText": "Bring this experience to your team or institution. We'll set up a live demo.",
     "moreEyebrow": "More projects",
     "moreTitle": "Explore our other projects",
     "lessonEyebrow": "The full practical",
@@ -146,11 +146,11 @@
   "process": {
     "eyebrow": "How we work",
     "title": "From idea to impact",
-    "subtitle": "A clear, collaborative process with your educators at every step.",
+    "subtitle": "A clear, collaborative process with your trainers and subject-matter experts at every step.",
     "steps": {
       "discover": {
         "title": "Discover",
-        "description": "We meet your educators and experts to define learning outcomes, audience, hardware and success metrics."
+        "description": "We meet your trainers and experts to define the skills, the trainees, the hardware and how success will be measured."
       },
       "design": {
         "title": "Design",
@@ -162,71 +162,75 @@
       },
       "deploy": {
         "title": "Deploy & Support",
-        "description": "Installation, teacher training, analytics and ongoing updates so the experience keeps delivering value."
+        "description": "Installation, trainer onboarding, analytics and ongoing updates so the training keeps delivering results."
       }
     }
   },
   "about": {
     "eyebrow": "About SADEED",
-    "title": "Our mission is to transform how the Arab world learns",
-    "body1": "SADEED is a team of educators, 3D artists and Unity engineers based in Amman, Jordan. We turn curricula, procedures and complex concepts into interactive experiences that learners can see, touch and explore.",
-    "body2": "We work closely with teachers, subject-matter experts and decision-makers, so every experience is pedagogically sound, culturally relevant and fully bilingual.",
+    "title": "Our mission is to transform how the Arab world trains and learns",
+    "body1": "SADEED is a team of educators, 3D artists and Unity engineers based in Amman, Jordan. We turn procedures, equipment and complex skills into interactive training that people can see, touch and practise.",
+    "body2": "We work closely with trainers, subject-matter experts and decision-makers, so every experience is accurate, true to the job and fully bilingual.",
     "missionTitle": "Mission",
-    "mission": "Make high-quality immersive learning accessible to every classroom and training centre in the Arab world.",
+    "mission": "Make high-quality immersive training accessible to every company, training centre and institution in the Arab world.",
     "approachTitle": "Approach",
-    "approach": "Learning outcomes first, technology second. We measure success by what learners can do afterwards.",
+    "approach": "Skills first, technology second. We measure success by what trainees can do afterwards.",
     "locationLabel": "Based in",
     "location": "Amman, Jordan",
     "highlights": {
       "bilingual": "Arabic & English by default",
-      "curriculum": "Curriculum-aligned content",
+      "curriculum": "Built with your experts",
       "devices": "Headsets, tablets & web"
     }
   },
   "sectors": {
     "eyebrow": "Who we work with",
-    "title": "Built for institutions that shape learners",
+    "title": "Built for organizations that develop people",
     "items": {
-      "schools": {
-        "title": "Schools",
-        "description": "Curriculum-aligned VR and AR lessons in science, geography and history."
+      "corporate": {
+        "title": "Companies & industry",
+        "description": "Onboarding, equipment operation, safety and technical skills training that scales across sites and teams."
+      },
+      "training": {
+        "title": "Training centres",
+        "description": "Ready-to-run VR and AR modules that add hands-on practice to your courses and programs."
       },
       "universities": {
-        "title": "Universities",
-        "description": "Virtual labs and simulations for medicine, engineering and applied sciences."
+        "title": "Universities & healthcare",
+        "description": "Virtual labs and procedure simulations for medicine, pharmacy, engineering and applied sciences."
       },
       "government": {
         "title": "Government",
-        "description": "National-scale education and awareness programs for ministries and public bodies."
+        "description": "Workforce development, civil defence and awareness programs for ministries and public bodies."
       },
-      "corporate": {
-        "title": "Businesses",
-        "description": "Onboarding, safety and technical skills training that scales across teams."
+      "schools": {
+        "title": "Schools",
+        "description": "Curriculum-aligned VR and AR lessons in science, geography and history."
       }
     }
   },
   "contact": {
     "eyebrow": "Let's collaborate",
-    "title": "Bring interactive learning to your institution",
-    "subtitle": "Schools, universities and businesses: tell us about your goals or request a live demo. We usually reply within one business day.",
+    "title": "Bring immersive training to your organization",
+    "subtitle": "Companies, training centres and institutions: tell us what your teams need to learn, or request a live demo. We usually reply within one business day.",
     "form": {
       "name": "Full name",
       "namePlaceholder": "e.g. Lina Haddad",
       "email": "Email",
       "emailPlaceholder": "you@organization.com",
       "organization": "Organization",
-      "organizationPlaceholder": "School, university or company",
+      "organizationPlaceholder": "Company, training centre or institution",
       "service": "Solution of interest",
       "servicePlaceholder": "Select a solution",
       "services": {
-        "vr": "Virtual Reality Experiences",
-        "ar": "Augmented Reality Solutions",
-        "games": "Educational Games & Interactive Learning",
+        "vr": "VR Training Simulations",
+        "ar": "AR Guidance & Job Aids",
+        "games": "Training Games & Skills Assessment",
         "demo": "Request a demo",
         "other": "Something else"
       },
       "message": "Message",
-      "messagePlaceholder": "Tell us about your learners, goals and timeline…",
+      "messagePlaceholder": "Tell us about your trainees, the skills they need and your timeline…",
       "optional": "(optional)",
       "submit": "Send message",
       "sending": "Sending…",
@@ -254,7 +258,7 @@
     }
   },
   "footer": {
-    "tagline": "Interactive e-learning solutions: VR, AR and educational games, designed and built in Amman, Jordan.",
+    "tagline": "Immersive training solutions: VR simulations, AR guidance and training games, designed and built in Amman, Jordan.",
     "explore": "Explore",
     "solutions": "Solutions",
     "contact": "Contact",

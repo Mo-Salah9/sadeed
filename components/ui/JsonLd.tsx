@@ -21,7 +21,7 @@ export async function OrganizationJsonLd({ locale }: { locale: Locale }) {
       addressLocality: locale === "ar" ? "عمّان" : "Amman",
       addressCountry: "JO",
     },
-    sameAs: siteConfig.socials.map((s) => s.href),
+    ...(siteConfig.socials.length > 0 && { sameAs: siteConfig.socials.map((s) => s.href) }),
   };
 
   return (

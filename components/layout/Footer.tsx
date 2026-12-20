@@ -27,21 +27,23 @@ export function Footer() {
             <Logo size={44} />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-text-muted">{t("tagline")}</p>
-          <ul className="flex gap-2">
-            {siteConfig.socials.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-button)] border border-border bg-surface/50 text-text-secondary transition hover:-translate-y-0.5 hover:border-primary/60 hover:text-white"
-                >
-                  <SocialIcon id={s.id} className="h-4 w-4" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          {siteConfig.socials.length > 0 && (
+            <ul className="flex gap-2">
+              {siteConfig.socials.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-button)] border border-border bg-surface/50 text-text-secondary transition hover:-translate-y-0.5 hover:border-primary/60 hover:text-white"
+                  >
+                    <SocialIcon id={s.id} className="h-4 w-4" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <nav aria-labelledby="footer-explore">
