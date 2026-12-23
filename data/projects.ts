@@ -24,6 +24,8 @@ export type Project = {
   lesson?: {
     video: string;
     poster: string;
+    note?: Localized;
+    guide?: { href: string; label: Localized };
     chapters: { start: number; title: Localized }[];
     subtitles: Record<Locale, string>;
   };
@@ -204,6 +206,357 @@ export const projects: Project[] = [
       en: "Making the invisible visible, and the expensive accessible.",
       ar: "نجعل غير المرئي مرئيًا، والمكلف في متناول الجميع.",
     },
+  },
+  {
+    slug: "tablet-manufacturing-vr",
+    theme: "teal",
+    cover: "/projects/tablet/cover.jpg",
+    video: "/projects/tablet/lesson.mp4",
+    lesson: {
+      guide: {
+        href: "/projects/tablet/factory.html",
+        label: { en: "Explore the interactive station guide", ar: "استكشف دليل المحطات التفاعلي" },
+      },
+      video: "/projects/tablet/lesson.mp4",
+      poster: "/projects/tablet/cover.jpg",
+      subtitles: {
+        ar: "/projects/tablet/ar.vtt",
+        en: "/projects/tablet/en.vtt"
+      },
+      chapters: [
+        {
+          start: 0,
+          title: {
+            en: "Introduction",
+            ar: "المقدّمة"
+          }
+        },
+        {
+          start: 10.37,
+          title: {
+            en: "Airlock",
+            ar: "غرفة الدخول"
+          }
+        },
+        {
+          start: 23.43,
+          title: {
+            en: "Dispensing",
+            ar: "وزن المواد"
+          }
+        },
+        {
+          start: 44.17,
+          title: {
+            en: "Granulation",
+            ar: "التحبيب"
+          }
+        },
+        {
+          start: 65.37,
+          title: {
+            en: "Fluid bed drying",
+            ar: "التجفيف بالطبقة المميّعة"
+          }
+        },
+        {
+          start: 99.27,
+          title: {
+            en: "Sizing",
+            ar: "توحيد حجم الحبيبات"
+          }
+        },
+        {
+          start: 116.67,
+          title: {
+            en: "Final blend",
+            ar: "المزج النهائي"
+          }
+        },
+        {
+          start: 141.1,
+          title: {
+            en: "Compression",
+            ar: "كبس الأقراص"
+          }
+        },
+        {
+          start: 241.6,
+          title: {
+            en: "Film coating",
+            ar: "التغليف الفيلمي"
+          }
+        },
+        {
+          start: 267.43,
+          title: {
+            en: "Physical tests",
+            ar: "الفحوص الفيزيائية"
+          }
+        },
+        {
+          start: 291.83,
+          title: {
+            en: "Friability",
+            ar: "الهشاشة"
+          }
+        },
+        {
+          start: 317.87,
+          title: {
+            en: "Disintegration",
+            ar: "التفتّت"
+          }
+        },
+        {
+          start: 336.2,
+          title: {
+            en: "Dissolution",
+            ar: "الانحلال"
+          }
+        },
+        {
+          start: 367.97,
+          title: {
+            en: "Blister packing",
+            ar: "تعبئة الشريط وتغليفه"
+          }
+        },
+        {
+          start: 411.17,
+          title: {
+            en: "Batch record",
+            ar: "سجلّ الدفعة"
+          }
+        }
+      ],
+      note: {
+        en: "Select a chapter to replay a station. The walkthrough uses English narration and simulated readings for training only.",
+        ar: "اختر فصلًا لإعادة مشاهدة أي محطة. التعليق الصوتي بالإنجليزية مع ترجمة عربية، وجميع القراءات محاكاة للتدريب فقط."
+      }
+    },
+    gallery: [
+      {
+        src: "/projects/tablet/pour.jpg",
+        caption: {
+          en: "Adding a measured portion to the balance cup",
+          ar: "وزن المكوّن على الميزان"
+        }
+      },
+      {
+        src: "/projects/tablet/die.jpg",
+        caption: {
+          en: "A cutaway of a die during filling",
+          ar: "مقطع داخل القالب أثناء التعبئة"
+        }
+      },
+      {
+        src: "/projects/tablet/coat.jpg",
+        caption: {
+          en: "Tablets tumbling in the coating pan",
+          ar: "دوران الأقراص في حوض التغليف"
+        }
+      },
+      {
+        src: "/projects/tablet/carton.jpg",
+        caption: {
+          en: "The sealed pouch inside its carton",
+          ar: "الكيس المحكم داخل العلبة"
+        }
+      }
+    ],
+    title: {
+      en: "Tablet Manufacturing VR",
+      ar: "تصنيع الأقراص الدوائية بالواقع الافتراضي"
+    },
+    kind: {
+      en: "Pharmacy training",
+      ar: "تدريب صيدلاني"
+    },
+    tagline: {
+      en: "Follow one batch through 14 stations, from weighing powder to sealing a six-tablet blister.",
+      ar: "تتبّع دفعة واحدة عبر ١٤ محطة، من وزن المسحوق إلى إغلاق شريط يحتوي على ستة أقراص."
+    },
+    hook: {
+      en: "Would you let a batch move forward if its moisture reading was too high?",
+      ar: "هل تسمح بانتقال الدفعة إلى المرحلة التالية إذا تجاوزت رطوبتها الحدّ المطلوب؟"
+    },
+    challenge: {
+      en: "On a factory visit, students can watch the line run. They rarely get to stop it, investigate a failed check and try again.",
+      ar: "في الزيارة الميدانية يشاهد الطلبة خطّ الإنتاج، لكن نادرًا ما تتاح لهم فرصة إيقافه وفهم سبب إخفاق الفحص ثم إعادة المحاولة."
+    },
+    solution: {
+      en: "In this Meta Quest 3 simulation, students take responsibility for batch B04. They operate the machines, read the results and decide when to proceed or hold the batch.",
+      ar: "في هذه المحاكاة على Meta Quest 3 يتولّى الطلبة مسؤولية الدفعة B04. يشغّلون الآلات ويقرؤون النتائج ويقرّرون متى يتابعون العمل ومتى يوقفون الدفعة مؤقتًا."
+    },
+    features: [
+      {
+        icon: "hand",
+        title: {
+          en: "Handle the equipment",
+          ar: "شغّل المعدات بيديك"
+        },
+        body: {
+          en: "Weigh materials, tilt a scoop and load the press using tracked hands or controllers.",
+          ar: "زِن المواد وأمِل المغرفة ولقّم المكبس باستخدام تتبّع اليدين أو وحدات التحكّم."
+        }
+      },
+      {
+        icon: "eye",
+        title: {
+          en: "Look inside the press",
+          ar: "شاهد ما يحدث داخل المكبس"
+        },
+        body: {
+          en: "Slow down the rotary press. Follow a single die as the punches compress the powder and eject the tablet.",
+          ar: "أبطئ حركة المكبس الدوّار وتابع قالبًا واحدًا أثناء ضغط المسحوق وإخراج القرص."
+        }
+      },
+      {
+        icon: "flask",
+        title: {
+          en: "Make a quality decision",
+          ar: "اتخذ قرارًا بناءً على القياسات"
+        },
+        body: {
+          en: "A sample reads 5% moisture against a 3% training limit. Hold the batch, dry it again and check the new reading.",
+          ar: "تبلغ رطوبة العيّنة ٥٪ والحدّ التدريبي ٣٪. أوقف الدفعة مؤقتًا وأعد التجفيف ثم تحقّق من القراءة الجديدة."
+        }
+      },
+      {
+        icon: "book",
+        title: {
+          en: "Trace the batch",
+          ar: "تتبّع الدفعة"
+        },
+        body: {
+          en: "Check the printed code against the order. Catch the mismatch before packing and signing the training record.",
+          ar: "قارِن الرمز المطبوع بأمر التصنيع واكتشف الخطأ قبل التغليف وتوقيع سجلّ التدريب."
+        }
+      }
+    ],
+    steps: {
+      title: {
+        en: "The process",
+        ar: "مراحل التصنيع"
+      },
+      heading: {
+        en: "From powder to a packed carton",
+        ar: "من المسحوق إلى العلبة النهائية"
+      },
+      items: [
+        {
+          title: {
+            en: "Enter and weigh",
+            ar: "الدخول والوزن"
+          },
+          body: {
+            en: "Check line clearance, scan a pass and weigh the ingredients.",
+            ar: "تحقّق من خلوّ الخط وامسح بطاقة الدخول وزِن المكوّنات."
+          }
+        },
+        {
+          title: {
+            en: "Form the granules",
+            ar: "التحبيب والتجفيف"
+          },
+          body: {
+            en: "Add binder, start the mixer and sample the dried granules.",
+            ar: "أضف المادة الرابطة وشغّل الخلّاط وخذ عيّنة من الحبيبات المجفّفة."
+          }
+        },
+        {
+          title: {
+            en: "Size and blend",
+            ar: "الطحن والمزج"
+          },
+          body: {
+            en: "Fit the screen, mill the granules and compare three blend samples.",
+            ar: "ركّب المنخل واطحن الحبيبات ثم قارن نتائج ثلاث عيّنات من الخليط."
+          }
+        },
+        {
+          title: {
+            en: "Press and coat",
+            ar: "الكبس والتغليف الفيلمي"
+          },
+          body: {
+            en: "Follow a tablet through compression, ejection and film coating.",
+            ar: "تابع القرص أثناء الكبس والإخراج ثم تغليفه بطبقة رقيقة."
+          }
+        },
+        {
+          title: {
+            en: "Test the tablets",
+            ar: "فحص الأقراص"
+          },
+          body: {
+            en: "Check mass, thickness, breaking force, friability, disintegration and dissolution.",
+            ar: "افحص الكتلة والسماكة وقوة الكسر والهشاشة والتفتّت والانحلال."
+          }
+        },
+        {
+          title: {
+            en: "Pack and sign",
+            ar: "التعبئة والتوثيق"
+          },
+          body: {
+            en: "Seal six tablets in a blister, correct the lot code and close the carton.",
+            ar: "أحكم إغلاق شريط الستة أقراص وصحّح رقم الدفعة وأغلق العلبة."
+          }
+        }
+      ]
+    },
+    value: [
+      {
+        title: {
+          en: "Repeat a difficult step",
+          ar: "إعادة الخطوات الصعبة"
+        },
+        body: {
+          en: "Repeat a run without consuming materials or taking a production machine offline.",
+          ar: "أعد التجربة دون استهلاك مواد أو تعطيل آلة إنتاج."
+        }
+      },
+      {
+        title: {
+          en: "Discuss the evidence",
+          ar: "مناقشة النتائج"
+        },
+        body: {
+          en: "Use the signed training record to review decisions and retries with an instructor.",
+          ar: "راجِع القرارات والمحاولات مع المدرّس بالاستعانة بسجلّ التدريب الموقّع."
+        }
+      }
+    ],
+    audience: {
+      en: [
+        "Pharmacy students",
+        "Pharmacy educators",
+        "Graduate trainees"
+      ],
+      ar: [
+        "طلبة الصيدلة",
+        "مدرّسو الصيدلة",
+        "المتدرّبون حديثو التخرّج"
+      ]
+    },
+    platforms: {
+      en: [
+        "Meta Quest 3",
+        "Hand tracking",
+        "Controllers"
+      ],
+      ar: [
+        "Meta Quest 3",
+        "تتبّع اليدين",
+        "وحدات التحكّم"
+      ]
+    },
+    motto: {
+      en: "Every batch decision starts with a measurement.",
+      ar: "كلّ قرار بشأن الدفعة يبدأ بقياس."
+    }
   },
   {
     slug: "hajj-umrah-vr",

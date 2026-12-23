@@ -110,9 +110,16 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
                   subtitles: t("player.subtitles"),
                   previous: t("player.previous"),
                   next: t("player.next"),
-                  note: t("player.note"),
+                  note: project.lesson.note ? L(project.lesson.note) : t("player.note"),
                 }}
               />
+              {project.lesson.guide && (
+                <p className="mt-6 text-center">
+                  <a href={project.lesson.guide.href} className="font-bold text-white underline decoration-primary underline-offset-4">
+                    {L(project.lesson.guide.label)}
+                  </a>
+                </p>
+              )}
             </div>
           ) : (
           <div id="video" className="mx-auto mt-14 max-w-5xl scroll-mt-28">
@@ -308,7 +315,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
         <Container>
           <Eyebrow>{t("moreEyebrow")}</Eyebrow>
           <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">{t("moreTitle")}</h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
               <li key={p.slug}>
                 <ProjectCard project={p} locale={locale} labels={{ view: t("viewProject"), flagship: t("flagship") }} />

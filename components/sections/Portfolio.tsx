@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
 import type { Locale } from "@/i18n/routing";
 
-/** Our projects: the flagship as a wide card, the others below. Each card opens the project's full page. */
+/** Full lessons use wide cards. Each card opens the project's full page. */
 export function Portfolio() {
   const t = useTranslations("portfolio");
   const p = useTranslations("project");
@@ -26,8 +26,8 @@ export function Portfolio() {
         <SectionHeading id="portfolio-title" tone="light" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
         <ul className="mt-14 grid gap-7 md:grid-cols-2">
           {ordered.map((project, i) => (
-            <Reveal as="li" key={project.slug} delay={i * 0.08} className={project.flagship ? "md:col-span-2" : undefined}>
-              <ProjectCard project={project} locale={locale} labels={labels} wide={project.flagship} />
+            <Reveal as="li" key={project.slug} delay={i * 0.08} className={project.lesson ? "md:col-span-2" : undefined}>
+              <ProjectCard project={project} locale={locale} labels={labels} wide={Boolean(project.lesson)} />
             </Reveal>
           ))}
         </ul>
