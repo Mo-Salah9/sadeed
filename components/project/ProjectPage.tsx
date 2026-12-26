@@ -1,4 +1,5 @@
 import { ArrowLeft, CheckCircle2, Lightbulb, Play, Sparkles, Target } from "lucide-react";
+import { PatientPreview } from "./PatientPreview";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/Button";
@@ -24,6 +25,9 @@ function Eyebrow({ children, className = "" }: { children: React.ReactNode; clas
 export function ProjectPage({ project, locale }: { project: Project; locale: Locale }) {
   const t = useTranslations("project");
   const theme = themeStyles[project.theme];
+  const lessonTitle = project.patientPreview
+    ? (locale === "ar" ? "أربع زيارات في عيادة الأسنان" : "Four visits to the virtual clinic")
+    : t("lessonTitle");
   const others = projects.filter((p) => p.slug !== project.slug);
   const L = (v: Record<Locale, string>) => v[locale];
 
@@ -92,13 +96,13 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
           {project.lesson ? (
             <div id="video" className="mt-16 scroll-mt-24">
               <div className="mx-auto mb-8 max-w-3xl text-center">
-                <Eyebrow className="justify-center">{t("lessonEyebrow")}</Eyebrow>
-                <h2 className="mt-3 text-2xl font-bold text-white sm:text-4xl">{t("lessonTitle")}</h2>
+                <Eyebrow className="justify-center">{project.patientPreview ? (locale === "ar" ? "جولة في العيادة" : "Clinic walkthrough") : t("lessonEyebrow")}</Eyebrow>
+                <h2 className="mt-3 text-2xl font-bold text-white sm:text-4xl">{lessonTitle}</h2>
               </div>
               <ChapterPlayer
                 src={project.lesson.video}
                 poster={project.lesson.poster}
-                title={`${L(project.title)}: ${t("lessonTitle")}`}
+                title={`${L(project.title)}: ${lessonTitle}`}
                 chapters={project.lesson.chapters.map((c) => ({ start: c.start, title: L(c.title) }))}
                 subtitles={{ src: project.lesson.subtitles[locale], lang: locale, label: t("subtitlesLanguage") }}
                 subtitlesOn={locale === "ar"}
@@ -141,6 +145,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
             </p>
           </div>
           )}
+          {project.patientPreview && <PatientPreview locale={locale} />}
         </Container>
       </header>
 

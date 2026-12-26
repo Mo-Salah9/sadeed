@@ -20,6 +20,7 @@ export type Project = {
   cover: string;
   /** Short video: shown on the home page, and on the project page when there is no `lesson`. */
   video: string;
+  patientPreview?: boolean;
   /** Full lesson with chapters and subtitles, shown in a chapter player on the project page. */
   lesson?: {
     video: string;
@@ -557,6 +558,106 @@ export const projects: Project[] = [
       en: "Every batch decision starts with a measurement.",
       ar: "كلّ قرار بشأن الدفعة يبدأ بقياس."
     }
+  },
+  {
+    slug: "dental-skills-vr",
+    theme: "teal",
+    cover: "/projects/dental-skills-vr/cover.webp",
+    patientPreview: true,
+    video: "/projects/dental-skills-vr/walkthrough.mp4",
+    lesson: {
+      video: "/projects/dental-skills-vr/walkthrough.mp4",
+      poster: "/projects/dental-skills-vr/poster.webp",
+      subtitles: { en: "/projects/dental-skills-vr/en.vtt", ar: "/projects/dental-skills-vr/ar.vtt" },
+      note: { en: "Captured in Unity with simulated controls and synthetic English voices.", ar: "سُجّلت هذه الجولة داخل Unity باستخدام محاكاة لأدوات التحكم وأصوات إنجليزية مولّدة." },
+      chapters: [
+        { start: 0, title: { en: "Inside the virtual clinic", ar: "داخل العيادة الافتراضية" } },
+        { start: 7.2, title: { en: "Adam’s chipped tooth", ar: "آدم وكسر السنّ الأمامية" } },
+        { start: 21.48, title: { en: "Mirror and camera", ar: "المرآة والكاميرا" } },
+        { start: 31.12, title: { en: "Consent and the stop signal", ar: "الموافقة وإشارة التوقّف" } },
+        { start: 52, title: { en: "Restoration and review", ar: "الترميم ومراجعة النتيجة" } },
+        { start: 75.32, title: { en: "Omar’s crown shade", ar: "اختيار لون تاج عمر" } },
+        { start: 90.32, title: { en: "Daniel’s plaque check", ar: "فحص اللويحة عند دانيال" } },
+        { start: 106.56, title: { en: "Samir’s periodontal chart", ar: "مخطّط دواعم الأسنان لسمير" } },
+        { start: 123.08, title: { en: "Feedback and handover", ar: "التقييم وتسليم الحالة" } },
+      ],
+    },
+    title: { en: "Dental Skills VR", ar: "عيادة طب الأسنان الافتراضية" },
+    kind: { en: "VR clinical training", ar: "تدريب سريري بالواقع الافتراضي" },
+    tagline: {
+      en: "Four patients visit a virtual dental clinic. Students take a history, work with instruments and discuss their decisions with a tutor.",
+      ar: "أربعة مرضى يزورون عيادة أسنان افتراضية. يستمع الطالب إلى شكوى كل مريض، ويستخدم الأدوات، ويناقش قراراته مع المشرف.",
+    },
+    hook: {
+      en: "Adam raises his hand while you’re repairing his tooth. What do you do next?",
+      ar: "رفع آدم يده وأنت ترمّم سنّه. ما الخطوة التالية؟",
+    },
+    challenge: {
+      en: "During an examination, students must keep the tooth in view, control an instrument and stay alert to the patient. Practising these skills together takes repeated time at the chair.",
+      ar: "على الطالب أن يحافظ على وضوح الرؤية ويتحكّم بالأداة وينتبه للمريض في الوقت نفسه. ويحتاج الجمع بين هذه المهارات إلى تكرار التدريب على كرسي العيادة.",
+    },
+    solution: {
+      en: "Dental Skills VR brings those tasks into one visit on Meta Quest 3. Each fictional patient has a different concern. Learners can repeat the encounter and review their first decisions with an instructor.",
+      ar: "تجمع المحاكاة هذه المهام في زيارة واحدة على نظارة Meta Quest 3. لكل مريض افتراضي شكوى مختلفة، ويستطيع الطالب إعادة الزيارة ومراجعة اختياراته الأولى مع المدرّس.",
+    },
+    features: [
+      {
+        icon: "users",
+        title: { en: "Patient communication", ar: "التواصل مع المريض" },
+        body: { en: "Listen to a spoken concern, ask a follow-up question and request consent. Pause when Adam signals for a break.", ar: "استمع إلى الشكوى، واطرح سؤالاً إضافياً واطلب الموافقة. توقّف عندما يرفع آدم يده طالباً الاستراحة." },
+      },
+      {
+        icon: "hand",
+        title: { en: "Chairside controls", ar: "أجهزة العيادة" },
+        body: { en: "Adjust the chair and light. Pick up an instrument with a tracked hand or the controller grip and guide its tip with your wrist.", ar: "اضبط الكرسي والمصباح. أمسك الأداة بيدك أو بقبضة وحدة التحكّم ووجّه طرفها بحركة معصمك." },
+      },
+      {
+        icon: "eye",
+        title: { en: "Indirect vision", ar: "الرؤية غير المباشرة" },
+        body: { en: "Tilt the dental mirror to find the inner edge of a tooth. A magnified live view helps students see how small movements change the result.", ar: "أمِل المرآة لرؤية الحافة الداخلية للسن، وراقب على الشاشة المكبّرة كيف تتغيّر الصورة مع كل حركة دقيقة." },
+      },
+      {
+        icon: "book",
+        title: { en: "Instructor review", ar: "المراجعة مع المشرف" },
+        body: { en: "Review first choices, interruptions and elapsed time. Each patient also has three follow-up questions with a separate score.", ar: "راجع الإجابات الأولى ومرات فقدان الثبات وزمن الزيارة. لكل حالة ثلاثة أسئلة إضافية بدرجة منفصلة." },
+      },
+    ],
+    steps: {
+      title: { en: "Four appointments", ar: "أربع زيارات" },
+      heading: { en: "What students practise", ar: "مهارات يتدرّب عليها الطالب" },
+      items: [
+        {
+          title: { en: "Adam · A chipped incisor", ar: "آدم • كسر في القاطع" },
+          body: { en: "Photograph the edge, identify the tooth and carry out a simulated composite restoration under supervision.", ar: "صوّر الحافة وحدّد رقم السن، ثم تدرّب على ترميمه بالكومبوزيت تحت الإشراف." },
+        },
+        {
+          title: { en: "Omar · A new crown", ar: "عمر • تاج جديد" },
+          body: { en: "Compare three shade tabs under consistent light and prepare a note for the laboratory.", ar: "قارن ثلاث عينات لونية تحت إضاءة ثابتة واكتب ملاحظة للمختبر." },
+        },
+        {
+          title: { en: "Daniel · Bleeding on brushing", ar: "دانيال • نزف عند التفريش" },
+          body: { en: "Reveal plaque, brush the stained areas, use suction and compare two full-mouth records.", ar: "اكشف اللويحة بالصبغة ونظّف البقع بالفرشاة واستخدم الشفّاط، ثم قارن سجلّين لكامل الفم." },
+        },
+        {
+          title: { en: "Samir · Gum recession", ar: "سمير • انحسار اللثة" },
+          body: { en: "Position a UNC-15 probe, read a six-site chart and explain the findings to a tutor.", ar: "وجّه مسبار UNC-15، واقرأ قياسات ستة مواضع واشرح النتائج للمشرف." },
+        },
+      ],
+    },
+    gallery: [
+      { src: "/projects/dental-skills-vr/clinic.webp", caption: { en: "Chair, delivery unit and examination light", ar: "الكرسي ووحدة الأدوات ومصباح الفحص" } },
+      { src: "/projects/dental-skills-vr/stop.webp", caption: { en: "Adam signals for a break", ar: "آدم يطلب التوقّف بإشارة من يده" } },
+      { src: "/projects/dental-skills-vr/monitor.webp", caption: { en: "Before and after the simulated repair", ar: "مقارنة قبل الترميم الافتراضي وبعده" } },
+      { src: "/projects/dental-skills-vr/review.webp", caption: { en: "An end-of-visit review question", ar: "سؤال للمراجعة في نهاية الزيارة" } },
+    ],
+    value: [
+      { title: { en: "Repeat a difficult movement", ar: "تكرار الحركة الصعبة" }, body: { en: "Repeat the appointment and compare how often the instrument lost its position.", ar: "أعد الزيارة وقارن عدد المرات التي فقدت فيها ثبات الأداة." } },
+      { title: { en: "Explain a decision", ar: "تفسير القرار" }, body: { en: "An instructor can revisit the first answer even after a learner corrects it.", ar: "يستطيع المشرف مناقشة الإجابة الأولى حتى بعد أن يصحّحها الطالب." } },
+      { title: { en: "Connect practice to coursework", ar: "ربط التدريب بالمساق" }, body: { en: "The cases support supervised teaching in restorative dentistry, crown work and periodontology. Measurements and patient findings are simulated.", ar: "تدعم الحالات التدريس بإشراف المدرّس في طب الأسنان التحفّظي والتيجان وأمراض اللثة. القياسات والنتائج افتراضية." } },
+    ],
+    audience: { en: ["Dental students", "Clinical instructors", "University simulation labs"], ar: ["طلبة طب الأسنان", "المشرفون السريريّون", "مختبرات المحاكاة الجامعية"] },
+    platforms: { en: ["Meta Quest 3", "English audio and interface"], ar: ["Meta Quest 3", "الصوت والواجهة بالإنجليزية"] },
+    motto: { en: "A precise hand still needs to notice a raised hand.", ar: "مهما دقّت حركة يدك، انتبه ليد المريض حين ترتفع." },
   },
   {
     slug: "hajj-umrah-vr",
