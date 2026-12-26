@@ -18,8 +18,9 @@ export type Project = {
   /** The headline project: featured on the home page right after the hero. Set on one project only. */
   flagship?: boolean;
   cover: string;
-  /** Short video: shown on the home page, and on the project page when there is no `lesson`. */
+  /** Short video. Setting highlights features it above the full lesson as well. */
   video: string;
+  highlights?: { poster: string; subtitles: Localized; title: Localized };
   patientPreview?: boolean;
   /** Full lesson with chapters and subtitles, shown in a chapter player on the project page. */
   lesson?: {
@@ -564,7 +565,12 @@ export const projects: Project[] = [
     theme: "teal",
     cover: "/projects/dental-skills-vr/cover.webp",
     patientPreview: true,
-    video: "/projects/dental-skills-vr/walkthrough.mp4",
+    video: "/projects/dental-skills-vr/showcase.mp4",
+    highlights: {
+      poster: "/projects/dental-skills-vr/showcase-poster.webp",
+      subtitles: { en: "/projects/dental-skills-vr/showcase.en.vtt", ar: "/projects/dental-skills-vr/showcase.ar.vtt" },
+      title: { en: "Dental Skills VR highlights · 52 seconds", ar: "أبرز لقطات عيادة الأسنان الافتراضية · ٥٢ ثانية" },
+    },
     lesson: {
       video: "/projects/dental-skills-vr/walkthrough.mp4",
       poster: "/projects/dental-skills-vr/poster.webp",

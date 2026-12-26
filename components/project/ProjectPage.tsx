@@ -1,4 +1,5 @@
 import { ArrowLeft, CheckCircle2, Lightbulb, Play, Sparkles, Target } from "lucide-react";
+import { MediaGroup } from "./MediaGroup";
 import { PatientPreview } from "./PatientPreview";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -26,7 +27,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
   const t = useTranslations("project");
   const theme = themeStyles[project.theme];
   const lessonTitle = project.patientPreview
-    ? (locale === "ar" ? "أربع زيارات في عيادة الأسنان" : "Four visits to the virtual clinic")
+    ? (locale === "ar" ? "الجولة الكاملة في العيادة" : "Full clinic walkthrough")
     : t("lessonTitle");
   const others = projects.filter((p) => p.slug !== project.slug);
   const L = (v: Record<Locale, string>) => v[locale];
@@ -92,60 +93,79 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
             </div>
           </div>
 
-          {/* Video: a chapter player for projects with a full lesson, otherwise the short film */}
-          {project.lesson ? (
-            <div id="video" className="mt-16 scroll-mt-24">
-              <div className="mx-auto mb-8 max-w-3xl text-center">
-                <Eyebrow className="justify-center">{project.patientPreview ? (locale === "ar" ? "جولة في العيادة" : "Clinic walkthrough") : t("lessonEyebrow")}</Eyebrow>
-                <h2 className="mt-3 text-2xl font-bold text-white sm:text-4xl">{lessonTitle}</h2>
-              </div>
-              <ChapterPlayer
-                src={project.lesson.video}
-                poster={project.lesson.poster}
-                title={`${L(project.title)}: ${lessonTitle}`}
-                chapters={project.lesson.chapters.map((c) => ({ start: c.start, title: L(c.title) }))}
-                subtitles={{ src: project.lesson.subtitles[locale], lang: locale, label: t("subtitlesLanguage") }}
-                subtitlesOn={locale === "ar"}
-                labels={{
-                  chapters: t("player.chapters"),
-                  chapter: t("player.chapter"),
-                  speed: t("player.speed"),
-                  repeat: t("player.repeat"),
-                  subtitles: t("player.subtitles"),
-                  previous: t("player.previous"),
-                  next: t("player.next"),
-                  note: project.lesson.note ? L(project.lesson.note) : t("player.note"),
-                }}
-              />
-              {project.lesson.guide && (
-                <p className="mt-6 text-center">
-                  <a href={project.lesson.guide.href} className="font-bold text-white underline decoration-primary underline-offset-4">
-                    {L(project.lesson.guide.label)}
-                  </a>
+          <MediaGroup>
+            {(!project.lesson || project.highlights) && (
+              <div id="video" className="mx-auto mt-14 max-w-5xl scroll-mt-28">
+                <div className={`relative rounded-[calc(var(--radius-card)+4px)] p-[2px] ${theme.shadow}`}>
+                  <div aria-hidden="true" className={`absolute inset-0 rounded-[calc(var(--radius-card)+4px)] bg-gradient-to-r ${theme.frame}`} />
+                  <video
+                    src={project.video}
+                    poster={project.highlights?.poster ?? project.cover}
+                    controls
+                    playsInline
+                    preload={project.highlights ? "metadata" : "none"}
+                    aria-label={project.highlights ? L(project.highlights.title) : `${L(project.title)}: ${t("videoCaption")}`}
+                    className="relative aspect-video w-full rounded-[calc(var(--radius-card)+2px)] bg-black object-contain"
+                  >
+                    {project.highlights && (
+                      <track
+                        kind={locale === "ar" ? "subtitles" : "captions"}
+                        src={L(project.highlights.subtitles)}
+                        srcLang={locale}
+                        label={t("subtitlesLanguage")}
+                        default={locale === "ar"}
+                      />
+                    )}
+                  </video>
+                </div>
+                <p className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-text-muted">
+                  <span className="flex items-center gap-2">
+                    <Play className={`h-4 w-4 ${theme.soft}`} aria-hidden="true" />
+                    {project.highlights ? L(project.highlights.title) : t("videoCaption")}
+                  </span>
+                  {project.lesson && (
+                    <a href="#walkthrough" className={`font-bold hover:underline ${theme.soft}`}>
+                      {locale === "ar" ? "شاهد الجولة الكاملة ↓" : "Watch the full walkthrough ↓"}
+                    </a>
+                  )}
                 </p>
-              )}
-            </div>
-          ) : (
-          <div id="video" className="mx-auto mt-14 max-w-5xl scroll-mt-28">
-            <div className={`relative rounded-[calc(var(--radius-card)+4px)] p-[2px] ${theme.shadow}`}>
-              <div aria-hidden="true" className={`absolute inset-0 rounded-[calc(var(--radius-card)+4px)] bg-gradient-to-r ${theme.frame}`} />
-              <video
-                src={project.video}
-                poster={project.cover}
-                controls
-                playsInline
-                preload="none"
-                aria-label={`${L(project.title)}: ${t("videoCaption")}`}
-                className="relative aspect-video w-full rounded-[calc(var(--radius-card)+2px)] bg-black object-contain"
-              />
-            </div>
-            <p className="mt-4 flex items-center justify-center gap-2 text-sm text-text-muted">
-              <Play className={`h-4 w-4 ${theme.soft}`} aria-hidden="true" />
-              {t("videoCaption")}
-            </p>
-          </div>
-          )}
-          {project.patientPreview && <PatientPreview locale={locale} />}
+              </div>
+            )}
+            {project.lesson && (
+              <div id={project.highlights ? "walkthrough" : "video"} className="mt-16 scroll-mt-24">
+                <div className="mx-auto mb-8 max-w-3xl text-center">
+                  <Eyebrow className="justify-center">{project.patientPreview ? (locale === "ar" ? "أربع زيارات" : "Four patient visits") : t("lessonEyebrow")}</Eyebrow>
+                  <h2 className="mt-3 text-2xl font-bold text-white sm:text-4xl">{lessonTitle}</h2>
+                </div>
+                <ChapterPlayer
+                  src={project.lesson.video}
+                  poster={project.lesson.poster}
+                  title={`${L(project.title)}: ${lessonTitle}`}
+                  chapters={project.lesson.chapters.map((c) => ({ start: c.start, title: L(c.title) }))}
+                  subtitles={{ src: project.lesson.subtitles[locale], lang: locale, label: t("subtitlesLanguage") }}
+                  subtitlesOn={locale === "ar"}
+                  labels={{
+                    chapters: t("player.chapters"),
+                    chapter: t("player.chapter"),
+                    speed: t("player.speed"),
+                    repeat: t("player.repeat"),
+                    subtitles: t("player.subtitles"),
+                    previous: t("player.previous"),
+                    next: t("player.next"),
+                    note: project.lesson.note ? L(project.lesson.note) : t("player.note"),
+                  }}
+                />
+                {project.lesson.guide && (
+                  <p className="mt-6 text-center">
+                    <a href={project.lesson.guide.href} className="font-bold text-white underline decoration-primary underline-offset-4">
+                      {L(project.lesson.guide.label)}
+                    </a>
+                  </p>
+                )}
+              </div>
+            )}
+            {project.patientPreview && <PatientPreview locale={locale} />}
+          </MediaGroup>
         </Container>
       </header>
 
