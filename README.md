@@ -20,6 +20,8 @@ Run `npm run lint` and `npm run build` before release. The build retrieves Manro
 
 Deployments follow the main branch. Set `NEXT_PUBLIC_SITE_URL=https://xrstep.com` in Vercel production. Metadata, alternate language URLs, the organisation schema, sitemap and robots directives all derive from it.
 
-Vercel handles permanent HTTP 308 redirects from `www.xrstep.com`, `sadeedstudio.com` and `www.sadeedstudio.com` to `xrstep.com` on the existing project. Keep both domains registered to preserve older links and the current mailbox. Paths and query strings pass through unchanged.
+Vercel handles permanent HTTP 308 redirects from `www.xrstep.com`, `sadeedstudio.com` and `www.sadeedstudio.com` to `xrstep.com` on the existing project. Keep both domains registered to preserve older links, the original email address and the verified form sender. Paths and query strings pass through unchanged.
 
-The published mailbox is set independently with `NEXT_PUBLIC_CONTACT_EMAIL`. Only change it after mail is working. Contact delivery uses `RESEND_API_KEY`, `CONTACT_EMAIL` and a verified `CONTACT_FROM_EMAIL`. They stay server-side. The POST endpoint checks Zod validation, a honeypot and a per-instance rate limit. Without credentials it logs locally in development and fails closed in production. Never commit real environment files.
+The site publishes `info@xrstep.com` through `NEXT_PUBLIC_CONTACT_EMAIL`. Set the server-side `CONTACT_EMAIL` to the same address for form delivery. Forward Email routes this alias through two MX records and an encrypted TXT rule in Vercel DNS. Keep the destination private and verify the rule before changing either address.
+
+The form sends through Resend using the server-side `RESEND_API_KEY` and a verified `CONTACT_FROM_EMAIL`. Replies go to the visitor. The POST endpoint checks Zod validation, a honeypot and a per-instance rate limit. Without credentials it logs locally in development and fails closed in production. Never commit real environment files.

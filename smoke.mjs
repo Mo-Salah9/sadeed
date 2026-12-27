@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3000");
+const mailbox = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@xrstep.com";
 const local = ["localhost", "127.0.0.1"].includes(base.hostname);
 async function read(path) {
   const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(20000) });
@@ -32,6 +33,13 @@ for (const page of pages) {
   assert.ok(html.includes('rel="canonical" href="' + page.href + '"'), page.pathname);
   assert.ok(html.includes("<title>") && html.split("</title>")[0].includes("XRStep"), page.pathname);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, page.pathname);
+  const links = [...html.matchAll(/href="mailto:([^"]+)"/g)].map(m => m[1]);
+  const hasContactSection = /^\/(ar|en)(\/contact)?$/.test(page.pathname);
+  assert.ok(links.length >= (hasContactSection ? 2 : 1), page.pathname);
+  assert.ok(links.every(address => address === mailbox), page.pathname);
+  if (/^\/(ar|en)$/.test(page.pathname)) {
+    assert.ok(html.includes('"email":"' + mailbox + '"'), "Organisation email on " + page.pathname);
+  }
   assert.ok(html.includes('property="og:image" content="' + origin + "/og/xrstep-" + lang + '.jpg"'));
   assets.add("/og/xrstep-" + lang + ".jpg");
   for (const match of html.matchAll(/(?:href|src|poster)="(\/(?:brand|projects)\/[^"]+)"/g)) assets.add(match[1]);
