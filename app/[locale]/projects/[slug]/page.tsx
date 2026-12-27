@@ -41,7 +41,8 @@ export default function ProjectRoute({ params }: Params) {
   return (
     <>
       <PageJsonLd locale={locale} path={`/projects/${slug}`} title={project.title[locale]}
-        description={project.tagline[locale]} image={project.cover} />
+        description={project.tagline[locale]} image={project.cover}
+        preview={project.highlights && { ...project.highlights, video: project.video }} />
       <ProjectPage project={project} locale={locale} />
     </>
   );

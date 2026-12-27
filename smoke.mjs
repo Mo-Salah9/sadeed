@@ -30,7 +30,7 @@ assert.ok((await (await read("/robots.txt")).text()).includes(origin + "/sitemap
 const tables = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]);
 assert.equal(unique.size, pages.length);
 assert.equal(pages.length, tables.length);
-assert.equal((sitemap.match(/<video:video>/g) ?? []).length, publicProjects.length * 2);
+assert.equal((sitemap.match(/<video:video>/g) ?? []).length, publicProjects.length * 4);
 const titles = new Set(), summaries = new Set(), linked = new Set();
 let clips = 0;
 for (const lang of ["ar", "en"]) {
@@ -98,6 +98,18 @@ async function checkPage(page) {
     assert.ok(graph.some(item => item["@type"] === "BreadcrumbList"));
     const entity = graph.find(item => item.url === page.href);
     assert.equal(entity.inLanguage, lang);
+    if (page.pathname.includes("/projects/")) {
+      const video = entity.mainEntity.video;
+      assert.equal(video.duration, "PT48S");
+      assert.ok(entry.includes(`<video:content_loc>${video.contentUrl}</video:content_loc>`));
+      assert.equal(video.caption.length, 2);
+      for (const track of video.caption) {
+        assert.ok(html.includes('src="' + new URL(track.contentUrl).pathname + '"'));
+      }
+      const sources = [...html.matchAll(/<video\b[^>]*?src="([^"]+)"/g)].map(m => m[1]);
+      assert.equal(sources[0], new URL(video.contentUrl).pathname);
+      assert.match(sources[1], /\/(lesson|walkthrough)\.mp4$/);
+    }
     if (page.pathname.includes("/watch/")) {
       const video = entity.mainEntity;
       assert.equal(video["@type"], "VideoObject");

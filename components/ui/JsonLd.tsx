@@ -49,9 +49,10 @@ type PageProps = {
   image?: string;
   service?: string;
   lesson?: Project["lesson"];
+  preview?: NonNullable<Project["highlights"]> & { video: string };
 };
 
-export function PageJsonLd({ locale, path, title, description, image, service, lesson }: PageProps) {
+export function PageJsonLd({ locale, path, title, description, image, service, lesson, preview }: PageProps) {
   const url = localizedUrl(locale, path);
   const publisher = { ...org, "@type": "Organization", name: "XRStep", url: siteConfig.url };
   const nodes: object[] = [
@@ -89,6 +90,15 @@ export function PageJsonLd({ locale, path, title, description, image, service, l
     nodes.push({ ...page, mainEntity: {
       "@type": "LearningResource", name: title, url, description, inLanguage: locale,
       learningResourceType: path.startsWith("/projects/") ? "Simulation" : "Teaching guide",
+      ...(preview && { video: {
+        "@type": "VideoObject", "@id": url + "#video",
+        name: preview.title[locale], description: preview.summary[locale],
+        thumbnailUrl: siteConfig.url + preview.poster, uploadDate: preview.published,
+        duration: `PT${preview.seconds}S`, contentUrl: siteConfig.url + preview.video, inLanguage: "en",
+        caption: Object.entries(preview.subtitles).map(([inLanguage, file]) => ({
+          "@type": "MediaObject", contentUrl: siteConfig.url + file, inLanguage, encodingFormat: "text/vtt",
+        })), publisher,
+      }}),
       publisher,
     }});
   }

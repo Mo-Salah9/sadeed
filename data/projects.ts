@@ -22,7 +22,7 @@ export type Project = {
   cover: string;
   /** Short video. Setting highlights features it above the full lesson as well. */
   video: string;
-  highlights?: { poster: string; subtitles: Localized; title: Localized };
+  highlights?: { poster: string; subtitles: Localized; title: Localized; summary: Localized; seconds: number; published: string };
   patientPreview?: boolean;
   /** Full lesson with chapters and subtitles, shown in a chapter player on the project page. */
   lesson?: {
@@ -64,7 +64,14 @@ const catalog: Project[] = [
     theme: "teal",
     flagship: true,
     cover: "/projects/hplc/cover.jpg",
-    video: "/projects/hplc/video.mp4",
+    video: "/projects/hplc/preview.mp4",
+    highlights: {
+      poster: "/projects/hplc/preview.webp",
+      subtitles: { en: "/projects/hplc/preview.en.vtt", ar: "/projects/hplc/preview.ar.vtt" },
+      title: { en: "HPLC Virtual Lab · 48-second preview", ar: "مختبر HPLC · إعلان مدته ٤٨ ثانية" },
+      summary: { en: "See students prepare a sample, check repeatability and connect the motion of sugars inside a virtual HPLC column with peaks on a chromatogram in 48 seconds.", ar: "شاهد في ٤٨ ثانية كيف يربط الطالب بين تحضير العيّنة وفحص تكرارية القياس وحركة السكريات داخل عمود الفصل والقمم على الكروماتوغرام في مختبر HPLC الافتراضي." },
+      seconds: 48, published: "2026-12-27T14:50:00Z",
+    },
     lesson: {
       video: "/projects/hplc/lesson.mp4",
       title: { en: "HPLC video lesson on sugar analysis in apple juice", ar: "درس فيديو عن تحليل السكريات في عصير التفاح بجهاز HPLC" },
@@ -228,7 +235,14 @@ const catalog: Project[] = [
     searchTitle: { en: "Tablet Manufacturing VR for Pharmaceutical Training", ar: "محاكاة تصنيع الأقراص الدوائية بالواقع الافتراضي" },
     theme: "teal",
     cover: "/projects/tablet/cover.jpg",
-    video: "/projects/tablet/lesson.mp4",
+    video: "/projects/tablet/preview.mp4",
+    highlights: {
+      poster: "/projects/tablet/preview.webp",
+      subtitles: { en: "/projects/tablet/preview.en.vtt", ar: "/projects/tablet/preview.ar.vtt" },
+      title: { en: "Tablet Manufacturing · 48-second preview", ar: "تصنيع الأقراص · إعلان مدته ٤٨ ثانية" },
+      summary: { en: "Preview a VR tablet production line for pharmacy students. Follow a batch through granulation, inspect the press in motion and see how a learner checks the final pack.", ar: "جولة قصيرة لطلبة الصيدلة في خط إنتاج افتراضي. تابع دفعة الأقراص خلال التحبيب، وشاهد المكبس أثناء الحركة وفحص العبوة النهائية." },
+      seconds: 48, published: "2026-12-27T14:50:00Z",
+    },
     lesson: {
       guide: {
         href: "/projects/tablet/factory.html",
@@ -588,11 +602,13 @@ const catalog: Project[] = [
     theme: "teal",
     cover: "/projects/dental-skills-vr/cover.webp",
     patientPreview: true,
-    video: "/projects/dental-skills-vr/showcase.mp4",
+    video: "/projects/dental-skills-vr/preview.mp4",
     highlights: {
-      poster: "/projects/dental-skills-vr/showcase-poster.webp",
-      subtitles: { en: "/projects/dental-skills-vr/showcase.en.vtt", ar: "/projects/dental-skills-vr/showcase.ar.vtt" },
-      title: { en: "Dental Skills VR highlights · 52 seconds", ar: "أبرز لقطات عيادة الأسنان الافتراضية · ٥٢ ثانية" },
+      poster: "/projects/dental-skills-vr/preview.webp",
+      subtitles: { en: "/projects/dental-skills-vr/preview.en.vtt", ar: "/projects/dental-skills-vr/preview.ar.vtt" },
+      title: { en: "Dental Skills VR · 48-second preview", ar: "عيادة الأسنان · إعلان مدته ٤٨ ثانية" },
+      summary: { en: "In this 48-second dental simulation preview, see how a student positions a mirror, reacts to a patient’s request for a break and compares crown shades.", ar: "شاهد في ٤٨ ثانية كيف يضبط الطالب مرآة الأسنان ويستجيب لطلب المريض التوقّف ويقارن درجات لون التاج في عيادة أسنان افتراضية." },
+      seconds: 48, published: "2026-12-27T14:50:00Z",
     },
     lesson: {
       video: "/projects/dental-skills-vr/walkthrough.mp4",

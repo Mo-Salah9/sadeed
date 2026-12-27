@@ -81,7 +81,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
                 className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-primary text-bg px-7 text-base font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:brightness-115 sm:w-auto"
               >
                 <Play className="h-5 w-5" aria-hidden="true" />
-                {t("watchVideo")}
+                {project.highlights ? (locale === "ar" ? "شاهد الإعلان · ٤٨ ثانية" : "Watch preview · 48 sec") : t("watchVideo")}
               </a>
               <ButtonLink
                 href={{ pathname: "/", query: { service: "demo" }, hash: "contact" }}
@@ -109,13 +109,10 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
                     className="relative aspect-video w-full rounded-[calc(var(--radius-card)+2px)] bg-black object-contain"
                   >
                     {project.highlights && (
-                      <track
-                        kind={locale === "ar" ? "subtitles" : "captions"}
-                        src={L(project.highlights.subtitles)}
-                        srcLang={locale}
-                        label={t("subtitlesLanguage")}
-                        default={locale === "ar"}
-                      />
+                      <>
+                        <track kind="captions" src={project.highlights.subtitles.en} srcLang="en" label="English" />
+                        <track kind="subtitles" src={project.highlights.subtitles.ar} srcLang="ar" label="العربية" default={locale === "ar"} />
+                      </>
                     )}
                   </video>
                 </div>

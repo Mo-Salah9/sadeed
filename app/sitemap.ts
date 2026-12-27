@@ -8,9 +8,12 @@ import { siteConfig } from "@/lib/site";
 const xml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: { path: string; lesson?: Project["lesson"] }[] = [
+  const pages: { path: string; lesson?: Project["lesson"] | (NonNullable<Project["highlights"]> & { video: string }) }[] = [
     { path: "" }, { path: "/contact" },
-    ...projects.map(p => ({ path: `/projects/${p.slug}` })),
+    ...projects.map(p => ({
+      path: `/projects/${p.slug}`,
+      lesson: p.highlights && { ...p.highlights, video: p.video },
+    })),
     ...guides.map(item => ({ path: `/solutions/${item.slug}` })),
     ...projects.filter(p => p.lesson).map(p => ({ path: `/watch/${p.slug}`, lesson: p.lesson })),
   ];
