@@ -14,6 +14,13 @@ assert.equal(new URL(home.url).pathname, "/en");
 const sitemap = await (await read("/sitemap.xml")).text();
 const pages = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]));
 const unique = new Set(pages.map(p => p.pathname));
+const publicProjects = ["dental-skills-vr", "hplc-virtual-lab", "tablet-manufacturing-vr"];
+const archived = new Map([["hajj-umrah-vr", "hajj"], ["hijra-vr", "hijra"]]);
+const removedPaths = new Set();
+for (const folder of archived.values()) {
+  removedPaths.add(`/projects/${folder}/cover.jpg`);
+  removedPaths.add(`/projects/${folder}/video.mp4`);
+}
 const assets = new Set(["/brand/xrstep.svg", "/brand/hardware.webp", "/brand/clinic.webp",
   "/brand/dental.webp", "/brand/tablet.webp", "/brand/hplc.webp", "/icon.png", "/apple-icon.png"]);
 const origin = pages[0].origin;
@@ -23,10 +30,17 @@ assert.ok((await (await read("/robots.txt")).text()).includes(origin + "/sitemap
 for (const lang of ["ar", "en"]) {
   assert.ok(unique.has("/" + lang));
   assert.ok(unique.has("/" + lang + "/contact"));
-  assert.ok([...unique].filter(p => p.startsWith("/" + lang + "/projects/")).length >= 5);
+  const prefix = `/${lang}/projects/`;
+  assert.deepEqual([...unique].filter(p => p.startsWith(prefix)).sort(), publicProjects.map(slug => prefix + slug));
+  for (const slug of archived.keys()) removedPaths.add(prefix + slug);
 }
+await Promise.all([...removedPaths].map(async path => {
+  const response = await fetch(new URL(path, base), { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(20000) });
+  assert.equal(response.status, 404, path);
+}));
 for (const page of pages) {
   const html = await (await read(page.pathname)).text();
+  assert.doesNotMatch(html, /hajj-umrah-vr|hijra-vr|\/projects\/(hajj|hijra)\//, page.pathname);
   const lang = page.pathname.split("/")[1];
   const dir = lang === "ar" ? "rtl" : "ltr";
   assert.ok(html.includes('lang="' + lang + '" dir="' + dir + '"'), page.pathname);
@@ -38,6 +52,8 @@ for (const page of pages) {
   assert.ok(links.length >= (hasContactSection ? 2 : 1), page.pathname);
   assert.ok(links.every(address => address === mailbox), page.pathname);
   if (/^\/(ar|en)$/.test(page.pathname)) {
+    assert.ok(!html.includes('aria-controls="more-projects"'), page.pathname);
+    for (const slug of publicProjects) assert.ok(html.includes(`href="/${lang}/projects/${slug}"`), slug);
     assert.ok(html.includes('"email":"' + mailbox + '"'), "Organisation email on " + page.pathname);
   }
   assert.ok(html.includes('property="og:image" content="' + origin + "/og/xrstep-" + lang + '.jpg"'));

@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 
 /**
- * Projects. Each one appears on the home page and gets a full page at /[locale]/projects/<slug>.
+ * Published projects appear on the home page and get a page at /[locale]/projects/<slug>.
  * Text is bilingual inline so each project lives in one place; media lives in /public/projects/<slug-folder>.
  * Interface labels (headings like "The challenge") live under `project` in messages/*.json.
  */
@@ -14,6 +14,7 @@ export type ProjectTheme = "teal" | "gold" | "amber";
 
 export type Project = {
   slug: string;
+  archived?: boolean;
   theme: ProjectTheme;
   /** The headline project: featured on the home page right after the hero. Set on one project only. */
   flagship?: boolean;
@@ -51,7 +52,7 @@ export type Project = {
   motto: Localized;
 };
 
-export const projects: Project[] = [
+const catalog: Project[] = [
   {
     slug: "hplc-virtual-lab",
     theme: "teal",
@@ -667,6 +668,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hajj-umrah-vr",
+    archived: true,
     theme: "gold",
     cover: "/projects/hajj/cover.jpg",
     video: "/projects/hajj/video.mp4",
@@ -792,6 +794,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hijra-vr",
+    archived: true,
     theme: "amber",
     cover: "/projects/hijra/cover.jpg",
     video: "/projects/hijra/video.mp4",
@@ -916,6 +919,9 @@ export const projects: Project[] = [
     },
   },
 ];
+
+// Only published entries feed the sitemap, static routes and project cards.
+export const projects = catalog.filter((project) => !project.archived);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

@@ -7,12 +7,13 @@ import { GalleryToggle } from "./GalleryToggle";
 export function Portfolio() {
   const locale = useLocale();
   const t = useTranslations("portfolio");
+  const hasMore = moreProjects.length > 0;
   return (
     <section className="showcase" id="portfolio" aria-labelledby="simulations">
       <Container>
         <div className="gallery-heading" id="sectors">
           <h2 id="simulations">{t("title")}<span>.</span></h2>
-          <GalleryToggle more={t("all")} less={t("less")} />
+          {hasMore && <GalleryToggle more={t("all")} less={t("less")} />}
         </div>
         <ul className="sim-grid">
           {featured.map(({project, key}) =>
@@ -21,11 +22,13 @@ export function Portfolio() {
             </li>
           )}
         </ul>
-        <ul className="sim-grid more-projects" id="more-projects">
-          {moreProjects.map(project =>
-            <li key={project.slug}><ProjectCard project={project} locale={locale} /></li>
-          )}
-        </ul>
+        {hasMore && (
+          <ul className="sim-grid more-projects" id="more-projects">
+            {moreProjects.map(project =>
+              <li key={project.slug}><ProjectCard project={project} locale={locale} /></li>
+            )}
+          </ul>
+        )}
       </Container>
     </section>
   );

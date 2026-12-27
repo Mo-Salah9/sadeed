@@ -340,7 +340,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
         <Container>
           <Eyebrow>{t("moreEyebrow")}</Eyebrow>
           <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">{t("moreTitle")}</h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className={`mt-10 grid gap-6 md:grid-cols-2 ${others.length > 2 ? "lg:grid-cols-3" : "max-w-4xl"}`}>
             {others.map((p) => (
               <li key={p.slug}>
                 <ProjectCard project={p} locale={locale} />

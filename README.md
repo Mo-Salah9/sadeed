@@ -11,7 +11,8 @@ Run `npm run lint` and `npm run build` before release. The build retrieves Manro
 ## Content
 
 - Edit English and Arabic page copy in `messages/`. Keep both sets of keys in sync.
-- `data/projects.ts` contains the five simulations, their descriptions, media and chapters. `data/showcase.ts` controls home page order, cover keys and showreel positions. The rest of the work is under **View all**.
+- `data/projects.ts` publishes Dental Skills, HPLC and Tablet Manufacturing. `data/showcase.ts` controls home page order, cover keys and showreel positions. **View all** appears only when additional projects are published.
+- Hajj & Umrah and Hijra are archived. To restore one, move its folder from `archive/projects/` back into `public/projects/`, clear its `archived` flag and update the expected public projects in `smoke.mjs`.
 - `public/brand/` contains the XRStep mark and campaign artwork. The illustrations are distinct from the recordings, screenshots and patient audio in `public/projects/`. Keep the original footage on the detail pages.
 - `public/brand/reel.mp4` is a 33.6-second edit with separate English and Arabic WebVTT files. The dental footage starts at 4.5 seconds into the showcase and lasts 12 seconds. The HPLC footage starts at 38.6 seconds into the lesson and lasts 9 seconds. The tablet press segment starts at 153 seconds and lasts 12.6 seconds. If recutting, update both caption files and the chapter offsets.
 - `app/xrstep.css` contains the responsive landing page design. Common tokens live in `app/globals.css`. Social previews use the two 1200 × 630 JPEGs in `public/og/`.
