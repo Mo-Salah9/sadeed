@@ -2,7 +2,7 @@
 export type SocialId = "linkedin" | "instagram" | "youtube" | "x";
 
 export const siteConfig = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.sadeedstudio.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://xrstep.com").replace(/\/$/, ""),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@sadeedstudio.com",
   phoneDisplay: "+962 78 134 8260",
   phoneHref: "+962781348260",

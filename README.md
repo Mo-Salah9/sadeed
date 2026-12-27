@@ -6,7 +6,7 @@ Bilingual site for immersive training simulations, built in Next.js 15, TypeScri
 
 Use Node.js 22 or later with npm. Install with `npm ci`, copy `.env.example` to `.env.local` and start with `npm run dev`. The root opens English at `/en`. Arabic at `/ar` has its own typography, mirrored artwork and right-to-left layout. Explicit project URLs work in both languages.
 
-Run `npm run lint` and `npm run build` before release. The build retrieves Manrope and Cairo from Google Fonts. Run `npm start`, then `node smoke.mjs http://localhost:3000` in a second terminal to check local pages. Run `node smoke.mjs https://www.sadeedstudio.com` for the public site. The smoke test makes read-only requests.
+Run `npm run lint` and `npm run build` before release. The build retrieves Manrope and Cairo from Google Fonts. Run `npm start`, then `node smoke.mjs http://localhost:3000` in a second terminal to check local pages. Run `node smoke.mjs https://xrstep.com` for the public site. The smoke test makes read-only requests.
 
 ## Content
 
@@ -18,8 +18,8 @@ Run `npm run lint` and `npm run build` before release. The build retrieves Manro
 
 ## Production
 
-Deployments follow the main branch. The public site currently uses `https://www.sadeedstudio.com`. Keep `NEXT_PUBLIC_SITE_URL` on the working HTTPS origin. Metadata, alternate language URLs, the organisation schema, sitemap and robots directives all derive from it.
+Deployments follow the main branch. Set `NEXT_PUBLIC_SITE_URL=https://xrstep.com` in Vercel production. Metadata, alternate language URLs, the organisation schema, sitemap and robots directives all derive from it.
 
-When xrstep.com is registered, connect the root and www to the existing Vercel project. Check HTTPS and both languages on the new domain. Set the canonical production URL, rebuild, then redirect the former domain with request paths and query strings preserved. Verify the sitemap and old project links. Keep mail DNS intact.
+Vercel handles permanent HTTP 308 redirects from `www.xrstep.com`, `sadeedstudio.com` and `www.sadeedstudio.com` to `xrstep.com` on the existing project. Keep both domains registered to preserve older links and the current mailbox. Paths and query strings pass through unchanged.
 
 The published mailbox is set independently with `NEXT_PUBLIC_CONTACT_EMAIL`. Only change it after mail is working. Contact delivery uses `RESEND_API_KEY`, `CONTACT_EMAIL` and a verified `CONTACT_FROM_EMAIL`. They stay server-side. The POST endpoint checks Zod validation, a honeypot and a per-instance rate limit. Without credentials it logs locally in development and fails closed in production. Never commit real environment files.
