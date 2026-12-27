@@ -30,7 +30,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 // Source the readable transcript from the same WebVTT files as the video player.
 async function captions(file: string) {
-  const vtt = await readFile(path.join(process.cwd(), "public", file), "utf8");
+  // Keep the file trace limited to captions so server functions don't bundle the videos.
+  const match = /^\/projects\/([\w-]+)\/([\w.-]+)\.vtt$/.exec(file);
+  if (!match) throw new Error("Unexpected caption path");
+  const vtt = await readFile(path.join(process.cwd(), "public/projects", match[1], match[2] + ".vtt"), "utf8");
   return vtt.trim().split(/\r?\n\r?\n+/).flatMap(block => {
     const lines = block.split(/\r?\n/);
     const i = lines.findIndex(line => line.includes(" --> "));
