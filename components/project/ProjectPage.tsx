@@ -9,9 +9,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { projects, themeStyles, type Project } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { ChapterPlayer } from "./ChapterPlayer";
+import { LessonPlayer } from "./LessonPlayer";
 import { featureIcons } from "./featureIcons";
 import { ProjectCard } from "./ProjectCard";
+import { solutionList } from "@/data/solutions";
 
 function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -137,24 +138,11 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
                   <Eyebrow className="justify-center">{project.patientPreview ? (locale === "ar" ? "أربع زيارات" : "Four patient visits") : t("lessonEyebrow")}</Eyebrow>
                   <h2 className="mt-3 text-2xl font-bold text-white sm:text-4xl">{lessonTitle}</h2>
                 </div>
-                <ChapterPlayer
-                  src={project.lesson.video}
-                  poster={project.lesson.poster}
-                  title={`${L(project.title)}: ${lessonTitle}`}
-                  chapters={project.lesson.chapters.map((c) => ({ start: c.start, title: L(c.title) }))}
-                  subtitles={{ src: project.lesson.subtitles[locale], lang: locale, label: t("subtitlesLanguage") }}
-                  subtitlesOn={locale === "ar"}
-                  labels={{
-                    chapters: t("player.chapters"),
-                    chapter: t("player.chapter"),
-                    speed: t("player.speed"),
-                    repeat: t("player.repeat"),
-                    subtitles: t("player.subtitles"),
-                    previous: t("player.previous"),
-                    next: t("player.next"),
-                    note: project.lesson.note ? L(project.lesson.note) : t("player.note"),
-                  }}
-                />
+                <LessonPlayer lesson={project.lesson} locale={locale} />
+                <p className="mt-6 text-center">
+                  <Link className="font-bold text-primary underline underline-offset-4 hover:text-white"
+                    href={`/watch/${project.slug}`} prefetch={false}>{t("transcript")}</Link>
+                </p>
                 {project.lesson.guide && (
                   <p className="mt-6 text-center">
                     <a href={project.lesson.guide.href} className="font-bold text-white underline decoration-primary underline-offset-4">
@@ -338,6 +326,14 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
       {/* More projects */}
       <section className="border-t border-white/5 bg-bg pb-24 pt-4">
         <Container>
+          <nav className="mb-12 space-y-3" aria-label={t("teaching")}>
+            <h2 className="text-xl font-bold">{t("teaching")}</h2>
+            {solutionList.filter(item => item.project === project.slug).map(({ slug, copy }) => (
+              <Link key={slug} className="block text-primary underline-offset-4 hover:underline" href={`/solutions/${slug}`}>
+                {copy[locale].title}
+              </Link>
+            ))}
+          </nav>
           <Eyebrow>{t("moreEyebrow")}</Eyebrow>
           <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">{t("moreTitle")}</h2>
           <ul className={`mt-10 grid gap-6 md:grid-cols-2 ${others.length > 2 ? "lg:grid-cols-3" : "max-w-4xl"}`}>

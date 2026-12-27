@@ -18,6 +18,7 @@ export type Project = {
   theme: ProjectTheme;
   /** The headline project: featured on the home page right after the hero. Set on one project only. */
   flagship?: boolean;
+  searchTitle?: Localized;
   cover: string;
   /** Short video. Setting highlights features it above the full lesson as well. */
   video: string;
@@ -25,6 +26,10 @@ export type Project = {
   patientPreview?: boolean;
   /** Full lesson with chapters and subtitles, shown in a chapter player on the project page. */
   lesson?: {
+    title: Localized;
+    summary: Localized;
+    published: string;
+    seconds: number;
     video: string;
     poster: string;
     note?: Localized;
@@ -55,12 +60,20 @@ export type Project = {
 const catalog: Project[] = [
   {
     slug: "hplc-virtual-lab",
+    searchTitle: { en: "Virtual HPLC Lab for Pharmacy and Analytical Chemistry", ar: "مختبر HPLC افتراضي لتدريب طلبة الصيدلة والكيمياء" },
     theme: "teal",
     flagship: true,
     cover: "/projects/hplc/cover.jpg",
     video: "/projects/hplc/video.mp4",
     lesson: {
       video: "/projects/hplc/lesson.mp4",
+      title: { en: "HPLC video lesson on sugar analysis in apple juice", ar: "درس فيديو عن تحليل السكريات في عصير التفاح بجهاز HPLC" },
+      summary: {
+        en: "Follow an HPLC run from sample filtration and degassing to system suitability, calibration curves and reading the chromatogram in a virtual chemistry lab.",
+        ar: "شاهد تجربة الكروماتوغرافيا السائلة من تحضير العينة والترشيح وإزالة الغازات إلى اختبار ملاءمة النظام ورسم منحنيات المعايرة وقراءة مخطط الفصل."
+      },
+      published: "2026-12-20T18:18:01+03:00",
+      seconds: 561,
       poster: "/projects/hplc/lesson-poster.jpg",
       subtitles: { ar: "/projects/hplc/lesson.ar.vtt", en: "/projects/hplc/lesson.en.vtt" },
       chapters: [
@@ -212,6 +225,7 @@ const catalog: Project[] = [
   },
   {
     slug: "tablet-manufacturing-vr",
+    searchTitle: { en: "Tablet Manufacturing VR for Pharmaceutical Training", ar: "محاكاة تصنيع الأقراص الدوائية بالواقع الافتراضي" },
     theme: "teal",
     cover: "/projects/tablet/cover.jpg",
     video: "/projects/tablet/lesson.mp4",
@@ -221,6 +235,13 @@ const catalog: Project[] = [
         label: { en: "Explore the interactive station guide", ar: "استكشف دليل المحطات التفاعلي" },
       },
       video: "/projects/tablet/lesson.mp4",
+      title: { en: "How tablets are made in a virtual pharmaceutical factory", ar: "فيديو مراحل تصنيع الأقراص في مصنع أدوية افتراضي" },
+      summary: {
+        en: "Watch a batch move through weighing, mixing, drying, tablet compression, coating and packaging in a chapter-by-chapter VR production tour.",
+        ar: "تابع دفعة دوائية من وزن المساحيق وخلطها وتجفيفها إلى كبس الأقراص وتغليفها وتعبئتها في جولة مصوّرة داخل خط إنتاج افتراضي."
+      },
+      published: "2026-12-23T16:07:56+03:00",
+      seconds: 424,
       poster: "/projects/tablet/cover.jpg",
       subtitles: {
         ar: "/projects/tablet/ar.vtt",
@@ -563,6 +584,7 @@ const catalog: Project[] = [
   },
   {
     slug: "dental-skills-vr",
+    searchTitle: { en: "Dental Skills VR Simulation for Dental Students", ar: "محاكاة عيادة الأسنان بالواقع الافتراضي للطلبة" },
     theme: "teal",
     cover: "/projects/dental-skills-vr/cover.webp",
     patientPreview: true,
@@ -574,6 +596,13 @@ const catalog: Project[] = [
     },
     lesson: {
       video: "/projects/dental-skills-vr/walkthrough.mp4",
+      title: { en: "Four virtual patient visits in Dental Skills VR", ar: "جولة مصوّرة مع أربعة مرضى في عيادة الأسنان الافتراضية" },
+      summary: {
+        en: "Watch four dental patient simulations with English dialogue. Jump to patient communication, mirror practice, tool handling or the end-of-visit review.",
+        ar: "شاهد أربع حالات محاكاة لمرضى الأسنان بترجمة عربية وانتقل بين فصول التواصل مع المريض والتدريب على المرآة واستخدام الأدوات ومراجعة الزيارة."
+      },
+      published: "2026-12-26T17:38:35+03:00",
+      seconds: 137,
       poster: "/projects/dental-skills-vr/poster.webp",
       subtitles: { en: "/projects/dental-skills-vr/en.vtt", ar: "/projects/dental-skills-vr/ar.vtt" },
       note: { en: "Captured in Unity with simulated controls and synthetic English voices.", ar: "سُجّلت هذه الجولة داخل Unity باستخدام محاكاة لأدوات التحكم وأصوات إنجليزية مولّدة." },

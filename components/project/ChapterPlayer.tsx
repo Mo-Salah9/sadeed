@@ -30,6 +30,7 @@ export function ChapterPlayer({
   chapters,
   subtitles,
   subtitlesOn = false,
+  watch = false,
   labels,
   title,
 }: {
@@ -38,6 +39,7 @@ export function ChapterPlayer({
   chapters: Chapter[];
   subtitles?: { src: string; lang: string; label: string };
   subtitlesOn?: boolean;
+  watch?: boolean;
   labels: Labels;
   title: string;
 }) {
@@ -59,6 +61,19 @@ export function ChapterPlayer({
     },
     [chapters],
   );
+
+  // Keep timestamp links on a single, statically rendered watch page.
+  useEffect(() => {
+    const v = video.current;
+    if (!watch || !v) return;
+    const seek = () => {
+      const seconds = Number(new URLSearchParams(window.location.search).get("t"));
+      if (Number.isFinite(seconds) && seconds > 0 && seconds < v.duration) v.currentTime = seconds;
+    };
+    if (v.readyState >= 1) seek();
+    else v.addEventListener("loadedmetadata", seek, { once: true });
+    return () => v.removeEventListener("loadedmetadata", seek);
+  }, [watch, src]);
 
   const endOf = (i: number) => (i + 1 < chapters.length ? chapters[i + 1].start : duration || chapters[i].start + 1);
 
@@ -126,7 +141,7 @@ export function ChapterPlayer({
             poster={poster}
             controls
             playsInline
-            preload="none"
+            preload={watch ? "metadata" : "none"}
             aria-label={title}
             className="aspect-video w-full bg-black object-contain"
             onTimeUpdate={onTime}

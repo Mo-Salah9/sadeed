@@ -206,6 +206,31 @@ html:has(.film[open]), body:has(.film[open]) { overflow: hidden; }
 .workflow p { color: var(--color-text-muted); }
 .contact-wrap { background: radial-gradient(ellipse at 0 100%,#052823,transparent 56%), #081318; }
 
+/* Training guides */
+.training-guide { padding-top: calc(var(--header) + 30px); background: radial-gradient(ellipse at 85% 6%,#0b282c,transparent 42%); }
+.guide-crumbs { display: flex; gap: 12px; font-size: 14px; color: var(--color-text-muted); }
+.guide-crumbs a:hover { color: var(--mint); }
+.guide-lead, .guide-case { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px,5vw,88px); }
+.guide-lead, .guide-case, .guide-steps { padding-block: clamp(44px,5.8vw,92px); }
+.guide-lead h1, .training-guide h2 { text-wrap: balance; font-weight: 740; color: white; line-height: 1.12; letter-spacing: -.04em; }
+.guide-lead h1 { font-size: clamp(36px,4.3vw,74px); margin-block: 20px; }
+.training-guide h2 { font-size: clamp(26px,2.7vw,46px); max-width: 28ch; }
+.training-guide :is(h1,h2):lang(ar) { line-height: 1.45; }
+.guide-summary, .guide-case p:not(.kicker), .guide-steps li p { font-size: clamp(17px,1.34vw,22px); line-height: 1.75; color: var(--color-text-secondary); }
+.guide-lead .btn-main { margin-top: 28px; }
+.guide-image { position: relative; aspect-ratio: 1.42; border-radius: 22px; overflow: hidden; border: 1px solid #acd2de33; }
+.guide-image img { object-fit: cover; }
+.guide-case, .guide-steps { border-top: 1px solid var(--color-border); }
+.guide-case { align-items: start; grid-template-columns: 2fr 3fr; }
+.guide-case .kicker { margin-bottom: 15px; }
+.guide-case .text-link { margin-top: 12px; }
+.guide-steps .workflow { margin-top: 38px; }
+.guide-steps li p { margin-top: 14px; font-size: 17px; }
+@media (max-width: 850px) {
+  .guide-lead, .guide-case { grid-template-columns: 1fr; }
+  .guide-image { aspect-ratio: 1.78; }
+  .guide-steps .workflow { grid-template-columns: 1fr; gap: 26px; }
+}
 @media (min-width: 1750px) {
   .hero-art { inset-inline-end: calc((100% - 1750px) / 2); mask-image: linear-gradient(90deg,transparent,black 35%,black 90%,transparent); }
 }

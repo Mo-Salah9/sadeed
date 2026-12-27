@@ -1,17 +1,17 @@
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { navItems, siteConfig } from "@/lib/site";
-
-const solutionKeys = ["vr", "ar", "games"] as const;
+import { solutionList } from "@/data/solutions";
+import { regionalGuides } from "@/data/guides";
 
 export function Footer() {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
-  const solutions = useTranslations("solutions.items");
+  const locale = useLocale();
   const info = useTranslations("contact.info");
   const year = new Date().getFullYear();
 
@@ -68,10 +68,10 @@ export function Footer() {
         <div>
           <h2 className={headingClass}>{t("solutions")}</h2>
           <ul className="mt-5 space-y-3 text-sm">
-            {solutionKeys.map((key) => (
-              <li key={key}>
-                <Link href={{ pathname: "/contact", query: {service: key} }} className={linkClass}>
-                  {solutions(`${key}.title`)}
+            {solutionList.map(({ slug, copy }) => (
+              <li key={slug}>
+                <Link href={`/solutions/${slug}`} className={linkClass} prefetch={false}>
+                  {copy[locale].label}
                 </Link>
               </li>
             ))}
@@ -96,6 +96,14 @@ export function Footer() {
             <li className="inline-flex items-center gap-2.5 text-text-muted">
               <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               {info("locationValue")}
+            </li>
+            <li className="pt-1">
+              <div className="mb-2 font-semibold text-text-secondary">{t("guides")}</div>
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                {regionalGuides.map(({slug, copy}) => (
+                  <Link key={slug} href={`/solutions/${slug}`} className={linkClass} prefetch={false}>{copy[locale].label}</Link>
+                ))}
+              </div>
             </li>
           </ul>
         </div>

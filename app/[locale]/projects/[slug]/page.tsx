@@ -6,6 +6,7 @@ import { ProjectPage } from "@/components/project/ProjectPage";
 import { getProject, projects } from "@/data/projects";
 import { routing, type Locale } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
+import { PageJsonLd } from "@/components/ui/JsonLd";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -23,7 +24,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return buildMetadata({
     locale,
     path: `/projects/${slug}`,
-    title: `${project.title[locale]} | ${t("siteName")}`,
+    title: `${(project.searchTitle ?? project.title)[locale]} | ${t("siteName")}`,
+    imagePath: project.cover,
     description: project.tagline[locale],
     siteName: t("siteName"),
     ogAlt: project.title[locale],
@@ -36,5 +38,11 @@ export default function ProjectRoute({ params }: Params) {
   setRequestLocale(locale);
   const project = getProject(slug);
   if (!project) notFound();
-  return <ProjectPage project={project} locale={locale} />;
+  return (
+    <>
+      <PageJsonLd locale={locale} path={`/projects/${slug}`} title={project.title[locale]}
+        description={project.tagline[locale]} image={project.cover} />
+      <ProjectPage project={project} locale={locale} />
+    </>
+  );
 }

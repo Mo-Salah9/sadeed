@@ -21,24 +21,35 @@ for (const folder of archived.values()) {
   removedPaths.add(`/projects/${folder}/cover.jpg`);
   removedPaths.add(`/projects/${folder}/video.mp4`);
 }
-const assets = new Set(["/brand/xrstep.svg", "/brand/hardware.webp", "/brand/clinic.webp",
+const assets = new Set(["/brand/xrstep.svg", "/brand/xrstep.png", "/brand/hardware.webp", "/brand/clinic.webp",
   "/brand/dental.webp", "/brand/tablet.webp", "/brand/hplc.webp", "/icon.png", "/apple-icon.png"]);
 const origin = pages[0].origin;
 if (!local) assert.equal(origin, base.origin);
 assert.ok((await (await read("/robots.txt")).text()).includes(origin + "/sitemap.xml"));
 
+const tables = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]);
+assert.equal(unique.size, pages.length);
+assert.equal(pages.length, tables.length);
+assert.equal((sitemap.match(/<video:video>/g) ?? []).length, publicProjects.length * 2);
+const titles = new Set(), summaries = new Set(), linked = new Set();
+let clips = 0;
 for (const lang of ["ar", "en"]) {
   assert.ok(unique.has("/" + lang));
   assert.ok(unique.has("/" + lang + "/contact"));
   const prefix = `/${lang}/projects/`;
   assert.deepEqual([...unique].filter(p => p.startsWith(prefix)).sort(), publicProjects.map(slug => prefix + slug));
   for (const slug of archived.keys()) removedPaths.add(prefix + slug);
+  for (const slug of publicProjects) assert.ok(unique.has(`/${lang}/watch/${slug}`));
+  assert.equal([...unique].filter(p => p.startsWith(`/${lang}/solutions/`)).length, 9);
+  for (const market of ["saudi-arabia", "qatar", "uae"]) {
+    assert.ok([...unique].some(p => p.startsWith(`/${lang}/solutions/`) && p.endsWith("-" + market)), market);
+  }
 }
 await Promise.all([...removedPaths].map(async path => {
   const response = await fetch(new URL(path, base), { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(20000) });
   assert.equal(response.status, 404, path);
 }));
-for (const page of pages) {
+async function checkPage(page) {
   const html = await (await read(page.pathname)).text();
   assert.doesNotMatch(html, /hajj-umrah-vr|hijra-vr|\/projects\/(hajj|hijra)\//, page.pathname);
   const lang = page.pathname.split("/")[1];
@@ -56,14 +67,64 @@ for (const page of pages) {
     for (const slug of publicProjects) assert.ok(html.includes(`href="/${lang}/projects/${slug}"`), slug);
     assert.ok(html.includes('"email":"' + mailbox + '"'), "Organisation email on " + page.pathname);
   }
-  assert.ok(html.includes('property="og:image" content="' + origin + "/og/xrstep-" + lang + '.jpg"'));
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const summary = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && !titles.has(title), page.pathname + " title");
+  assert.ok(summary && !summaries.has(summary), page.pathname + " description");
+  titles.add(title);
+  summaries.add(summary);
+  assert.ok(html.includes('name="robots" content="index, follow'), page.pathname);
+  const og = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert.ok(og && new URL(og).origin === origin, page.pathname);
+  assets.add(new URL(og).pathname);
+  const entry = tables.find(t => t.includes(`<loc>${page.href}</loc>`));
+  for (const language of ["ar", "en", "x-default"]) {
+    const translated = page.pathname.replace(/^\/(en|ar)/, language === "ar" ? "/ar" : "/en");
+    const href = origin + translated;
+    assert.ok(unique.has(translated), translated);
+    assert.ok(html.includes(`hrefLang="${language}" href="${href}"`), page.pathname);
+    assert.ok(entry.includes(`hreflang="${language}" href="${href}"`), page.pathname);
+  }
+  for (const [,href] of html.matchAll(/<a\b[^>]*?href="(\/(?:ar|en)(?:[/?#][^"]*)?)"/g)) {
+    const target = new URL(href, base).pathname;
+    assert.ok(unique.has(target), page.pathname + " links to " + target);
+    if (target !== page.pathname && target.startsWith("/" + lang + "/")) linked.add(target);
+  }
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+  const graph = schema["@graph"];
+  if (/^\/(ar|en)$/.test(page.pathname)) {
+    assert.ok(graph.some(item => item["@type"] === "Organization"));
+  } else {
+    assert.ok(graph.some(item => item["@type"] === "BreadcrumbList"));
+    const entity = graph.find(item => item.url === page.href);
+    assert.equal(entity.inLanguage, lang);
+    if (page.pathname.includes("/watch/")) {
+      const video = entity.mainEntity;
+      assert.equal(video["@type"], "VideoObject");
+      assert.ok(entry.includes(`<video:content_loc>${video.contentUrl}</video:content_loc>`));
+      assert.ok(html.includes('src="' + new URL(video.contentUrl).pathname + '"'));
+      assert.ok(html.includes('poster="' + new URL(video.thumbnailUrl).pathname + '"'));
+      assert.ok(video.hasPart.length > 1);
+      for (const clip of video.hasPart) {
+        assert.ok(clip.endOffset > clip.startOffset);
+        assert.equal(clip.url, page.href + "?t=" + clip.startOffset);
+        assert.ok(html.includes(`href="?t=${clip.startOffset}"`));
+        clips++;
+      }
+    }
+  }
   assets.add("/og/xrstep-" + lang + ".jpg");
   for (const match of html.matchAll(/(?:href|src|poster)="(\/(?:brand|projects)\/[^"]+)"/g)) assets.add(match[1]);
 }
-for (const path of assets) {
+async function batches(items, fn) {
+  for (let i = 0; i < items.length; i += 4) await Promise.all(items.slice(i, i + 4).map(fn));
+}
+await batches(pages, checkPage);
+for (const path of unique) if (path.length > 3) assert.ok(linked.has(path), "Orphan page " + path);
+await batches([...assets], async path => {
   const response = await fetch(new URL(path, base), { method: "HEAD", signal: AbortSignal.timeout(20000) });
   assert.equal(response.status, 200, path);
-}
+});
 for (const lang of ["ar","en"]) {
   const track = await (await read("/brand/reel." + lang + ".vtt")).text();
   assert.equal(track.match(/-->/g)?.length, 10);
@@ -71,4 +132,4 @@ for (const lang of ["ar","en"]) {
 const reel = await fetch(new URL("/brand/reel.mp4", base), { headers: { Range: "bytes=0-31" } });
 assert.equal(reel.status, 206);
 assert.equal((await reel.arrayBuffer()).byteLength, 32);
-console.log("Passed", pages.length, "pages,", assets.size, "assets, both caption tracks and video seeking on", base.origin);
+console.log("Passed", pages.length, "pages,", clips, "chapter links,", assets.size, "assets, both caption tracks and video seeking on", base.origin);

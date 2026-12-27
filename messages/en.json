@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "XRStep",
-    "title": "XRStep | VR Training Simulations for Universities & Industry",
-    "description": "Explore hands-on VR training for dentistry, pharmaceutical manufacturing and HPLC analysis. XRStep builds custom simulations for universities and industry in Amman, Jordan.",
+    "title": "VR & AR Training, Virtual Labs and Simulation | XRStep",
+    "description": "Explore virtual reality training, augmented reality guides and educational simulations for universities and industry in Jordan, Saudi Arabia, Qatar and the UAE.",
     "ogAlt": "XRStep immersive training and simulation",
     "contactTitle": "Request a VR demo | XRStep",
     "contactDescription": "Book an XRStep simulation demo or discuss a custom virtual lab, industrial training programme or augmented reality guide."
@@ -24,10 +24,10 @@
     "demo": "Book a demo"
   },
   "hero": {
-    "eyebrow": "VR training & simulation",
+    "eyebrow": "VR & AR training simulations",
     "titleStart": "Step into",
     "titleHighlight": "experience.",
-    "description": "Hands-on VR training for universities and industry. Practise real procedures in a virtual clinic, lab or factory.",
+    "description": "Practise in a virtual clinic, laboratory or factory. We build immersive learning experiences for universities and industry.",
     "ctaPrimary": "Explore simulations",
     "ctaSecondary": "Watch showreel",
     "visualAlt": "A dental student wearing a VR headset examines a virtual molar.",
@@ -38,7 +38,7 @@
   "solutions": {
     "eyebrow": "Our solutions",
     "title": "What will your learners do?",
-    "learnMore": "Discuss your project",
+    "learnMore": "Explore the training guide",
     "items": {
       "vr": {
         "title": "VR simulations",
@@ -74,6 +74,8 @@
     }
   },
   "project": {
+    "teaching": "Teaching guides",
+    "transcript": "Watch with the full transcript",
     "flagship": "Flagship project",
     "new": "New",
     "viewProject": "Explore the project",
@@ -110,6 +112,8 @@
   },
   "about": {
     "eyebrow": "About XRStep",
+    "brief": "Plan a custom VR or AR project",
+    "regional": "Training guides for the Gulf",
     "title": "From your classroom to the headset.",
     "body": "XRStep is an immersive training studio in Amman, Jordan. We work with educators and industry specialists to recreate the tasks learners need more time to practise.",
     "plan": {
@@ -174,6 +178,7 @@
     }
   },
   "footer": {
+    "guides": "Gulf training guides",
     "tagline": "Immersive training and simulation. Designed and built in Amman, Jordan.",
     "explore": "Explore",
     "solutions": "Solutions",

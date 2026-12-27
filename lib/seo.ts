@@ -24,6 +24,7 @@ export function buildMetadata({
   description,
   siteName,
   ogAlt,
+  imagePath,
   absoluteTitle = false,
 }: {
   locale: Locale;
@@ -32,15 +33,19 @@ export function buildMetadata({
   description: string;
   siteName: string;
   ogAlt: string;
+  imagePath?: string;
   absoluteTitle?: boolean;
 }): Metadata {
   const url = localizedUrl(locale, path);
-  const image = { url: `/og/xrstep-${locale}.jpg`, width: 1200, height: 630, alt: ogAlt };
+  const image = imagePath
+    ? { url: imagePath, alt: ogAlt }
+    : { url: `/og/xrstep-${locale}.jpg`, width: 1200, height: 630, alt: ogAlt };
 
   return {
     metadataBase: new URL(siteConfig.url),
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 },
     alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: {
       type: "website",

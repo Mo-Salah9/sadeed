@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { solutions } from "@/data/solutions";
 
 const formats = [
   { key: "vr", Icon: Glasses },
@@ -31,7 +32,7 @@ export function Solutions() {
               </summary>
               <div>
                 <p>{t(`items.${key}.description`)}</p>
-                <Link className="text-link" href={{ pathname: "/", query: { service: key }, hash: "contact" }}>
+                <Link className="text-link" href={`/solutions/${solutions[key].slug}`}>
                   {t("learnMore")} <ArrowUpRight className="rtl:-scale-x-100" size={16} aria-hidden="true" />
                 </Link>
               </div>

@@ -17,6 +17,13 @@ Run `npm run lint` and `npm run build` before release. The build retrieves Manro
 - `public/brand/reel.mp4` is a 33.6-second edit with separate English and Arabic WebVTT files. The dental footage starts at 4.5 seconds into the showcase and lasts 12 seconds. The HPLC footage starts at 38.6 seconds into the lesson and lasts 9 seconds. The tablet press segment starts at 153 seconds and lasts 12.6 seconds. If recutting, update both caption files and the chapter offsets.
 - `app/xrstep.css` contains the responsive landing page design. Common tokens live in `app/globals.css`. Social previews use the two 1200 × 630 JPEGs in `public/og/`.
 
+## Search and lesson pages
+
+- `data/solutions.ts` contains six English and Arabic training guides. The three Gulf workshop plans and their independent references are in `data/guides.ts`. These are teaching examples. Keep business location and client claims accurate.
+- The watch routes use the lesson records from `data/projects.ts`. If a video changes, review both WebVTT files and update the duration, publication date, poster and chapters. The transcript, timestamp links, video metadata and sitemap use those fields.
+- The sitemap includes canonical locale pairs and an English fallback. Keep the Google verification TXT record when editing DNS. Use the [domain property](https://search.google.com/search-console?resource_id=sc-domain%3Axrstep.com) to check indexing of `https://xrstep.com/sitemap.xml`.
+- Review query impressions, clicks and average position by country and page after data appears. Compare Saudi Arabia, Qatar and the United Arab Emirates separately. Use the `/ar/` and `/en/` page filters to compare language versions. Use actual queries to improve specific guides and avoid near-duplicate city pages.
+
 ## Production
 
 Deployments follow the main branch. Set `NEXT_PUBLIC_SITE_URL=https://xrstep.com` in Vercel production. Metadata, alternate language URLs, the organisation schema, sitemap and robots directives all derive from it.
