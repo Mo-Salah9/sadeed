@@ -2,10 +2,9 @@ import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
   locales: ["ar", "en"],
-  defaultLocale: "ar",
+  defaultLocale: "en",
   localePrefix: "always",
-  // Always land on /ar unless the user explicitly picked a language
-  // (their choice is remembered in the NEXT_LOCALE cookie).
+  // Use the English landing page at the root and keep explicit locale links stable.
   localeDetection: false,
 });
 

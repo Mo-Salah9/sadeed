@@ -8,7 +8,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] font-semibold whitespace-nowrap transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 cursor-pointer";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-gradient-button text-white shadow-glow-blue hover:brightness-115 hover:shadow-glow-purple",
+  primary: "bg-primary text-bg hover:bg-[#8affea]",
   secondary:
     "border border-primary/70 bg-bg/40 text-white hover:border-primary hover:bg-primary/10 hover:brightness-110",
   ghost: "text-text-secondary hover:text-white",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -60,18 +60,14 @@ export function Navbar() {
   const solid = scrolled || open || !isHome;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "border-b border-border/60 bg-bg/95" : "border-b border-transparent"
-      }`}
-    >
-      <Container className="flex h-18 items-center justify-between gap-4">
-        <Link href="/" className="shrink-0 rounded-lg" onClick={() => setOpen(false)}>
-          <Logo size={38} priority />
+    <header className={`main-header ${solid ? "is-solid" : ""}`}>
+      <Container className="header-inner">
+        <Link href="/#top" aria-label={t("logoLabel")} className="shrink-0 rounded-lg" onClick={() => setOpen(false)}>
+          <Logo size={36} priority />
         </Link>
 
         <nav aria-label={t("primary")} className="hidden lg:block">
-          <ul className="flex items-center gap-1 rounded-full border border-border/70 bg-surface/40 p-1">
+          <ul className="main-links">
             {navItems.map((item) => {
               const isActive = isHome && active === item;
               return (
@@ -79,9 +75,7 @@ export function Navbar() {
                   <Link
                     href={hrefFor(item)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
-                      isActive ? "bg-white/10 text-white" : "text-text-secondary hover:text-white"
-                    }`}
+                    className="main-link"
                   >
                     {t(item)}
                   </Link>
@@ -91,11 +85,11 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher />
-          <span className="hidden sm:block">
-            <Link href={{ pathname: "/", hash: "contact" }} className={buttonClasses()}>
-              {t("contact")}
+        <div className="header-actions">
+          <LanguageSwitcher onSwitch={() => setOpen(false)} />
+          <span className="desktop-book">
+            <Link href={{ pathname: "/", query: { service: "demo" }, hash: "contact" }} className="book">
+              {t("demo")} <ArrowUpRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </span>
           <button
@@ -116,7 +110,7 @@ export function Navbar() {
         id="mobile-menu"
         aria-label={t("primary")}
         inert={!open}
-        className={`grid bg-bg/95 transition-[grid-template-rows,opacity,visibility] duration-250 lg:hidden ${
+        className={`grid bg-bg transition-opacity duration-150 lg:hidden ${
           open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
         }`}
       >
@@ -137,11 +131,11 @@ export function Navbar() {
                 ))}
               </ul>
               <Link
-                href={{ pathname: "/", hash: "contact" }}
+                href={{ pathname: "/", query: { service: "demo" }, hash: "contact" }}
                 onClick={() => setOpen(false)}
                 className={buttonClasses({ size: "lg", className: "mt-4 w-full" })}
               >
-                {t("contact")}
+                {t("demo")} <ArrowUpRight size={17} aria-hidden="true" className="rtl:-scale-x-100" />
               </Link>
             </Container>
           </div>

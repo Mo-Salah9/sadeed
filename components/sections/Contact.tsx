@@ -28,19 +28,8 @@ export function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" })
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden bg-gradient-dark py-24 sm:py-32"
+      className="contact-wrap"
     >
-      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-50" />
-      <div aria-hidden="true" className="absolute top-1/3 end-1/4 -z-10 h-72 w-72 rounded-full glow text-orange/10" />
-      <div
-        aria-hidden="true"
-        className="absolute -top-40 -start-40 -z-10 h-[28rem] w-[28rem] rounded-full glow text-primary/20"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-40 -end-40 -z-10 h-[28rem] w-[28rem] rounded-full glow text-pink/15"
-      />
-
       <Container className="grid gap-12 lg:grid-cols-5 lg:gap-16">
         <div className="lg:col-span-2">
           <SectionHeading
@@ -100,7 +89,7 @@ export function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" })
         </div>
 
         <div className="lg:col-span-3">
-          <div className="border-gradient rounded-[var(--radius-card)] p-6 shadow-card sm:p-8">
+          <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:p-8">
             <ContactForm />
           </div>
         </div>

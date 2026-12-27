@@ -1,112 +1,77 @@
 {
   "meta": {
-    "siteName": "SADEED",
-    "title": "SADEED | Immersive VR & AR Training Solutions",
-    "description": "SADEED builds VR training simulations, AR guidance and training games that help companies, training centres, hospitals and universities train people faster and more safely.",
-    "ogAlt": "SADEED: Immersive Training Solutions",
-    "contactTitle": "Contact Us | SADEED",
-    "contactDescription": "Partner with SADEED on VR, AR and game-based training for your company, training centre or institution. Request a demo today."
+    "siteName": "XRStep",
+    "title": "XRStep | VR Training Simulations for Universities & Industry",
+    "description": "Explore hands-on VR training for dentistry, pharmaceutical manufacturing and HPLC analysis. XRStep builds custom simulations for universities and industry in Amman, Jordan.",
+    "ogAlt": "XRStep immersive training and simulation",
+    "contactTitle": "Request a VR demo | XRStep",
+    "contactDescription": "Book an XRStep simulation demo or discuss a custom virtual lab, industrial training programme or augmented reality guide."
   },
   "nav": {
     "skipToContent": "Skip to main content",
-    "logoLabel": "SADEED home",
+    "logoLabel": "XRStep home",
     "primary": "Primary navigation",
     "home": "Home",
-    "about": "About Us",
+    "about": "About us",
     "solutions": "Solutions",
-    "portfolio": "Projects",
+    "portfolio": "Simulations",
     "contact": "Contact Us",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "switchLanguage": "التبديل إلى العربية",
     "otherLanguage": "العربية",
     "otherLanguageShort": "AR",
-    "hplc": "HPLC Lab"
+    "demo": "Book a demo"
   },
   "hero": {
-    "eyebrow": "VR · AR · Training Games",
-    "titleStart": "Train your people with",
-    "titleHighlight": "immersive simulations",
-    "tagline": "Immersive Training Solutions",
-    "description": "We build VR simulations, AR guides and training games that let your teams practise real procedures, equipment and safety drills, with no risk and no downtime.",
-    "ctaPrimary": "Explore Training Solutions",
-    "ctaSecondary": "See Our Work",
-    "chips": {
-      "vr": "VR Simulations",
-      "ar": "AR Guidance",
-      "games": "Training Games"
-    },
-    "visualAlt": "3D illustration of a VR headset rising from an open book on a beam of light, surrounded by a graduation cap, an atom and colorful pixels",
-    "flagshipBadge": "New",
-    "flagshipPill": "HPLC Virtual Laboratory"
+    "eyebrow": "VR training & simulation",
+    "titleStart": "Step into",
+    "titleHighlight": "experience.",
+    "description": "Hands-on VR training for universities and industry. Practise real procedures in a virtual clinic, lab or factory.",
+    "ctaPrimary": "Explore simulations",
+    "ctaSecondary": "Watch showreel",
+    "visualAlt": "A dental student wearing a VR headset examines a virtual molar.",
+    "close": "Close showreel",
+    "reel": "XRStep showreel",
+    "open": "Explore this simulation"
   },
   "solutions": {
-    "eyebrow": "Training solutions",
-    "title": "Hands-on training, without the risk or the cost",
-    "subtitle": "Three ways we turn procedures, equipment and skills into practice your teams can repeat, in Arabic and English, on the devices you already have.",
-    "learnMore": "Discuss this solution",
+    "eyebrow": "Our solutions",
+    "title": "What will your learners do?",
+    "learnMore": "Discuss your project",
     "items": {
       "vr": {
-        "title": "VR Training Simulations",
-        "description": "Put trainees inside realistic labs, plants and work sites to operate equipment and rehearse procedures and emergencies on standalone headsets.",
-        "features": {
-          "one": "Equipment & procedure simulations",
-          "two": "Safety & emergency drills",
-          "three": "Meta Quest, Pico & PC VR"
-        }
+        "title": "VR simulations",
+        "description": "Give each learner their own workstation. They can handle a syringe, adjust a tablet press or examine a tooth, then repeat the task at their own pace."
       },
       "ar": {
-        "title": "AR Guidance & Job Aids",
-        "description": "Overlay step-by-step instructions and 3D models on real equipment, on phones and tablets, for on-the-job learning and maintenance.",
-        "features": {
-          "one": "Step-by-step equipment guides",
-          "two": "3D models & interactive manuals",
-          "three": "iOS, Android & WebAR"
-        }
+        "title": "Augmented reality guides",
+        "description": "Point a phone or tablet at a machine to see its parts labelled in place. Learners can follow a setup sequence alongside the equipment."
       },
       "games": {
-        "title": "Training Games & Skills Assessment",
-        "description": "Game-based modules that turn practice into measurable skill, with realistic scenarios, scoring and progress tracking.",
-        "features": {
-          "one": "Scenario-based challenges",
-          "two": "Skills assessment & reports",
-          "three": "Trainer dashboards & analytics"
-        }
+        "title": "Training games",
+        "description": "Turn decisions into playable scenarios. Learners see what happens after each choice and can compare their approach with their instructor."
       }
     }
   },
-  "why": {
-    "eyebrow": "Why immersive training",
-    "title": "Learning by doing, not just watching",
-    "subtitle": "Immersive training puts people inside the task. That changes how fast they learn, how much they remember and how ready they feel on the job.",
-    "items": {
-      "speed": {
-        "value": "4×",
-        "label": "Faster to train",
-        "description": "Trainees complete hands-on modules faster than with classroom training alone."
-      },
-      "confidence": {
-        "value": "+275%",
-        "label": "More confident",
-        "description": "Trainees feel more confident applying what they practised in a realistic environment."
-      },
-      "safe": {
-        "value": "0",
-        "label": "Real-world risk",
-        "description": "Practise dangerous or expensive procedures as often as needed, with no harm to people or equipment."
-      },
-      "focus": {
-        "value": "4×",
-        "label": "More focused",
-        "description": "Headsets remove distractions, so trainees stay on task far longer than on a laptop screen."
-      }
-    },
-    "note": "Figures from PwC, \"The Effectiveness of Virtual Reality Soft Skills Training in the Enterprise\" (2020), compared with classroom learners. Results vary by context and program design."
-  },
   "portfolio": {
-    "eyebrow": "Our work",
-    "title": "Projects that build real skills",
-    "subtitle": "Immersive experiences we designed and built, each with a clear training purpose. Open a project to see what it does and the value it delivers."
+    "title": "Featured simulations",
+    "all": "View all",
+    "less": "Show fewer",
+    "category": {
+      "dental": "Dentistry",
+      "hplc": "Analytical chemistry",
+      "tablet": "Pharmacy",
+      "hajj": "Pilgrimage",
+      "hijra": "History"
+    },
+    "description": {
+      "dental": "Meet four patients, take a history and practise working with a dental mirror.",
+      "hplc": "Prepare a sample, calibrate the instrument and identify sugars in apple juice.",
+      "tablet": "Follow one batch through 14 stations, from weighing powder to sealing a blister pack.",
+      "hajj": "Explore the holy sites and rehearse the rites of Hajj and Umrah before travelling.",
+      "hijra": "Trace the journey from Makkah to Madinah through four historic scenes."
+    }
   },
   "project": {
     "flagship": "Flagship project",
@@ -143,76 +108,27 @@
       "note": "Pick a chapter to jump straight to it. The gloves demonstrate the movements in a scripted simulation, and the signals and concentrations are simulated."
     }
   },
-  "process": {
-    "eyebrow": "How we work",
-    "title": "From idea to impact",
-    "subtitle": "A clear, collaborative process with your trainers and subject-matter experts at every step.",
-    "steps": {
-      "discover": {
-        "title": "Discover",
-        "description": "We meet your trainers and experts to define the skills, the trainees, the hardware and how success will be measured."
-      },
-      "design": {
-        "title": "Design",
-        "description": "Storyboards, interaction design and prototypes, reviewed with you before production starts."
-      },
-      "develop": {
-        "title": "Develop (Unity)",
-        "description": "We build in Unity with 3D art, Arabic and English content, and regular playable builds for your feedback."
-      },
-      "deploy": {
-        "title": "Deploy & Support",
-        "description": "Installation, trainer onboarding, analytics and ongoing updates so the training keeps delivering results."
-      }
-    }
-  },
   "about": {
-    "eyebrow": "About SADEED",
-    "title": "Our mission is to transform how the Arab world trains and learns",
-    "body1": "SADEED is a team of educators, 3D artists and Unity engineers based in Amman, Jordan. We turn procedures, equipment and complex skills into interactive training that people can see, touch and practise.",
-    "body2": "We work closely with trainers, subject-matter experts and decision-makers, so every experience is accurate, true to the job and fully bilingual.",
-    "missionTitle": "Mission",
-    "mission": "Make high-quality immersive training accessible to every company, training centre and institution in the Arab world.",
-    "approachTitle": "Approach",
-    "approach": "Skills first, technology second. We measure success by what trainees can do afterwards.",
-    "locationLabel": "Based in",
-    "location": "Amman, Jordan",
-    "highlights": {
-      "bilingual": "Arabic & English by default",
-      "curriculum": "Built with your experts",
-      "devices": "Headsets, tablets & web"
-    }
-  },
-  "sectors": {
-    "eyebrow": "Who we work with",
-    "title": "Built for organizations that develop people",
-    "items": {
-      "corporate": {
-        "title": "Companies & industry",
-        "description": "Onboarding, equipment operation, safety and technical skills training that scales across sites and teams."
-      },
-      "training": {
-        "title": "Training centres",
-        "description": "Ready-to-run VR and AR modules that add hands-on practice to your courses and programs."
-      },
-      "universities": {
-        "title": "Universities & healthcare",
-        "description": "Virtual labs and procedure simulations for medicine, pharmacy, engineering and applied sciences."
-      },
-      "government": {
-        "title": "Government",
-        "description": "Workforce development, civil defence and awareness programs for ministries and public bodies."
-      },
-      "schools": {
-        "title": "Schools",
-        "description": "Curriculum-aligned VR and AR lessons in science, geography and history."
-      }
+    "eyebrow": "About XRStep",
+    "title": "From your classroom to the headset.",
+    "body": "XRStep is an immersive training studio in Amman, Jordan. We work with educators and industry specialists to recreate the tasks learners need more time to practise.",
+    "plan": {
+      "title": "Define the task",
+      "body": "We map the tools, decisions and common mistakes with your instructors."
+    },
+    "prototype": {
+      "title": "Test it in VR",
+      "body": "Your team tries the first working scene and checks how each interaction feels."
+    },
+    "teach": {
+      "title": "Bring it to class",
+      "body": "We set up the experience, walk instructors through it and refine it with learner feedback."
     }
   },
   "contact": {
-    "eyebrow": "Let's collaborate",
-    "title": "Bring immersive training to your organization",
-    "subtitle": "Companies, training centres and institutions: tell us what your teams need to learn, or request a live demo. We usually reply within one business day.",
+    "eyebrow": "Get in touch",
+    "title": "See XRStep in action.",
+    "subtitle": "Tell us which simulation you’d like to try or what you want your learners to practise.",
     "form": {
       "name": "Full name",
       "namePlaceholder": "e.g. Lina Haddad",
@@ -223,9 +139,9 @@
       "service": "Solution of interest",
       "servicePlaceholder": "Select a solution",
       "services": {
-        "vr": "VR Training Simulations",
-        "ar": "AR Guidance & Job Aids",
-        "games": "Training Games & Skills Assessment",
+        "vr": "VR simulations",
+        "ar": "Augmented reality guides",
+        "games": "Training games",
         "demo": "Request a demo",
         "other": "Something else"
       },
@@ -258,11 +174,11 @@
     }
   },
   "footer": {
-    "tagline": "Immersive training solutions: VR simulations, AR guidance and training games, designed and built in Amman, Jordan.",
+    "tagline": "Immersive training and simulation. Designed and built in Amman, Jordan.",
     "explore": "Explore",
     "solutions": "Solutions",
     "contact": "Contact",
-    "rights": "© {year} SADEED. All rights reserved.",
+    "rights": "© {year} XRStep. All rights reserved.",
     "backToTop": "Back to top"
   },
   "notFound": {

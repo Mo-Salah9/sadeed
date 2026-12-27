@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     inlineCss: true,
-    optimizePackageImports: ["lucide-react", "@react-three/drei"],
+    optimizePackageImports: ["lucide-react"],
   },
 };
 

@@ -24,11 +24,7 @@ export function SectionHeading({
   return (
     <div className={`max-w-3xl ${centered ? "mx-auto text-center" : "text-start"}`}>
       <p
-        className={`inline-flex items-center gap-2.5 text-sm font-semibold tracking-wider uppercase ${
-          light ? "text-blue-ink" : "text-primary"
-        } ${centered ? "justify-center" : ""}`}
-      >
-        <span aria-hidden="true" className="h-1 w-8 rounded-full bg-gradient-logo" />
+        className={`kicker ${centered ? "justify-center" : ""}`}>
         {eyebrow}
       </p>
       <Heading

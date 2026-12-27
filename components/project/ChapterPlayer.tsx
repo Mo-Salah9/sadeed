@@ -196,7 +196,7 @@ export function ChapterPlayer({
                   aria-pressed={speed === s}
                   onClick={() => setSpeed(s)}
                   className={`h-8 rounded-lg px-2.5 text-xs font-bold transition ${
-                    speed === s ? "bg-gradient-button text-white" : "text-text-secondary hover:text-white"
+                    speed === s ? "bg-primary text-bg" : "text-text-secondary hover:text-white"
                   }`}
                 >
                   {s}×
@@ -257,7 +257,7 @@ export function ChapterPlayer({
                 >
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-bold ${
-                      isActive ? "bg-gradient-button text-white" : "bg-white/10 text-text-secondary"
+                      isActive ? "bg-primary text-bg" : "bg-white/10 text-text-secondary"
                     }`}
                   >
                     {i + 1}

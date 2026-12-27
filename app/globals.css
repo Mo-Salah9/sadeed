@@ -1,74 +1,41 @@
 @import "tailwindcss";
+@import "./xrstep.css";
 
-/* ============================================================
-   SADEED design tokens (see brand guidelines)
-   ============================================================ */
 @theme {
-  /* Brand */
-  --color-primary: #0ea5e9; /* Electric Blue */
-  --color-primary-strong: #0369a1; /* accessible blue for white text */
-  --color-secondary: #8b5cf6; /* Vibrant Purple */
-  --color-secondary-soft: #a78bfa; /* purple for small text on dark */
-  --color-secondary-strong: #7c3aed;
-  --color-teal: #14b8a6; /* Digital Teal */
-  --color-teal-soft: #2dd4bf;
-  --color-orange: #f59e0b; /* Game Orange */
-  --color-pink: #ec4899; /* Creative Pink */
-
-  /* Surfaces */
-  --color-bg: #0b1023; /* Deep Navy */
-  --color-bg-raised: #111b38;
-  --color-bg-indigo: #1e1b4b;
-  --color-surface: #1e293b;
-  --color-surface-light: #f1f5f9;
-  --color-border: #334155;
-
-  /* Text on dark */
-  --color-text: #ffffff;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
-
-  /* Light sections: text + accessible "ink" shades of the logo colors (all ≥4.5:1 on white/#F1F5F9) */
-  --color-ink: #0b1023;
-  --color-ink-secondary: #334155;
-  --color-ink-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-cyan: #22d3ee;
-  --color-blue-ink: #0369a1;
-  --color-purple-ink: #6d28d9;
-  --color-pink-ink: #be185d;
-  --color-orange-ink: #92400e;
-  --color-teal-ink: #0f766e;
-
+  --color-primary: #57f2d0;
+  --color-secondary: #249f97;
+  --color-teal: #18bba6;
+  --color-teal-soft: #6af4dc;
+  --color-orange: #efb870;
+  --color-pink: #ee956c;
+  --color-cyan: #52eae5;
+  --color-bg: #060d11;
+  --color-bg-raised: #0a1419;
+  --color-surface: #0c191f;
+  --color-border: #25363d;
+  --color-text: #f7fafb;
+  --color-text-secondary: #c2cfd3;
+  --color-text-muted: #9bafb6;
+  --color-ink: #081316;
+  --color-ink-muted: #374d56;
   --font-sans: var(--font-body);
-
-  --radius-card: 20px;
-  --radius-button: 12px;
-
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6);
-  --shadow-glow-blue: 0 10px 40px -12px rgb(14 165 233 / 0.55);
-  --shadow-glow-purple: 0 10px 40px -12px rgb(139 92 246 / 0.55);
-  --shadow-glow-orange: 0 10px 40px -12px rgb(245 158 11 / 0.5);
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -16px rgb(15 23 42 / 0.2);
+  --radius-card: 18px;
+  --radius-button: 999px;
+  --shadow-soft: 0 12px 32px -12px rgb(0 0 0 / .12);
+  --shadow-lift: 0 16px 42px -12px rgb(0 0 0 / .22);
 }
 
-/* ---------- Typography per locale ---------- */
-html[lang="en"] {
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-}
-html[lang="ar"] {
-  --font-body: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-tajawal), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
-}
-
-/* ---------- Base ---------- */
 html {
+  --font-body: var(--font-manrope), Arial, sans-serif;
+  --font-heading: var(--font-body);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--color-bg);
+  background: var(--color-bg);
   color-scheme: dark;
+}
+
+html[lang="ar"] {
+  --font-body: var(--font-cairo), Tahoma, sans-serif;
 }
 
 body {
@@ -77,147 +44,32 @@ body {
   line-height: 1.65;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-heading {
+h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading);
-  line-height: 1.2;
+  line-height: 1.17;
+  letter-spacing: -.035em;
 }
+html[lang="ar"] :is(h1,h2,h3) { line-height: 1.45; }
+:lang(ar) { letter-spacing: normal !important; }
+section[id], li[id], ol[id], #sectors, #why { scroll-margin-top: var(--header); }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+::selection { background: #086f65; color: white; }
 
-/* Arabic glyphs need a little more vertical room */
-html[lang="ar"] h1,
-html[lang="ar"] h2,
-html[lang="ar"] h3 {
-  line-height: 1.35;
-}
-
-section[id] {
-  scroll-margin-top: 5rem;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-::selection {
-  background: rgb(139 92 246 / 0.45);
-  color: #fff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ---------- Gradients ---------- */
-@utility bg-gradient-primary {
-  background-image: linear-gradient(110deg, #0ea5e9, #8b5cf6);
-}
-@utility bg-gradient-immersive {
-  background-image: linear-gradient(110deg, #14b8a6, #0ea5e9, #8b5cf6);
-}
-@utility bg-gradient-gaming {
-  background-image: linear-gradient(110deg, #f59e0b, #ec4899);
-}
-@utility bg-gradient-dark {
-  background-image: linear-gradient(135deg, #0b1023, #111b38, #1e1b4b);
-}
-/* Full logo spectrum: cyan → blue → purple → pink → orange */
-@utility bg-gradient-logo {
-  background-image: linear-gradient(100deg, #22d3ee 0%, #0ea5e9 22%, #8b5cf6 50%, #ec4899 76%, #f59e0b 100%);
-}
-@utility text-gradient-logo {
-  background-image: linear-gradient(100deg, #22d3ee 0%, #38bdf8 22%, #a78bfa 50%, #f472b6 76%, #fbbf24 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* Primary gradient with darker stops so white button text meets WCAG AA (≥4.5:1) */
-@utility bg-gradient-button {
-  background-image: linear-gradient(110deg, #0369a1, #6d28d9);
-}
-
-@utility text-gradient {
-  background-image: linear-gradient(110deg, #38bdf8, #a78bfa);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@utility text-gradient-immersive {
-  background-image: linear-gradient(110deg, #2dd4bf, #38bdf8, #a78bfa);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@utility text-gradient-gaming {
-  background-image: linear-gradient(110deg, #fbbf24, #f472b6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Soft round glow. Takes its color from the text color, e.g. `glow text-primary/25`.
-   A plain gradient shaped like a blurred disc: do not use blur-[..px] for this, because large
-   blur filters are recomputed by the GPU on every frame and make the page slow. */
-@utility glow {
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -35%;
-    background-image: radial-gradient(
-      closest-side,
-      color-mix(in srgb, currentColor 92%, transparent) 0%,
-      color-mix(in srgb, currentColor 80%, transparent) 30%,
-      color-mix(in srgb, currentColor 45%, transparent) 59%,
-      color-mix(in srgb, currentColor 14%, transparent) 81%,
-      transparent 100%
-    );
-  }
-}
-
-/* Subtle technical grid for dark sections */
+@utility bg-gradient-dark { background: linear-gradient(120deg,#081419,#0b191e 75%,#0a181b); }
+@utility bg-gradient-logo { background-color: var(--color-primary); }
+@utility text-gradient { color: var(--color-primary); }
+@utility text-gradient-immersive { color: #f6fffc; }
+@utility glow { background-image: radial-gradient(closest-side,currentColor,transparent); }
 @utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-image: linear-gradient(to right,#9ce4e50a 1px,transparent 1px),
+                    linear-gradient(to bottom,#9ce4e50a 1px,transparent 1px);
+  background-size: 64px 64px;
 }
-
-/* Gradient hairline border for highlighted cards */
-@utility border-gradient {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-    linear-gradient(110deg, rgb(14 165 233 / 0.6), rgb(139 92 246 / 0.6)) border-box;
-}
-
-/* ---------- Scroll reveal (see components/ui/Reveal.tsx) ---------- */
-.reveal {
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal[data-reveal="pending"] {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-/* ---------- Arabic: never letter-space ----------
-   Arabic letters are cursive and must join; any letter-spacing (e.g. tracking-tight,
-   tracking-wider) breaks the joins. Elements marked lang="en" (e.g. the SADEED wordmark)
-   keep their spacing. */
-:lang(ar) {
-  letter-spacing: normal !important;
+.reveal { transition: opacity .5s ease, transform .5s ease; }
+.reveal[data-reveal="pending"] { opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

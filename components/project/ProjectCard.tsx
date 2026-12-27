@@ -1,74 +1,37 @@
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowUpRight, FlaskConical, Pill, Landmark, Route } from "lucide-react";
 import Image from "next/image";
-import { themeStyles, type Project } from "@/data/projects";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import type { Project } from "@/data/projects";
+import { featured } from "@/data/showcase";
 
-/** Clickable project card that opens the project's full page. `wide` lays it out side by side on large screens. */
-export function ProjectCard({
-  project,
-  locale,
-  labels,
-  wide = false,
-}: {
-  project: Project;
-  locale: Locale;
-  labels: { view: string; flagship: string };
-  wide?: boolean;
-}) {
-  const theme = themeStyles[project.theme];
+function Tooth() {
+  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+    <path d="M12 4C7 1 3 3.5 3 8c0 2.7 2 4.2 2.4 8 .3 3.2 1.5 5.5 3 5.5C10.5 21.5 9.4 14 12 14s1.5 7.5 3.6 7.5c1.5 0 2.7-2.3 3-5.5.4-3.8 2.4-5.3 2.4-8C21 3.5 17 1 12 4Z" />
+    <path d="M9 3c1.4.3 2.6 1.5 5 2" />
+  </svg>;
+}
 
+const icons = { dental: Tooth, hplc: FlaskConical, tablet: Pill, hajj: Landmark, hijra: Route };
+
+export function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
+  const t = useTranslations("portfolio");
+  const entry = featured.find(f => f.project.slug === project.slug);
+  const category = entry?.key ?? (project.slug === "hajj-umrah-vr" ? "hajj" : "hijra");
+  const Icon = icons[category];
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className={`group relative block h-full overflow-hidden rounded-[var(--radius-card)] p-[2px] transition-all duration-300 hover:-translate-y-1.5 ${theme.shadow}`}
-    >
-      {/* Gradient frame */}
-      <span aria-hidden="true" className={`absolute inset-0 bg-gradient-to-br opacity-70 transition-opacity group-hover:opacity-100 ${theme.frame}`} />
-      <article
-        className={`relative grid h-full overflow-hidden rounded-[calc(var(--radius-card)-2px)] bg-bg ${
-          wide ? "lg:grid-cols-[1.45fr_1fr]" : "grid-rows-[auto_1fr]"
-        }`}
-      >
-        <div className={`relative overflow-hidden ${wide ? "aspect-[16/9] lg:aspect-auto lg:min-h-[24rem]" : "aspect-[16/10]"}`}>
-          <Image
-            src={project.cover}
-            alt={project.title[locale]}
-            fill
-            sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"}
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent" />
-          {project.flagship ? (
-            <span className="absolute top-4 start-4 inline-flex items-center gap-1.5 rounded-full bg-gradient-button px-3.5 py-1.5 text-xs font-bold text-white shadow-glow-purple">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {labels.flagship}
-            </span>
-          ) : null}
-          <span className="absolute bottom-4 start-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-white/25">
-            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-          </span>
-        </div>
-
-        <div className={`flex flex-col ${wide ? "justify-center p-7 sm:p-10" : "p-6 sm:p-7"}`}>
-          <span className={`text-sm font-semibold ${theme.soft}`}>{project.kind[locale]}</span>
-          <h3 className={`mt-2 font-extrabold text-white ${wide ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>
-            {project.title[locale]}
-          </h3>
-          <p className={`mt-3 text-text-secondary ${wide ? "sm:text-lg" : "text-sm sm:text-base"}`}>{project.tagline[locale]}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {project.platforms[locale].map((p) => (
-              <li key={p} className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-white">
-                {p}
-              </li>
-            ))}
-          </ul>
-          <span className={`mt-auto inline-flex items-center gap-2 pt-7 font-bold ${theme.soft}`}>
-            {labels.view}
-            <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" aria-hidden="true" />
-          </span>
-        </div>
-      </article>
+    <Link className="sim-card" href={`/projects/${project.slug}`} prefetch={false}>
+      <div className="sim-art">
+        <Image src={entry ? `/brand/${category}.webp` : project.cover}
+          alt="" fill sizes="(min-width: 1440px) 430px, (min-width: 850px) 31vw, 90vw" />
+        <span className="discipline"><Icon size={16} aria-hidden="true" /> {t(`category.${category}`)}</span>
+      </div>
+      <div className="sim-info">
+        <h3>{project.title[locale]}</h3>
+        <ArrowUpRight size={21} aria-hidden="true" className="rtl:-scale-x-100" />
+        <p>{t(`description.${category}`)}</p>
+      </div>
     </Link>
   );
 }

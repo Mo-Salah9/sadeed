@@ -9,7 +9,7 @@ export function localizedUrl(locale: Locale, path = "") {
   return `${siteConfig.url}/${locale}${path === "/" ? "" : path}`;
 }
 
-/** hreflang alternates for a path, including x-default (Arabic). */
+/** hreflang alternates for a path, including x-default. */
 export function languageAlternates(path = "") {
   return {
     ...Object.fromEntries(routing.locales.map((l) => [l, localizedUrl(l, path)])),
@@ -35,7 +35,7 @@ export function buildMetadata({
   absoluteTitle?: boolean;
 }): Metadata {
   const url = localizedUrl(locale, path);
-  const image = { url: `/og/og-${locale}.jpg`, width: 1200, height: 630, alt: ogAlt };
+  const image = { url: `/og/xrstep-${locale}.jpg`, width: 1200, height: 630, alt: ogAlt };
 
   return {
     metadataBase: new URL(siteConfig.url),

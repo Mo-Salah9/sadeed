@@ -928,12 +928,12 @@ export const themeStyles: Record<
 > = {
   teal: {
     text: "text-gradient-immersive",
-    frame: "from-cyan via-teal to-secondary",
+    frame: "from-teal/60 via-teal-soft/50 to-teal/30",
     glow: "text-teal/20",
     soft: "text-teal-soft",
     chip: "border-teal/40 bg-teal/10 text-teal-soft",
-    dot: "from-teal to-primary",
-    shadow: "shadow-[0_40px_120px_-30px_rgb(20_184_166/0.55)]",
+    dot: "from-teal/50 to-teal/10",
+    shadow: "shadow-[0_28px_90px_-40px_rgb(20_184_166/0.35)]",
   },
   gold: {
     text: "bg-gradient-to-r from-[#fde68a] via-[#fbbf24] to-[#f59e0b] bg-clip-text text-transparent",

@@ -1,5 +1,5 @@
 {
-  "name": "sadeed",
+  "name": "xrstep",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,8 +10,6 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.7",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "lucide-react": "^1.75.0",
     "next": "15.5.29",
     "next-intl": "^4.15.1",
@@ -19,7 +17,6 @@
     "react-dom": "19.1.0",
     "react-hook-form": "^7.92.0",
     "resend": "^6.39.0",
-    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

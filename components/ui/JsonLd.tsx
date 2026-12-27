@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { localizedUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 /** schema.org Organization data for search engines. */
@@ -10,9 +9,9 @@ export async function OrganizationJsonLd({ locale }: { locale: Locale }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: t("siteName"),
-    alternateName: locale === "ar" ? "SADEED" : "سديد",
-    url: localizedUrl(locale),
-    logo: `${siteConfig.url}/brand/sadeed-symbol.png`,
+    alternateName: "XR Step",
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/brand/xrstep.png`,
     description: t("description"),
     email: siteConfig.email,
     telephone: siteConfig.phoneHref,
@@ -28,7 +27,14 @@ export async function OrganizationJsonLd({ locale }: { locale: Locale }) {
     <script
       type="application/ld+json"
       // Escape "<" so the JSON can never close the script tag
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([data, {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: data.name,
+        alternateName: data.alternateName,
+        url: siteConfig.url,
+        inLanguage: ["en", "ar"],
+      }]).replace(/</g, "\\u003c") }}
     />
   );
 }

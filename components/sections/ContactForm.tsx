@@ -31,7 +31,7 @@ function ServiceFromQuery({ setValue }: { setValue: UseFormSetValue<ContactInput
 }
 
 const inputBase =
-  "block w-full rounded-[var(--radius-button)] border bg-bg/70 px-4 py-3 text-white placeholder:text-text-muted/70 transition duration-200 focus:outline-none focus:ring-2 focus:ring-primary/40";
+  "block w-full rounded-lg border bg-bg/70 px-4 py-3 text-white placeholder:text-text-muted/70 transition duration-200 focus:outline-none focus:ring-2 focus:ring-primary/40";
 
 export function ContactForm() {
   const t = useTranslations("contact.form");

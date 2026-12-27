@@ -38,7 +38,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
       <header className="relative isolate overflow-hidden bg-bg pt-28 pb-16 sm:pt-32">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <Image src={project.cover} alt="" fill priority sizes="256px" className="object-cover opacity-20 blur-md" />
-          <div className="absolute inset-0 bg-gradient-to-b from-bg/60 via-bg/85 to-bg" />
+          <div className="absolute inset-0 bg-gradient-to-b from-bg/60 via-bg/80 to-bg" />
           <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_10%,black,transparent)]" />
           <div className={`absolute -top-40 start-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full glow ${theme.glow}`} />
         </div>
@@ -55,7 +55,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
           <div className="mx-auto mt-10 max-w-4xl text-center">
             <div className="flex flex-wrap justify-center gap-2">
               {project.flagship ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-button px-3.5 py-1.5 text-sm font-bold text-white shadow-glow-purple">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary text-bg px-3.5 py-1.5 text-sm font-bold">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   {t("flagship")}
                 </span>
@@ -77,7 +77,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#video"
-                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-gradient-button px-7 text-base font-semibold text-white shadow-glow-blue transition-all duration-200 hover:-translate-y-0.5 hover:brightness-115 sm:w-auto"
+                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-primary text-bg px-7 text-base font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:brightness-115 sm:w-auto"
               >
                 <Play className="h-5 w-5" aria-hidden="true" />
                 {t("watchVideo")}
@@ -233,7 +233,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
             <ol className="relative mt-10 space-y-6 border-s border-white/10 ps-8">
               {project.steps.items.map((s, i) => (
                 <li key={i} className="relative">
-                  <span className="absolute -start-[2.85rem] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-button font-heading text-sm font-bold text-white shadow-glow-blue">
+                  <span className="absolute -start-[2.85rem] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-bg font-heading text-sm font-bold">
                     {i + 1}
                   </span>
                   <p className="text-lg font-bold text-white">{L(s.title)}</p>
@@ -268,27 +268,27 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
       </section>
 
       {/* Value */}
-      <section className="relative isolate overflow-hidden bg-surface-light py-20 sm:py-28">
+      <section className="relative isolate overflow-hidden bg-bg-raised py-20 sm:py-28">
         <div aria-hidden="true" className="absolute -top-32 start-1/4 -z-10 h-96 w-96 rounded-full glow text-secondary/10" />
         <div aria-hidden="true" className="absolute bottom-0 end-[5%] -z-10 h-80 w-80 rounded-full glow text-primary/10" />
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="inline-flex items-center gap-2.5 text-sm font-semibold text-blue-ink">
+            <p className="inline-flex items-center gap-2.5 text-sm font-semibold text-primary">
               <span aria-hidden="true" className="h-1 w-8 rounded-full bg-gradient-logo" />
               {t("valueEyebrow")}
             </p>
-            <h2 className="mt-4 text-3xl font-bold text-ink sm:text-5xl">{t("valueTitle")}</h2>
+            <h2 className="mt-4 text-3xl font-bold text-white sm:text-5xl">{t("valueTitle")}</h2>
           </div>
           <ul className="mt-14 grid gap-5 sm:grid-cols-2">
             {project.value.map((v, i) => (
               <Reveal as="li" key={i} delay={i * 0.08} className="h-full">
-                <div className="flex h-full gap-5 rounded-[var(--radius-card)] border border-line bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-8">
-                  <span className="font-heading text-4xl font-extrabold text-transparent bg-gradient-logo bg-clip-text" dir="ltr">
+                <div className="flex h-full gap-5 rounded-[var(--radius-card)] border border-border bg-surface p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-8">
+                  <span className="font-heading text-4xl font-extrabold text-primary" dir="ltr">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="text-xl font-bold text-ink">{L(v.title)}</h3>
-                    <p className="mt-2 text-ink-muted">{L(v.body)}</p>
+                    <h3 className="text-xl font-bold text-white">{L(v.title)}</h3>
+                    <p className="mt-2 text-text-secondary">{L(v.body)}</p>
                   </div>
                 </div>
               </Reveal>
@@ -296,11 +296,11 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
           </ul>
 
           <div className="mx-auto mt-14 max-w-4xl text-center">
-            <h3 className="text-lg font-bold text-ink">{t("audienceTitle")}</h3>
+            <h3 className="text-lg font-bold text-white">{t("audienceTitle")}</h3>
             <ul className="mt-5 flex flex-wrap justify-center gap-3">
               {project.audience[locale].map((a) => (
-                <li key={a} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink-secondary shadow-soft">
-                  <CheckCircle2 className="h-4 w-4 text-teal-ink" aria-hidden="true" />
+                <li key={a} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-white-secondary shadow-soft">
+                  <CheckCircle2 className="h-4 w-4 text-teal-soft" aria-hidden="true" />
                   {a}
                 </li>
               ))}
@@ -343,7 +343,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
               <li key={p.slug}>
-                <ProjectCard project={p} locale={locale} labels={{ view: t("viewProject"), flagship: t("flagship") }} />
+                <ProjectCard project={p} locale={locale} />
               </li>
             ))}
           </ul>

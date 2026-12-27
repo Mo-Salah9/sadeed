@@ -20,11 +20,10 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-border/60 bg-bg">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-logo rtl:-scale-x-100" />
       <Container className="grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div className="space-y-5">
           <Link href="/" className="inline-block rounded-lg">
-            <Logo size={44} />
+            <Logo size={32} />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-text-muted">{t("tagline")}</p>
           {siteConfig.socials.length > 0 && (
@@ -71,7 +70,7 @@ export function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             {solutionKeys.map((key) => (
               <li key={key}>
-                <Link href={{ pathname: "/", hash: "solutions" }} className={linkClass}>
+                <Link href={{ pathname: "/contact", query: {service: key} }} className={linkClass}>
                   {solutions(`${key}.title`)}
                 </Link>
               </li>

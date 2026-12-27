@@ -13,7 +13,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0B1023",
+  themeColor: "#050c10",
   colorScheme: "dark",
 };
 
@@ -61,7 +61,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={{ nav, contact }}>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-gradient-button focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-bg"
           >
             {t("skipToContent")}
           </a>
