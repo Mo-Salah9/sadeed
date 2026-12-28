@@ -9,6 +9,9 @@ async function read(path) {
   return response;
 }
 
+const root = await fetch(new URL("/?ref=check", base), { redirect: "manual" });
+assert.equal(root.status, 308);
+assert.equal(new URL(root.headers.get("location"), base).href, new URL("/en?ref=check", base).href);
 const home = await read("/");
 assert.equal(new URL(home.url).pathname, "/en");
 const sitemap = await (await read("/sitemap.xml")).text();
@@ -24,6 +27,8 @@ for (const folder of archived.values()) {
 const assets = new Set(["/brand/xrstep.svg", "/brand/xrstep.png", "/brand/hardware.webp", "/brand/clinic.webp",
   "/brand/dental.webp", "/brand/tablet.webp", "/brand/hplc.webp", "/icon.png", "/apple-icon.png"]);
 const origin = pages[0].origin;
+const key = "5e26bb573ec743799cfd2fbf3c0883c3";
+assert.equal((await (await read("/" + key + ".txt")).text()).trim(), key);
 if (!local) assert.equal(origin, base.origin);
 assert.ok((await (await read("/robots.txt")).text()).includes(origin + "/sitemap.xml"));
 
@@ -40,7 +45,11 @@ for (const lang of ["ar", "en"]) {
   assert.deepEqual([...unique].filter(p => p.startsWith(prefix)).sort(), publicProjects.map(slug => prefix + slug));
   for (const slug of archived.keys()) removedPaths.add(prefix + slug);
   for (const slug of publicProjects) assert.ok(unique.has(`/${lang}/watch/${slug}`));
-  assert.equal([...unique].filter(p => p.startsWith(`/${lang}/solutions/`)).length, 9);
+  for (const slug of ["vr-education", "augmented-reality-training", "virtual-labs", "industrial-training",
+    "serious-games", "custom-xr-development", "vr-training-saudi-arabia", "healthcare-simulation-qatar",
+    "industrial-vr-training-uae", "medical-simulation", "vr-training-cost", "vr-vs-ar"]) {
+    assert.ok(unique.has(`/${lang}/solutions/${slug}`), slug);
+  }
   for (const market of ["saudi-arabia", "qatar", "uae"]) {
     assert.ok([...unique].some(p => p.startsWith(`/${lang}/solutions/`) && p.endsWith("-" + market)), market);
   }
@@ -50,7 +59,10 @@ await Promise.all([...removedPaths].map(async path => {
   assert.equal(response.status, 404, path);
 }));
 async function checkPage(page) {
-  const html = await (await read(page.pathname)).text();
+  const response = await read(page.pathname);
+  assert.equal(response.redirected, false, page.pathname);
+  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /noindex/i);
+  const html = await response.text();
   assert.doesNotMatch(html, /hajj-umrah-vr|hijra-vr|\/projects\/(hajj|hijra)\//, page.pathname);
   const lang = page.pathname.split("/")[1];
   const dir = lang === "ar" ? "rtl" : "ltr";
@@ -78,6 +90,11 @@ async function checkPage(page) {
   assert.ok(og && new URL(og).origin === origin, page.pathname);
   assets.add(new URL(og).pathname);
   const entry = tables.find(t => t.includes(`<loc>${page.href}</loc>`));
+  if (!page.pathname.endsWith("/contact")) assert.ok(entry.includes("<image:loc>"), page.pathname);
+  for (const [,source] of entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
+    assert.equal(new URL(source).origin, origin);
+    assets.add(new URL(source).pathname);
+  }
   for (const language of ["ar", "en", "x-default"]) {
     const translated = page.pathname.replace(/^\/(en|ar)/, language === "ar" ? "/ar" : "/en");
     const href = origin + translated;
@@ -93,11 +110,24 @@ async function checkPage(page) {
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
   const graph = schema["@graph"];
   if (/^\/(ar|en)$/.test(page.pathname)) {
-    assert.ok(graph.some(item => item["@type"] === "Organization"));
+    const company = graph.find(item => item["@type"] === "Organization");
+    assert.ok(company.sameAs.includes("https://www.linkedin.com/company/xrstep/"));
+    assert.ok(graph.some(item => item["@type"] === "WebPage" && item.url === page.href));
+    assert.equal(company.hasOfferCatalog.itemListElement.length, 6);
+    for (const offer of company.hasOfferCatalog.itemListElement) {
+      assert.ok(unique.has(new URL(offer.url).pathname));
+      assert.equal(offer.itemOffered.provider["@id"], company["@id"]);
+    }
+    assert.match(title, lang === "ar" ? /شركة واقع افتراضي/ : /VR .* AR Company/);
+    assert.ok(html.includes(`href="/${lang}/solutions/vr-training-cost"`));
   } else {
     assert.ok(graph.some(item => item["@type"] === "BreadcrumbList"));
     const entity = graph.find(item => item.url === page.href);
     assert.equal(entity.inLanguage, lang);
+    if (page.pathname.endsWith("/vr-training-cost")) {
+      assert.ok(html.includes('id="calculator"'));
+      assert.equal(entity.mainEntity["@type"], "LearningResource");
+    }
     if (page.pathname.includes("/projects/")) {
       const video = entity.mainEntity.video;
       assert.equal(video.duration, "PT48S");

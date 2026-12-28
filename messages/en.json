@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "XRStep",
-    "title": "VR & AR Training, Virtual Labs and Simulation | XRStep",
-    "description": "Explore virtual reality training, augmented reality guides and educational simulations for universities and industry in Jordan, Saudi Arabia, Qatar and the UAE.",
+    "title": "VR & AR Company in Jordan | Training Simulations | XRStep",
+    "description": "XRStep develops virtual reality simulations, AR apps and virtual labs in Amman, Jordan. Explore dental, pharmacy and industrial training for universities and teams.",
     "ogAlt": "XRStep immersive training and simulation",
     "contactTitle": "Request a VR demo | XRStep",
     "contactDescription": "Book an XRStep simulation demo or discuss a custom virtual lab, industrial training programme or augmented reality guide."
@@ -24,10 +24,10 @@
     "demo": "Book a demo"
   },
   "hero": {
-    "eyebrow": "VR & AR training simulations",
-    "titleStart": "Step into",
-    "titleHighlight": "experience.",
-    "description": "Practise in a virtual clinic, laboratory or factory. We build immersive learning experiences for universities and industry.",
+    "eyebrow": "Immersive training · Amman, Jordan",
+    "titleStart": "VR & AR",
+    "titleHighlight": "simulations",
+    "description": "Examine a virtual patient, run a lab test or operate a production line. We build custom simulations for universities and training teams.",
     "ctaPrimary": "Explore simulations",
     "ctaSecondary": "Watch showreel",
     "visualAlt": "A dental student wearing a VR headset examines a virtual molar.",
@@ -115,7 +115,7 @@
     "brief": "Plan a custom VR or AR project",
     "regional": "Training guides for the Gulf",
     "title": "From your classroom to the headset.",
-    "body": "XRStep is an immersive training studio in Amman, Jordan. We work with educators and industry specialists to recreate the tasks learners need more time to practise.",
+    "body": "XRStep is a virtual reality and augmented reality development company in Amman, Jordan. We design training with educators and industry specialists. Our guides for Saudi Arabia, Qatar and the UAE show how to adapt a simulation to a local course or workshop.",
     "plan": {
       "title": "Define the task",
       "body": "We map the tools, decisions and common mistakes with your instructors."

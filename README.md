@@ -19,6 +19,9 @@ Run `npm run lint` and `npm run build` before release. The build retrieves Manro
 
 ## Search and lesson pages
 
+- The medical simulation worksheet, headset calculator and VR/AR comparison live in `data/resources.ts`. The calculator processes the visitor’s figures in the browser.
+- Set `lastModified` in `app/sitemap.ts` only for meaningful revisions. Preserve the previous dates of unchanged pages. After production passes the smoke test, preview the changed URLs with `node indexnow.mjs YYYY-MM-DD`. Add `--send` once to notify participating search engines. The public UTF-8 verification file belongs at the site root. Google uses the sitemap and its own URL inspection tool.
+
 - `data/solutions.ts` contains six English and Arabic training guides. The three Gulf workshop plans and their independent references are in `data/guides.ts`. These are teaching examples. Keep business location and client claims accurate.
 - The watch routes use the lesson records from `data/projects.ts`. If a video changes, review both WebVTT files and update the duration, publication date, poster and chapters. The transcript, timestamp links, video metadata and sitemap use those fields.
 - The sitemap includes canonical locale pairs and an English fallback. Keep the Google verification TXT record when editing DNS. Use the [domain property](https://search.google.com/search-console?resource_id=sc-domain%3Axrstep.com) to check indexing of `https://xrstep.com/sitemap.xml`.

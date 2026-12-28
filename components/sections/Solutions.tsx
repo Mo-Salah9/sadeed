@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Plus, Glasses, Scan, Gamepad2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { resources } from "@/data/resources";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,6 +15,7 @@ const formats = [
 
 export function Solutions() {
   const t = useTranslations("solutions");
+  const locale = useLocale();
   return (
     <section id="solutions" aria-labelledby="solution-title" className="formats">
       <Container className="split">
@@ -39,6 +41,18 @@ export function Solutions() {
             </details>
           ))}
         </div>
+      </Container>
+      <Container className="mt-14">
+        <h3 className="kicker">{locale === "ar" ? "أدوات وأدلّة للتدريب" : "Training tools and guides"}</h3>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {resources.map(({ slug, copy }) => <li key={slug}>
+            <Link className="flex h-full items-center justify-between gap-3 rounded-2xl border border-border p-5 font-semibold hover:border-primary hover:text-primary"
+              href={`/solutions/${slug}`} prefetch={false}>
+              {copy[locale].label}
+              <ArrowUpRight className="shrink-0 text-primary rtl:-scale-x-100" size={19} aria-hidden="true" />
+            </Link>
+          </li>)}
+        </ul>
       </Container>
     </section>
   );

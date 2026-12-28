@@ -2,11 +2,14 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import type { Project } from "@/data/projects";
 import { featured } from "@/data/showcase";
+import { solutionList } from "@/data/solutions";
 import { localizedUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 const org = { "@id": siteConfig.url + "/#organization" };
 const website = { "@id": siteConfig.url + "/#website" };
+const markets = ["Jordan", "Saudi Arabia", "Qatar", "United Arab Emirates"]
+  .map(name => ({ "@type": "Country", name }));
 
 function Schema({ nodes }: { nodes: object[] }) {
   const graph = { "@context": "https://schema.org", "@graph": nodes };
@@ -23,6 +26,23 @@ export async function OrganizationJsonLd({ locale }: { locale: Locale }) {
       ...org, "@type": "Organization", name, alternateName: "XR Step", url,
       logo: url + "/brand/xrstep.png", description: t("description"),
       email: siteConfig.email, telephone: siteConfig.phoneHref,
+      areaServed: markets,
+      contactPoint: {
+        "@type": "ContactPoint", contactType: "sales", availableLanguage: ["Arabic", "English"],
+        email: siteConfig.email, telephone: siteConfig.phoneHref,
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog", name: locale === "ar" ? "حلول التدريب" : "Training solutions",
+        itemListElement: solutionList.map(({slug, copy}) => {
+          const link = localizedUrl(locale, `/solutions/${slug}`);
+          return {
+            "@type": "Offer", url: link, itemOffered: {
+              "@type": "Service", "@id": link + "#service", url: link,
+              name: copy[locale].title, provider: org,
+            },
+          };
+        }),
+      },
       address: {
         "@type": "PostalAddress",
         addressLocality: locale === "ar" ? "عمّان" : "Amman",
@@ -32,7 +52,12 @@ export async function OrganizationJsonLd({ locale }: { locale: Locale }) {
     },
     { ...website, "@type": "WebSite", name, alternateName: "XR Step", url, inLanguage: ["en", "ar"], publisher: org },
     {
-      "@type": "ItemList",
+      "@type": "WebPage", "@id": localizedUrl(locale) + "#page", url: localizedUrl(locale),
+      name: t("title"), description: t("description"), inLanguage: locale, isPartOf: website,
+      about: org, publisher: org, mainEntity: { "@id": localizedUrl(locale) + "#portfolio" },
+    },
+    {
+      "@type": "ItemList", "@id": localizedUrl(locale) + "#portfolio",
       itemListElement: featured.map(({project}, index) => ({
         "@type": "ListItem", position: index + 1, name: project.title[locale],
         url: localizedUrl(locale, `/projects/${project.slug}`),
@@ -83,7 +108,10 @@ export function PageJsonLd({ locale, path, title, description, image, service, l
     };
     nodes.push({ ...page, mainEntity: video });
   } else if (service) {
-    nodes.push({ ...page, mainEntity: { "@type": "Service", name: title, serviceType: service, description, url, provider: publisher } });
+    nodes.push({ ...page, mainEntity: {
+      "@type": "Service", "@id": url + "#service", name: title, serviceType: service,
+      description, url, provider: publisher, areaServed: markets,
+    } });
   } else if (path === "/contact") {
     nodes.push({ ...page, about: publisher });
   } else {

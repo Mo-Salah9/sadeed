@@ -95,7 +95,7 @@
   min-height: clamp(560px,42.6vw,745px);
   padding-block: clamp(68px,5.35vw,100px) clamp(72px,5.65vw,114px);
 }
-.hero-copy { width: 49%; }
+.hero-copy { width: 49%; container-type: inline-size; }
 .hero-copy h1 {
   margin-block: 22px 24px; font-weight: 700; color: white;
   line-height: 1.025; letter-spacing: -.055em; word-spacing: .02em; font-size: clamp(68px,6.8vw,112px);
@@ -105,7 +105,7 @@
   background: linear-gradient(100deg,#72f6cf,#3ae6d0 60%,#2bdad5);
   color: transparent; background-clip: text; -webkit-background-clip: text; padding-inline-end: .035em;
 }
-.hero-copy:lang(ar) h1 { font-size: clamp(57px,5.45vw,94px); line-height: 1.34; margin-block: 13px 20px; }
+.hero-copy:lang(ar) h1 { font-size: min(11.9cqi,80px); line-height: 1.34; margin-block: 13px 20px; }
 .hero-description {
   max-width: min(97%, 27em); text-wrap: pretty; color: #bdcdd1; font-size: clamp(17px,1.32vw,22px);
   font-weight: 470; line-height: 1.65;
@@ -247,7 +247,6 @@ html:has(.film[open]), body:has(.film[open]) { overflow: hidden; }
   .header-actions { gap: 16px; }
   .hero-body { min-height: 530px; }
   .hero-copy h1 { font-size: 7.1vw; }
-  .hero-copy:lang(ar) h1 { font-size: 5.7vw; }
   .hero-description { font-size: 16px; }
   .hero-art { width: 100%; }
   .hero-art img { object-position: 49% 50%; }
@@ -298,7 +297,7 @@ html:has(.film[open]), body:has(.film[open]) { overflow: hidden; }
   .hero-copy { width: 100%; }
   .hero-caption,.scan { display: none; }
   .hero-copy h1 { font-size: clamp(51px,13.5vw,80px); margin-block: 14px 17px; line-height: 1.03; }
-  .hero-copy:lang(ar) h1 { font-size: clamp(42px,10.8vw,65px); margin-block: 12px; }
+  .hero-copy:lang(ar) h1 { font-size: min(11.9cqi,65px); margin-block: 12px; }
   .hero-description { font-size: 16px; max-width: 32em; }
   .hero-actions { margin-top: 24px; gap: 9px; }
   .btn-main, .btn-film { height: 48px; padding-inline: clamp(11px,3vw,22px); }

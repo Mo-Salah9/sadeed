@@ -68,8 +68,8 @@ export const solutions = {
     copy: {
       en: {
         label: "Augmented reality guides",
-        title: "Augmented reality for equipment training",
-        summary: "Design an AR guide for a phone or tablet that helps trainees identify components on real equipment. Compare augmented reality with a virtual lab.",
+        title: "Augmented reality app development for equipment training",
+        summary: "Plan a mobile AR app with XRStep. Help trainees locate parts on real equipment, follow an interactive guide and practise without labels.",
         scene: "Which part is the learner looking at?",
         example: "Imagine two similar fittings on a laboratory instrument. A printed diagram shows both from the front, but a learner standing to one side sees a different arrangement. An augmented reality guide can place the name beside the component in the camera view and ask the learner to identify the connection.",
         exercise: "A first AR prototype for a laboratory",
@@ -83,8 +83,8 @@ export const solutions = {
       },
       ar: {
         label: "أدلة الواقع المعزز",
-        title: "الواقع المعزز للتدريب على الأجهزة",
-        summary: "كيف يساعد دليل بالواقع المعزز (AR) المتدرّب على تحديد أجزاء جهاز حقيقي بكاميرا الهاتف أو الجهاز اللوحي؟ قارن هذا الأسلوب بالمختبر الافتراضي.",
+        title: "تطوير تطبيقات الواقع المعزز للتدريب على الأجهزة",
+        summary: "خطّط مع XRStep لتطبيق واقع معزز (AR) على الهاتف أو الجهاز اللوحي. تعرّف على كيفية إظهار أسماء القطع على جهاز حقيقي واختبار المتدرّب بعد إخفائها.",
         scene: "أيّ قطعة ينظر إليها المتدرّب؟",
         example: "تخيّل وصلتين متشابهتين في جهاز مخبري. يوضّح الرسم الورقي موضعيهما من الأمام، لكن الطالب الواقف جانبًا يراهما بترتيب مختلف. يمكن لدليل الواقع المعزز أن يعرض اسم القطعة بجانبها على شاشة الهاتف، ثم يطلب من الطالب تحديد الوصلة بنفسه.",
         exercise: "تصميم نموذج أولي لدليل مخبري",
@@ -215,13 +215,13 @@ export const solutions = {
   custom: {
     slug: "custom-xr-development",
     service: "other",
-    image: "/brand/clinic.webp",
+    image: "/projects/tablet/coat.jpg",
     project: "tablet-manufacturing-vr",
     copy: {
       en: {
         label: "Custom XR development",
         title: "Custom VR and AR development in Jordan",
-        summary: "Plan a custom extended reality (XR) project with XRStep in Amman. Compare VR, AR and interactive 3D training and prepare a brief for your first prototype.",
+        summary: "Work with XRStep in Amman to turn a training task into an interactive 3D prototype. Define the equipment, learner actions and criteria for testing the simulation.",
         scene: "Which format suits your training problem?",
         example: "A factory wants trainees to see inside a moving tablet press. A virtual reality simulation lets them change viewpoint and follow the tooling. If they need to recognise the controls on a real press, a phone-based AR overlay may fit better. For a team practising handover decisions, a branching game can work on a shared screen.",
         exercise: "What to include in a simulation development brief",
@@ -236,7 +236,7 @@ export const solutions = {
       ar: {
         label: "تطوير حلول الواقع الممتد",
         title: "تطوير تطبيقات الواقع الافتراضي والمعزز في الأردن",
-        summary: "خطّط لمشروع واقع ممتد (XR) مع فريق XRStep في عمّان. قارن بين الواقع الافتراضي والمعزز والتدريب التفاعلي ثلاثي الأبعاد وحدّد متطلبات نموذجك الأولي.",
+        summary: "حوّل مهمة تدريبية إلى نموذج تفاعلي ثلاثي الأبعاد مع فريق XRStep في عمّان. حدّد الأجهزة وحركات المتدرّب ومعايير اختبار محاكاة الواقع الممتد (XR).",
         scene: "أي تقنية تناسب المهارة التي تريد تدريبها؟",
         example: "يريد مصنع أن يرى المتدرّب حركة الأجزاء داخل مكبس الأقراص. تتيح محاكاة الواقع الافتراضي تغيير زاوية النظر ومتابعة الحركة. إذا كان الهدف معرفة مواضع أزرار الآلة الحقيقية فقد يناسبه تطبيق واقع معزز على الهاتف. وللتدرّب على قرارات تسليم الدفعة يمكن استخدام لعبة تتغيّر أحداثها حسب اختيارات الفريق على شاشة مشتركة.",
         exercise: "ما المعلومات التي نحتاجها لتطوير المحاكاة؟",

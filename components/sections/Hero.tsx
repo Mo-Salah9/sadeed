@@ -18,7 +18,7 @@ export function Hero() {
       <Container className="hero-body">
         <div className="hero-copy">
           <p className="kicker">{t("eyebrow")}</p>
-          <h1 id="hero-title">{t("titleStart")}<br /><span>{t("titleHighlight")}</span></h1>
+          <h1 id="hero-title">{t("titleStart")}{" "}<br /><span>{t("titleHighlight")}</span></h1>
           <p className="hero-description">{t("description")}</p>
           <div className="hero-actions">
             <a className="btn-main" href="#portfolio">{t("ctaPrimary")} <ArrowDown size={18} aria-hidden="true" /></a>

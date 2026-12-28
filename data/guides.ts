@@ -1,4 +1,5 @@
 import { solutionList, solutions, type Solution } from "./solutions";
+import { resources } from "./resources";
 import type { Locale } from "@/i18n/routing";
 
 type Guide = Solution & {
@@ -160,5 +161,5 @@ export const regionalGuides = [
   }
 ] as const satisfies Guide[];
 
-export const guides: Guide[] = [...solutionList, ...regionalGuides];
+export const guides: Guide[] = [...solutionList, ...regionalGuides, ...resources];
 export const getSolution = (slug: string) => guides.find(item => item.slug === slug);

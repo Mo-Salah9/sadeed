@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/routing";
 import { LessonPlayer } from "./LessonPlayer";
 import { featureIcons } from "./featureIcons";
 import { ProjectCard } from "./ProjectCard";
-import { solutionList } from "@/data/solutions";
+import { guides } from "@/data/guides";
 
 function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -325,7 +325,7 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
         <Container>
           <nav className="mb-12 space-y-3" aria-label={t("teaching")}>
             <h2 className="text-xl font-bold">{t("teaching")}</h2>
-            {solutionList.filter(item => item.project === project.slug).map(({ slug, copy }) => (
+            {guides.filter(item => item.project === project.slug).map(({ slug, copy }) => (
               <Link key={slug} className="block text-primary underline-offset-4 hover:underline" href={`/solutions/${slug}`}>
                 {copy[locale].title}
               </Link>
