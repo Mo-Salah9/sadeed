@@ -81,7 +81,9 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
                 className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-primary text-bg px-7 text-base font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:brightness-115 sm:w-auto"
               >
                 <Play className="h-5 w-5" aria-hidden="true" />
-                {project.highlights ? (locale === "ar" ? "شاهد الإعلان · ٤٨ ثانية" : "Watch preview · 48 sec") : t("watchVideo")}
+                {project.highlights
+                  ? t("watchPreview", { seconds: project.highlights.seconds.toLocaleString(locale === "ar" ? "ar-u-nu-arab" : "en") })
+                  : t("watchVideo")}
               </a>
               <ButtonLink
                 href={{ pathname: "/", query: { service: "demo" }, hash: "contact" }}

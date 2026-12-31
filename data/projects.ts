@@ -602,13 +602,16 @@ const catalog: Project[] = [
     theme: "teal",
     cover: "/projects/dental-skills-vr/cover.webp",
     patientPreview: true,
-    video: "/projects/dental-skills-vr/preview.mp4",
+    video: "/projects/dental-skills-vr/showcase.mp4",
     highlights: {
-      poster: "/projects/dental-skills-vr/preview.webp",
-      subtitles: { en: "/projects/dental-skills-vr/preview.en.vtt", ar: "/projects/dental-skills-vr/preview.ar.vtt" },
-      title: { en: "Dental Skills VR · 48-second preview", ar: "عيادة الأسنان · إعلان مدته ٤٨ ثانية" },
-      summary: { en: "In this 48-second dental simulation preview, see how a student positions a mirror, reacts to a patient’s request for a break and compares crown shades.", ar: "شاهد في ٤٨ ثانية كيف يضبط الطالب مرآة الأسنان ويستجيب لطلب المريض التوقّف ويقارن درجات لون التاج في عيادة أسنان افتراضية." },
-      seconds: 48, published: "2026-12-27T14:50:00Z",
+      poster: "/projects/dental-skills-vr/showcase-poster.webp",
+      subtitles: { en: "/projects/dental-skills-vr/showcase.en.vtt", ar: "/projects/dental-skills-vr/showcase.ar.vtt" },
+      title: { en: "Dental Skills VR · 52-second preview", ar: "عيادة الأسنان · إعلان مدته ٥٢ ثانية" },
+      summary: {
+        en: "Meet four patients in Dental Skills VR. Watch a student examine Adam’s chipped tooth, match Omar’s crown shade, remove plaque and chart gum pocket depths.",
+        ar: "تعرّف على أربعة مرضى في عيادة الأسنان الافتراضية. شاهد كيف يفحص الطالب سنّ آدم المكسورة، ويطابق لون تاج عمر، ويزيل اللويحة السنية، ويسجّل أعماق الجيوب اللثوية.",
+      },
+      seconds: 52, published: "2026-12-26T17:38:35+03:00",
     },
     lesson: {
       video: "/projects/dental-skills-vr/walkthrough.mp4",

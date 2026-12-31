@@ -130,7 +130,23 @@ async function checkPage(page) {
     }
     if (page.pathname.includes("/projects/")) {
       const video = entity.mainEntity.video;
-      assert.equal(video.duration, "PT48S");
+      const dental = page.pathname.endsWith("/dental-skills-vr");
+      const seconds = dental ? 52 : 48;
+      const button = lang === "ar"
+        ? `شاهد الإعلان · ${seconds.toLocaleString("ar-u-nu-arab")} ثانية`
+        : `Watch preview · ${seconds} sec`;
+      assert.ok(html.includes(button), page.pathname + " preview button");
+      assert.equal(video.duration, `PT${seconds}S`);
+      assert.ok(entry.includes(`<video:duration>${seconds}</video:duration>`), page.pathname);
+      if (dental) {
+        const folder = origin + "/projects/dental-skills-vr/";
+        assert.equal(video.contentUrl, folder + "showcase.mp4");
+        assert.equal(video.thumbnailUrl, folder + "showcase-poster.webp");
+        assert.ok(html.includes('poster="/projects/dental-skills-vr/showcase-poster.webp"'));
+        for (const locale of ["en", "ar"]) {
+          assert.ok(video.caption.some(track => track.contentUrl === folder + `showcase.${locale}.vtt`));
+        }
+      }
       assert.ok(entry.includes(`<video:content_loc>${video.contentUrl}</video:content_loc>`));
       assert.equal(video.caption.length, 2);
       for (const track of video.caption) {

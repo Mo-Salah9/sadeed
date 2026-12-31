@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map(p => ({
       path: `/projects/${p.slug}`,
       image: p.cover,
+      lastModified: p.slug === "dental-skills-vr" ? "2026-12-31" : undefined,
       lesson: p.highlights && { ...p.highlights, video: p.video },
     })),
     ...guides.map(item => ({

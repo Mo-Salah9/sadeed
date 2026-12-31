@@ -81,6 +81,7 @@
     "viewProject": "Explore the project",
     "exploreFull": "Explore the full project",
     "watchVideo": "Watch the video",
+    "watchPreview": "Watch preview · {seconds} sec",
     "watchAgain": "Watch again",
     "requestDemo": "Request a demo",
     "allProjects": "All projects",
